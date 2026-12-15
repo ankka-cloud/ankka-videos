@@ -19,10 +19,18 @@ videos.
 | `plan/treatments/` | one page per long-form episode (`B`, `P`) before its dry run and script: the application, the sections, the rules specific to it, what must exist first |
 | `visuals/style.md` | the one style every diagram, animation, screen capture and card follows |
 | `visuals/inventory.md` | every diagram (`DG-`), animation (`AN-`), screen capture (`SC-`) and card (`CD-`), keyed, with the episodes that use each |
-| `visuals/src/` | the sources once made: SVG diagrams, Motion Canvas scenes, terminal and editor profiles |
-| `scripts/` | one rough script per episode, two columns, screen beside voice |
+| `visuals/src/` | the sources once made: SVG diagrams (`diagrams/`, with `light/` and `tall/` variants), cards, Motion Canvas scenes (`motion/`), backgrounds, terminal, editor and browser profiles, `tokens.json` |
+| `visuals/src/demo/` | one directory per quickstart demo: `reset.sh` to put the machine back, `steps.sh` to drive the take |
+| `visuals/resolve/` | the DaVinci Resolve template project and `collect.sh`, which gathers renders into the bins it imports |
+| `scripts/` | one rough script per episode, two columns, screen beside voice; `scripts/README.md` gives the shape, `retired/` keeps replaced versions |
 | `shorts/inventory.md` | every short: source episode, hook, cut points, call to action, channels |
-| `takes/` | the transcript of every take, rough and clean, and the script that makes one |
+| `takes/` | the transcript of every take, rough and clean, each episode's `visuals.json`, and the tools that turn a recording into a video: `cut.py`, `voice.py`, `tts.py`, `assemble.py`, `transcribe.sh`, `master.sh` (see `takes/README.md`) |
+| `publish/` | each episode's upload sheet and `chapters.py` (see Publishing below) |
+| `.claude/skills/` | `spoken-script`, the rules for writing words that are said aloud |
+
+Not in git (`.gitignore`): the renders in `visuals/render/`, every `.mp4` and `.mov`, and `node_modules/`.
+Recordings and exports live in `~/Movies/ankka-videos/<id>/`. Render a source again to get its picture
+back. This repository is public, so nothing goes into it that should not be read by anyone.
 
 ## Ids
 
