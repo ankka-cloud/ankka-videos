@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">AN-01: the effect value travelling</title>
+  <desc id="d">Animated DG-03. The command arrives at the handler, which lights. The effect value appears. The runtime lights as it reads the value, the handler returns to rest. The write to the journal, then the reply back to the caller. Nine seconds, two of them held at the end.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .num { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .station { fill: #f0b83c; }
+    text { dominant-baseline: middle; }
+
+    /* timeline: 9 s, looping for the preview; 1% = 90 ms */
+    .a { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .f1  { animation-name: f1; }  @keyframes f1  { 0%,3.33%  { opacity:0 } 6.67%,100%  { opacity:1 } }
+    .f2  { animation-name: f2; }  @keyframes f2  { 0%,6.67%  { opacity:0 } 10%,100%    { opacity:1 } }
+    .f3  { animation-name: f3; }  @keyframes f3  { 0%,15.56% { opacity:0 } 18.89%,100% { opacity:1 } }
+    .f4  { animation-name: f4; }  @keyframes f4  { 0%,18.89% { opacity:0; transform: translateY(-24px) } 23.33%,100% { opacity:1; transform: translateY(0) } }
+    .f5  { animation-name: f5; }  @keyframes f5  { 0%,23.33% { opacity:0 } 26.67%,100% { opacity:1 } }
+    .f6  { animation-name: f6; }  @keyframes f6  { 0%,33.33% { opacity:0 } 36.67%,100% { opacity:1 } }
+    .f7  { animation-name: f7; }  @keyframes f7  { 0%,36.67% { opacity:0 } 40%,100%    { opacity:1 } }
+    .f8  { animation-name: f8; }  @keyframes f8  { 0%,46.67% { opacity:0 } 50%,100%    { opacity:1 } }
+    .f9  { animation-name: f9; }  @keyframes f9  { 0%,50%    { opacity:0 } 53.33%,100% { opacity:1 } }
+    .f10 { animation-name: f10; } @keyframes f10 { 0%,62.22% { opacity:0 } 65.56%,100% { opacity:1 } }
+    .f11 { animation-name: f11; } @keyframes f11 { 0%,65.56% { opacity:0 } 68.89%,100% { opacity:1 } }
+
+    /* amber moves with the sentence; the previous element returns to rest */
+    .s-handler { animation-name: s-handler; } @keyframes s-handler { 0%,6.67% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 10%,36.67% { stroke:#f0b83c; stroke-width:4 } 40%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-card    { animation-name: s-card; }    @keyframes s-card    { 0%,36.67% { stroke:#f0b83c; stroke-width:4 } 40%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-runtime { animation-name: s-runtime; } @keyframes s-runtime { 0%,36.67% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 40%,65.56% { stroke:#f0b83c; stroke-width:4 } 68.89%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-journal { animation-name: s-journal; } @keyframes s-journal { 0%,50% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 53.33%,65.56% { stroke:#f0b83c; stroke-width:4 } 68.89%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-caller  { animation-name: s-caller; }  @keyframes s-caller  { 0%,65.56% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 68.89%,100% { stroke:#f0b83c; stroke-width:4 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="150" dominant-baseline="auto">An effect's life</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="210" dominant-baseline="auto">the handler describes;</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="254" dominant-baseline="auto">the runtime does</text>
+  <g transform="translate(-535.2 239.2) scale(0.56)">
+
+  <!-- static structure: the four stations exist from the start, at rest -->
+  <g id="caller">
+    <rect class="glassbox a s-caller" x="1620" y="240" width="600" height="160" rx="18"/>
+    <text class="sans label" x="1920" y="300" text-anchor="middle">caller</text>
+    <text class="sans sub" x="1920" y="360" text-anchor="middle">an endpoint, a test</text>
+  </g>
+  <g id="handler">
+    <rect class="glassbox a s-handler" x="1470" y="540" width="900" height="180" rx="18"/>
+    <text class="mono code" x="1920" y="605" text-anchor="middle">ItemEntity.addItem</text>
+    <text class="sans sub" x="1920" y="672" text-anchor="middle">your component: it decides</text>
+  </g>
+  <g id="runtime">
+    <rect class="slatebox a s-runtime" x="1470" y="1260" width="900" height="180" rx="18"/>
+    <text class="sans label" x="1920" y="1325" text-anchor="middle">runtime</text>
+    <text class="sans sub" x="1920" y="1392" text-anchor="middle">carries it out</text>
+  </g>
+  <g id="journal">
+    <rect class="store a s-journal" x="2220" y="1600" width="560" height="200" rx="10"/>
+    <text class="mono code" x="2500" y="1665" text-anchor="middle">event journal</text>
+  </g>
+
+  <!-- 1: the command arrives, the handler lights -->
+  <g class="a f1">
+    <path class="line" d="M1920 400 L1920 536" marker-end="url(#arrow)"/>
+    <text class="mono code" x="1960" y="470">add-item</text>
+    <text class="sans note" x="2230" y="470">command</text>
+  </g>
+  <g class="a f2">
+    <circle class="station" cx="1410" cy="630" r="36"/>
+    <text class="sans num" x="1410" y="632" text-anchor="middle">1</text>
+  </g>
+
+  <!-- the handler returns a value -->
+  <g class="a f3">
+    <path class="line" d="M1920 720 L1920 816" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1960" y="768">returns</text>
+  </g>
+  <g class="a f4" style="transform-box: fill-box; transform-origin: center;">
+    <rect class="glassbox a s-card" x="1320" y="820" width="1200" height="220" rx="14"/>
+    <text class="mono code" x="1370" y="885">effects.persist(ItemAdded(name, count))</text>
+    <text class="mono code" x="1370" y="965">  .thenReply(_ =&gt; Done)</text>
+  </g>
+  <g class="a f5">
+    <text class="sans note" x="1920" y="1100" text-anchor="middle">a value; nothing has happened yet</text>
+  </g>
+
+  <!-- 2: the runtime reads it -->
+  <g class="a f6">
+    <path class="line" d="M1920 1140 L1920 1256" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1960" y="1198">the runtime reads it</text>
+  </g>
+  <g class="a f7">
+    <circle class="station" cx="1410" cy="1350" r="36"/>
+    <text class="sans num" x="1410" y="1352" text-anchor="middle">2</text>
+  </g>
+
+  <!-- 3: the write -->
+  <g class="a f8">
+    <path class="line" d="M2300 1440 L2500 1596" marker-end="url(#write)"/>
+    <text class="sans note" x="2450" y="1490">write</text>
+  </g>
+  <g class="a f9">
+    <text class="sans sub" x="2500" y="1738" text-anchor="middle">ItemAdded appended</text>
+    <circle class="station" cx="2170" cy="1700" r="36"/>
+    <text class="sans num" x="2170" y="1702" text-anchor="middle">3</text>
+  </g>
+
+  <!-- 4: the reply -->
+  <g class="a f10">
+    <path class="line" d="M1470 1410 L1200 1410 L1200 320 L1616 320" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1270" y="270">reply</text>
+    <text class="mono code" x="1390" y="270">Done</text>
+  </g>
+  <g class="a f11">
+    <circle class="station" cx="1200" cy="320" r="36"/>
+    <text class="sans num" x="1200" y="322" text-anchor="middle">4</text>
+  </g>
+
+  </g>
+</svg>

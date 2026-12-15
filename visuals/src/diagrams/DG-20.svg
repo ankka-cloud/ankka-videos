@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">Deterministic and model-driven</title>
+  <desc id="d">Four rows. First, a workflow step calls an agent and the agent's tool calls an entity: the workflow and the entity are deterministic, the agent is model-driven. Second, the two kinds of agent: a request agent answers while its caller waits; an autonomous agent works a task until it is done and gives a typed result within a budget. Third, guardrails check the message before the model and the answer before it is kept, and judgments return a choice, a score or a yes or no, each with its probability. Fourth, the model an agent talks to: a vendor's API, your own server speaking either protocol, or an open-weight model the installation serves inside the cluster.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root {
+      --base:#111f26; --slate:#1e2e3a; --ink:#f5f8f7; --ink2:#dfe8e6; --ink3:#ccd9d6;
+      --amber:#f0b83c; --amber-ink:#13343b; --green:#8fe0ad; --red:#ffc4bc;
+      --glass:rgba(255,255,255,0.05); --glass-line:rgba(255,255,255,0.20);
+      --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(255,255,255,0.08);
+    }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .station { fill: var(--amber); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/>
+    </marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+      <rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Deterministic and</text>
+  <text class="sans title" x="160" y="380" dominant-baseline="auto">model-driven</text>
+  <text class="sans subtitle" x="160" y="460" dominant-baseline="auto">parts of one service</text>
+
+  <g id="workflow">
+    <rect class="glassbox" x="1020" y="240" width="480" height="220" rx="18"/>
+    <text class="sans label" x="1260" y="315" text-anchor="middle">workflow</text>
+    <text class="sans sub" x="1260" y="390" text-anchor="middle">deterministic</text>
+  </g>
+  <g id="agent">
+    <rect class="slatebox focus" x="1680" y="240" width="480" height="220" rx="18"/>
+    <text class="sans label" x="1920" y="315" text-anchor="middle">agent</text>
+    <text class="sans sub" x="1920" y="390" text-anchor="middle">model-driven</text>
+  </g>
+  <g id="entity">
+    <rect class="glassbox" x="2340" y="240" width="480" height="220" rx="18"/>
+    <text class="sans label" x="2580" y="315" text-anchor="middle">entity</text>
+    <text class="sans sub" x="2580" y="390" text-anchor="middle">deterministic</text>
+  </g>
+  <path class="line" d="M1500 350 L1676 350" marker-end="url(#arrow)"/>
+  <path class="line" d="M2160 350 L2336 350" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1590" y="510" text-anchor="middle">a step calls</text>
+  <text class="sans note" x="2250" y="510" text-anchor="middle">a tool calls</text>
+  <g id="request">
+    <rect class="glassbox" x="1020" y="620" width="860" height="280" rx="18"/>
+    <text class="sans label" x="1450" y="695" text-anchor="middle">request agent</text>
+    <text class="sans sub" x="1450" y="770" text-anchor="middle">answers while its caller waits</text>
+    <text class="sans sub" x="1450" y="830" text-anchor="middle">a chat message, one decision</text>
+  </g>
+  <g id="autonomous">
+    <rect class="glassbox" x="1960" y="620" width="860" height="280" rx="18"/>
+    <text class="sans label" x="2390" y="695" text-anchor="middle">autonomous agent</text>
+    <text class="sans sub" x="2390" y="770" text-anchor="middle">works a task until it is done</text>
+    <text class="sans sub" x="2390" y="830" text-anchor="middle">a typed result, within a budget</text>
+  </g>
+  <g id="guardrails">
+    <rect class="glassbox" x="1020" y="1020" width="960" height="280" rx="18"/>
+    <text class="sans label" x="1500" y="1095" text-anchor="middle">guardrails</text>
+    <text class="sans sub" x="1500" y="1170" text-anchor="middle">check the message before the model,</text>
+    <text class="sans sub" x="1500" y="1230" text-anchor="middle">and the answer before it is kept</text>
+  </g>
+  <g id="judgments">
+    <rect class="glassbox" x="2040" y="1020" width="780" height="280" rx="18"/>
+    <text class="sans label" x="2430" y="1095" text-anchor="middle">judgments</text>
+    <text class="sans sub" x="2430" y="1170" text-anchor="middle">a choice, a score, a yes or no,</text>
+    <text class="sans sub" x="2430" y="1230" text-anchor="middle">each with its probability</text>
+  </g>
+  <text class="sans note" x="1920" y="1400" text-anchor="middle">the model an agent talks to</text>
+  <g id="vendor">
+    <rect class="glassbox" x="1020" y="1460" width="560" height="280" rx="18"/>
+    <text class="sans label" x="1300" y="1535" text-anchor="middle">a vendor's API</text>
+    <text class="sans sub" x="1300" y="1610" text-anchor="middle">Anthropic, OpenAI</text>
+  </g>
+  <g id="own">
+    <rect class="glassbox" x="1640" y="1460" width="560" height="280" rx="18"/>
+    <text class="sans label" x="1920" y="1535" text-anchor="middle">your own API</text>
+    <text class="sans sub" x="1920" y="1610" text-anchor="middle">any server speaking</text>
+    <text class="sans sub" x="1920" y="1670" text-anchor="middle">either protocol</text>
+  </g>
+  <g id="cluster">
+    <rect class="glassbox" x="2260" y="1460" width="560" height="280" rx="18"/>
+    <text class="sans label" x="2540" y="1535" text-anchor="middle">in the cluster</text>
+    <text class="sans sub" x="2540" y="1610" text-anchor="middle">open-weight models</text>
+    <text class="sans sub" x="2540" y="1670" text-anchor="middle">the installation serves</text>
+  </g>
+  <text class="sans note" x="1920" y="1850" text-anchor="middle">the runtime runs the model loop; your code never holds the model's key</text>
+</svg>

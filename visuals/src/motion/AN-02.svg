@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-02: replay</title>
+  <desc id="d">Animated DG-05. The journal holds three events and the state Item("i1", "Sprocket", 5) sits in memory. The instance stops; memory empties and the state card disappears, leaving a dashed outline, while the journal remains. On the next call the three events replay in order through applyEvent, and the state card returns, rebuilt. Eight seconds, held at the end.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .seq { font-size: 40px; font-weight: 600; fill: #ccd9d6; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .empty { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; stroke-dasharray: 14 10; }
+    .pop { transform-box: fill-box; transform-origin: center; }
+    text { dominant-baseline: middle; }
+
+    /* timeline: 8 s; 1% = 80 ms */
+    .a { animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    /* 1.0 s the instance stops; 1.8 s memory empties; 3.0 s the next call; 3.6 s replay; 5.4 s rebuilt */
+    .f1 { animation-name: f1; } @keyframes f1 { 0%,20%  { opacity:0 } 25%,100% { opacity:1 } }
+    .o1 { animation-name: o1; } @keyframes o1 { 0%,22.5% { opacity:1 } 27.5%,67.5% { opacity:0 } 72.5%,100% { opacity:1 } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0%,22.5% { opacity:0 } 27.5%,67.5% { opacity:1 } 72.5%,100% { opacity:0 } }
+    .f2 { animation-name: f2; } @keyframes f2 { 0%,35%  { opacity:0 } 40%,100% { opacity:1 } }
+    .f3 { animation-name: f3; } @keyframes f3 { 0%,45%  { opacity:0 } 50%,100% { opacity:1 } }
+    .f4 { animation-name: f4; } @keyframes f4 { 0%,52.5% { opacity:0 } 57.5%,100% { opacity:1 } }
+    .f5 { animation-name: f5; } @keyframes f5 { 0%,60%  { opacity:0 } 65%,100% { opacity:1 } }
+    .f6 { animation-name: f6; } @keyframes f6 { 0%,75%  { opacity:0 } 80%,100% { opacity:1 } }
+    /* amber follows the sentence */
+    .s-state { animation-name: s-state; } @keyframes s-state { 0%,12.5% { stroke:#f0b83c; stroke-width:4 } 17.5%,67.5% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 72.5%,100% { stroke:#f0b83c; stroke-width:4 } }
+    .s-stop  { animation-name: s-stop; }  @keyframes s-stop  { 0%,12.5% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 17.5%,20% { stroke:#f0b83c; stroke-width:4 } 25%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-empty { animation-name: s-empty; } @keyframes s-empty { 0%,20% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 25%,35% { stroke:#f0b83c; stroke-width:4 } 40%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-next  { animation-name: s-next; }  @keyframes s-next  { 0%,35% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 40%,67.5% { stroke:#f0b83c; stroke-width:4 } 72.5%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-e1 { animation-name: s-e1; } @keyframes s-e1 { 0%,45% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 50%,52.5% { stroke:#f0b83c; stroke-width:4 } 57.5%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-e2 { animation-name: s-e2; } @keyframes s-e2 { 0%,52.5% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 57.5%,60% { stroke:#f0b83c; stroke-width:4 } 65%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-e3 { animation-name: s-e3; } @keyframes s-e3 { 0%,60% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 65%,67.5% { stroke:#f0b83c; stroke-width:4 } 72.5%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Replay</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the instance stops, memory empties;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">the next call rebuilds the state</text>
+
+  <!-- the journal: always there -->
+  <g id="journal">
+    <rect class="store" x="1060" y="240" width="1720" height="400" rx="10"/>
+    <text class="mono code" x="1100" y="300">event journal</text>
+    <text class="sans note" x="2740" y="300" text-anchor="end">append only</text>
+    <rect class="glassbox a s-e1" x="1100" y="360" width="520" height="220" rx="14"/>
+    <text class="sans seq" x="1130" y="400">1</text>
+    <text class="mono code" x="1360" y="440" text-anchor="middle">ItemAdded</text>
+    <text class="mono code" x="1360" y="512" text-anchor="middle">("Widget", 3)</text>
+    <rect class="glassbox a s-e2" x="1660" y="360" width="520" height="220" rx="14"/>
+    <text class="sans seq" x="1690" y="400">2</text>
+    <text class="mono code" x="1920" y="440" text-anchor="middle">ItemAdded</text>
+    <text class="mono code" x="1920" y="512" text-anchor="middle">("Widget", 2)</text>
+    <rect class="glassbox a s-e3" x="2220" y="360" width="520" height="220" rx="14"/>
+    <text class="sans seq" x="2250" y="400">3</text>
+    <text class="mono code" x="2480" y="440" text-anchor="middle">Renamed</text>
+    <text class="mono code" x="2480" y="512" text-anchor="middle">("Sprocket")</text>
+  </g>
+
+  <!-- replay lines, one event at a time -->
+  <g class="a f3">
+    <path class="dotted" d="M1360 640 L1360 720 L1920 720 L1920 836" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1960" y="780">replay, in order:</text>
+    <text class="mono code" x="2300" y="780">applyEvent</text>
+  </g>
+  <path class="dotted a f4" d="M1920 640 L1920 720"/>
+  <path class="dotted a f5" d="M2480 640 L2480 720 L1920 720"/>
+
+  <!-- the state: present, gone, present again -->
+  <rect class="empty a e1" x="1420" y="840" width="1000" height="240" rx="18"/>
+  <text class="sans sub a e1" x="1920" y="960" text-anchor="middle">nothing in memory</text>
+  <g class="a o1">
+    <rect class="glassbox a s-state" x="1420" y="840" width="1000" height="240" rx="18"/>
+    <text class="mono code" x="1920" y="920" text-anchor="middle">Item("i1", "Sprocket", 5)</text>
+    <text class="sans sub" x="1920" y="1000" text-anchor="middle">the state, in memory only</text>
+  </g>
+
+  <!-- the restart row: the three boxes stand from the start, and light in turn -->
+  <rect class="slatebox a s-stop" x="1140" y="1300" width="520" height="200" rx="18"/>
+  <text class="sans label" x="1400" y="1370" text-anchor="middle">instance stops</text>
+  <text class="sans sub" x="1400" y="1440" text-anchor="middle">restart, loss, or idle</text>
+  <path class="line a f1" d="M1660 1400 L1696 1400" marker-end="url(#arrow)"/>
+
+  <rect class="empty a s-empty" x="1700" y="1300" width="520" height="200" rx="18"/>
+  <text class="sans label" x="1960" y="1370" text-anchor="middle">memory empties</text>
+  <text class="sans sub" x="1960" y="1440" text-anchor="middle">the journal remains</text>
+  <path class="line a f2" d="M2220 1400 L2256 1400" marker-end="url(#arrow)"/>
+
+  <rect class="glassbox a s-next" x="2260" y="1300" width="520" height="200" rx="18"/>
+  <text class="sans label" x="2520" y="1370" text-anchor="middle">next call</text>
+  <text class="sans sub" x="2520" y="1440" text-anchor="middle">replay, then answer</text>
+
+  <g class="a f6">
+    <path class="line" d="M2520 1300 L2520 1180 L2424 1180" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2560" y="1240">rebuilt</text>
+  </g>
+
+  <text class="sans note" x="1920" y="1700" text-anchor="middle">memory is a cache; the journal is what is kept.</text>
+  <text class="sans note" x="1920" y="1764" text-anchor="middle">an idle entity is dropped after two minutes and rebuilt on its next call</text>
+</svg>

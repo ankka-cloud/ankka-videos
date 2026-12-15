@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The shape of a service, Kotlin</title>
+  <desc id="d">The tree of the cart project ankka init writes for Kotlin: build.gradle.kts, gradle.properties, service.json; under src/main/kotlin, Main.kt registers everything, ShoppingCart.kt holds the domain and the entity, CartView.kt a view of every cart, CartEndpoint.kt the HTTP routes; under src/test/kotlin, ShoppingCartTest.kt, CartViewTest.kt and ServiceTest.kt, the two levels of test.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .dim { fill: #ccd9d6; }
+    .amber { fill: #f0b83c; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .guide { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-linecap: round; }
+    .bracket { fill: none; stroke: #dfe8e6; stroke-width: 3; stroke-linecap: round; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The shape of a service</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the template's tree,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">in Kotlin</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980; tree lines 100 px apart from y 400; depth d names start at x 1060 + 120 d -->
+  <g id="guides">
+    <path class="guide" d="M1080 440 L1080 800"/>
+    <path class="guide" d="M1080 500 L1160 500 M1080 600 L1160 600 M1080 700 L1160 700 M1080 800 L1160 800"/>
+    <path class="guide" d="M1200 840 L1200 1400"/>
+    <path class="guide" d="M1200 900 L1280 900 M1200 1400 L1280 1400"/>
+    <path class="guide" d="M1320 940 L1320 1300"/>
+    <path class="guide" d="M1320 1000 L1400 1000 M1320 1100 L1400 1100 M1320 1200 L1400 1200 M1320 1300 L1400 1300"/>
+    <path class="guide" d="M1320 1440 L1320 1700"/>
+    <path class="guide" d="M1320 1500 L1400 1500 M1320 1600 L1400 1600 M1320 1700 L1400 1700"/>
+  </g>
+
+  <g id="tree" class="mono code">
+    <text x="1060" y="400">cart/</text>
+    <text x="1180" y="500">build.gradle.kts</text>
+    <text x="1180" y="600">gradle.properties</text>
+    <text x="1180" y="700">service.json</text>
+    <text x="1180" y="800">src/</text>
+    <text x="1300" y="900">main/kotlin/&lt;package&gt;/</text>
+    <text x="1420" y="1000" class="amber">Main.kt</text>
+    <text x="1420" y="1100">ShoppingCart.kt</text>
+    <text x="1420" y="1200">CartView.kt</text>
+    <text x="1420" y="1300">CartEndpoint.kt</text>
+    <text x="1300" y="1400">test/kotlin/&lt;package&gt;/</text>
+    <text x="1420" y="1500">ShoppingCartTest.kt</text>
+    <text x="1420" y="1600">CartViewTest.kt</text>
+    <text x="1420" y="1700">ServiceTest.kt</text>
+  </g>
+  <text class="sans note" x="1701" y="1000">what is registered</text>
+
+  <g id="bracket-domain">
+    <path class="bracket" d="M2190 1070 L2210 1070 L2210 1130 L2190 1130 M2210 1100 L2234 1100"/>
+    <text class="sans label" x="2250" y="1076">domain, entity</text>
+    <text class="sans sub" x="2250" y="1128">data, events, handlers</text>
+  </g>
+  <g id="bracket-view">
+    <path class="bracket" d="M2190 1170 L2210 1170 L2210 1230 L2190 1230 M2210 1200 L2234 1200"/>
+    <text class="sans label" x="2250" y="1176">view</text>
+    <text class="sans sub" x="2250" y="1228">a table of every cart</text>
+  </g>
+  <g id="bracket-api">
+    <path class="bracket" d="M2190 1270 L2210 1270 L2210 1330 L2190 1330 M2210 1300 L2234 1300"/>
+    <text class="sans label" x="2250" y="1276">api</text>
+    <text class="sans sub" x="2250" y="1328">the HTTP routes</text>
+  </g>
+  <g id="bracket-test">
+    <path class="bracket" d="M2190 1470 L2210 1470 L2210 1730 L2190 1730 M2210 1600 L2234 1600"/>
+    <text class="sans label" x="2250" y="1576">test</text>
+    <text class="sans sub" x="2250" y="1628">two levels of proof</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1850" text-anchor="middle">Main.kt registers every component;</text>
+  <text class="sans note" x="1920" y="1915" text-anchor="middle">one you forget fails at startup, not at its first request</text>
+</svg>

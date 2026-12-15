@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">One service, three instances</title>
+  <desc id="d">A service runs as three instances, each a pod, each a ready member of one cluster. Its entities are spread across them by id: a command for entity 17 is routed to the instance that holds entity 17. A fourth instance is joining; entity 35 is handed over to it from instance 3. Below all the instances is one event journal in the service's Postgres, with one writer per entity's journal. An entity idle for two minutes leaves memory and is rebuilt on its next command.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .slot { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 10 10; }
+    .gen { fill: #f0b83c; }
+    .ready { fill: #8fe0ad; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">One service, three instances</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">entities spread by id;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">one journal beneath</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+  <!-- four instance boxes, 390 wide, at x 1060 1510 1960 2410; y 360..1160 -->
+
+  <!-- a command arriving for entity 17 -->
+  <g id="command">
+    <text class="mono code" x="1780" y="250" text-anchor="middle">add-item for #17</text>
+    <path class="line" d="M1780 290 L1780 560" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- instance 1 -->
+  <g id="instance-1">
+    <rect class="boundary" x="1060" y="360" width="390" height="800" rx="20"/>
+    <rect class="ready" x="1090" y="392" width="160" height="56" rx="28"/>
+    <text class="mono pill" x="1170" y="422" text-anchor="middle">ready</text>
+    <g class="entity"><circle class="glassbox" cx="1180" cy="620" r="54"/><text class="mono code" x="1180" y="622" text-anchor="middle">#3</text></g>
+    <g class="entity"><circle class="glassbox" cx="1330" cy="620" r="54"/><text class="mono code" x="1330" y="622" text-anchor="middle">#42</text></g>
+    <g class="entity"><circle class="glassbox" cx="1180" cy="800" r="54"/><text class="mono code" x="1180" y="802" text-anchor="middle">#58</text></g>
+    <g class="entity"><circle class="glassbox" cx="1330" cy="800" r="54"/><text class="mono code" x="1330" y="802" text-anchor="middle">#91</text></g>
+    <text class="sans label" x="1255" y="1050" text-anchor="middle">instance 1</text>
+    <text class="sans sub" x="1255" y="1106" text-anchor="middle">one pod</text>
+  </g>
+
+  <!-- instance 2, holding #17 -->
+  <g id="instance-2">
+    <rect class="boundary" x="1510" y="360" width="390" height="800" rx="20"/>
+    <rect class="ready" x="1540" y="392" width="160" height="56" rx="28"/>
+    <text class="mono pill" x="1620" y="422" text-anchor="middle">ready</text>
+    <g class="entity"><circle class="glassbox" cx="1630" cy="620" r="54"/><text class="mono code" x="1630" y="622" text-anchor="middle">#24</text></g>
+    <g class="entity" id="e17"><circle class="glassbox focus" cx="1780" cy="620" r="54"/><text class="mono code" x="1780" y="622" text-anchor="middle">#17</text></g>
+    <g class="entity"><circle class="glassbox" cx="1630" cy="800" r="54"/><text class="mono code" x="1630" y="802" text-anchor="middle">#66</text></g>
+    <g class="entity"><circle class="glassbox" cx="1780" cy="800" r="54"/><text class="mono code" x="1780" y="802" text-anchor="middle">#80</text></g>
+    <text class="sans label" x="1705" y="1050" text-anchor="middle">instance 2</text>
+    <text class="sans sub" x="1705" y="1106" text-anchor="middle">one pod</text>
+  </g>
+
+  <!-- instance 3, handing #35 over -->
+  <g id="instance-3">
+    <rect class="boundary" x="1960" y="360" width="390" height="800" rx="20"/>
+    <rect class="ready" x="1990" y="392" width="160" height="56" rx="28"/>
+    <text class="mono pill" x="2070" y="422" text-anchor="middle">ready</text>
+    <g class="entity"><circle class="glassbox" cx="2080" cy="620" r="54"/><text class="mono code" x="2080" y="622" text-anchor="middle">#9</text></g>
+    <circle id="slot35" class="slot" cx="2230" cy="620" r="54"/>
+    <g class="entity"><circle class="glassbox" cx="2080" cy="800" r="54"/><text class="mono code" x="2080" y="802" text-anchor="middle">#71</text></g>
+    <text class="sans label" x="2155" y="1050" text-anchor="middle">instance 3</text>
+    <text class="sans sub" x="2155" y="1106" text-anchor="middle">one pod</text>
+  </g>
+
+  <!-- instance 4, joining -->
+  <g id="instance-4">
+    <rect class="boundary focus" x="2410" y="360" width="390" height="800" rx="20" stroke-dasharray="14 10"/>
+    <rect class="gen" x="2440" y="392" width="200" height="56" rx="28"/>
+    <text class="mono pill" x="2540" y="422" text-anchor="middle">joining</text>
+    <g class="entity" id="e35"><circle class="glassbox focus" cx="2530" cy="620" r="54"/><text class="mono code" x="2530" y="622" text-anchor="middle">#35</text></g>
+    <text class="sans label" x="2605" y="1050" text-anchor="middle">instance 4</text>
+    <text class="sans sub" x="2605" y="1106" text-anchor="middle">a new pod</text>
+  </g>
+
+  <!-- the handover -->
+  <path id="handover" class="dotted" d="M2290 620 L2470 620" marker-end="url(#arrow)"/>
+  <text class="sans small" x="2380" y="536" text-anchor="middle">hands over</text>
+
+  <!-- writes to the journal -->
+  <path class="line" d="M1255 1160 L1255 1416" marker-end="url(#write)"/>
+  <path class="line" d="M1705 1160 L1705 1416" marker-end="url(#write)"/>
+  <path class="line" d="M2155 1160 L2155 1416" marker-end="url(#write)"/>
+
+  <!-- the journal -->
+  <g id="journal">
+    <rect class="store" x="1060" y="1420" width="1740" height="200" rx="10"/>
+    <text class="mono code" x="1930" y="1492" text-anchor="middle">event journal</text>
+    <text class="sans sub" x="1930" y="1560" text-anchor="middle">one Postgres per service; one writer per entity's journal</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">a command goes to the instance that holds its entity;</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">idle for two minutes, an entity leaves memory and is rebuilt on its next command</text>
+</svg>

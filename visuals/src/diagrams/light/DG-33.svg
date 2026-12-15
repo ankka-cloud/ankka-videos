@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">Messages</title>
+  <desc id="d">Top left, a dashed region, a service called orders: an entity records a change and a consumer reacts to each one; inside a service a consumer sees every change, in order. The consumer publishes down to a topic, order-events, outlined in amber, on a wide slate bar: the broker, Kafka, provided as the database is. Top right, another service, shipping, where a consumer or view reads the topic: this is how messages pass between services. Below the broker, outside everything, a system outside ankka reads the same topic, or publishes to one.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .label { font-size: 56px; font-weight: 500; fill: #13343b; }
+    .sub { font-size: 44px; fill: #4f6b72; }
+    .code { font-size: 48px; fill: #13343b; }
+    .note { font-size: 44px; fill: #4f6b72; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .focus { stroke: #e0a526; stroke-width: 4; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #b3382c; stroke-width: 4; }
+    .rule { stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#e0a526" stop-opacity="0.14"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#f1d5c2" stop-opacity="0.50"/><stop offset="1" stop-color="#f1d5c2" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#b3382c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Messages:</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">inside a service,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">between services, beyond</text>
+
+  <g id="orders">
+    <rect class="boundary" x="1020" y="220" width="860" height="560" rx="20"/>
+  <text class="sans note" x="1070" y="276" text-anchor="start">a service: orders</text>
+    <rect class="glassbox" x="1070" y="360" width="320" height="220" rx="18"/>
+    <text class="sans label" x="1230" y="455" text-anchor="middle">entity</text>
+    <text class="sans sub" x="1230" y="525" text-anchor="middle">a change</text>
+  </g>
+  <g id="consumer">
+    <path class="line" d="M1390 470 L1506 470" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1510" y="360" width="320" height="220" rx="18"/>
+    <text class="sans label" x="1670" y="455" text-anchor="middle">consumer</text>
+    <text class="sans sub" x="1670" y="525" text-anchor="middle">reacts to it</text>
+  <text class="sans note" x="1070" y="700" text-anchor="start">inside a service: every change</text>
+  </g>
+  <g id="broker">
+    <rect class="slatebox" x="1020" y="1020" width="1800" height="330" rx="20"/>
+    <text class="sans label" x="1080" y="1150">the broker</text>
+    <text class="sans sub" x="1080" y="1220">Kafka, provided</text>
+    <text class="sans sub" x="1080" y="1280">as the database is</text>
+    <rect x="1560" y="1130" width="800" height="110" rx="55" fill="#e6eeee" stroke="#e0a526" stroke-width="4"/>
+    <text class="mono code" x="1960" y="1188" text-anchor="middle">topic: order-events</text>
+    <path class="line" d="M1670 580 L1670 1126" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1710" y="900" text-anchor="start">publishes</text>
+  </g>
+  <g id="shipping">
+    <rect class="boundary" x="2020" y="220" width="800" height="560" rx="20"/>
+  <text class="sans note" x="2070" y="276" text-anchor="start">another service: shipping</text>
+    <rect class="glassbox" x="2180" y="360" width="480" height="220" rx="18"/>
+    <text class="sans label" x="2420" y="455" text-anchor="middle">consumer or view</text>
+    <text class="sans sub" x="2420" y="525" text-anchor="middle">reads the topic</text>
+    <path class="line" d="M2250 1130 L2250 900 L2420 900 L2420 584" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2460" y="920" text-anchor="start">between services</text>
+  </g>
+  <g id="outside">
+    <path class="line" d="M1960 1240 L1960 1596" marker-end="url(#arrow)"/>
+    <rect class="store" x="1470" y="1600" width="900" height="220" rx="18"/>
+    <text class="sans label" x="1920" y="1695" text-anchor="middle">a system outside ankka</text>
+    <text class="sans sub" x="1920" y="1765" text-anchor="middle">reads the same topic, or publishes to one</text>
+  <text class="sans note" x="2000" y="1480" text-anchor="start">and beyond ankka</text>
+  </g>
+</svg>

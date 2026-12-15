@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-label="The standard background in the 9:16 frame for shorts.">
+  <!-- The same background as bg-wide.svg at the shorts frame. Dots every 16 px at 1080 wide, so the
+       density on a phone matches the wide frame at 4K. The glow sits top centre, the wash bottom right. -->
+  <defs>
+    <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh)"/>
+  <rect width="1080" height="1920" fill="url(#glow)"/>
+  <rect width="1080" height="1920" fill="url(#peach)"/>
+</svg>

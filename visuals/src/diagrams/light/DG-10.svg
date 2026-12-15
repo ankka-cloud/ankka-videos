@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">An agent session</title>
+  <desc id="d">A caller names a session id. The agent, your component, runs as one instance per session and handles one request at a time; its tools and guardrails are yours, run by the platform. The handler returns an effect describing the request. The platform's loop then runs input guardrails, assembles instructions, memory and tools, calls the model, runs tools and calls again for at most 100 round trips, runs output guardrails, writes the turn to memory and replies. Session memory is an event sourced entity, ankka-session-memory, one per session. The model provider sits outside the service; the runtime calls it, not your code.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .label { font-size: 56px; font-weight: 500; fill: #13343b; }
+    .sub { font-size: 44px; fill: #4f6b72; }
+    .code { font-size: 48px; fill: #13343b; }
+    .small { font-size: 44px; fill: #13343b; }
+    .note { font-size: 44px; fill: #4f6b72; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .outside { fill: none; stroke: #4f6b72; stroke-width: 3; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #e0a526; stroke-width: 4; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .gen { fill: #e0a526; }
+    .ready { fill: #2f8f5b; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#e0a526" stop-opacity="0.14"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#f1d5c2" stop-opacity="0.50"/><stop offset="1" stop-color="#f1d5c2" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#2b4a52"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">An agent session</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">sharded by session id;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">one request at a time</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the service: everything the platform runs for you -->
+  <rect id="service" class="boundary" x="1060" y="220" width="1280" height="1500" rx="20"/>
+  <text class="sans note" x="1100" y="270">your service, on ankka</text>
+
+  <!-- the caller -->
+  <g id="caller">
+    <rect class="glassbox" x="1460" y="300" width="480" height="140" rx="18"/>
+    <text class="sans label" x="1700" y="350" text-anchor="middle">caller</text>
+    <text class="sans sub" x="1700" y="405" text-anchor="middle">names a session id</text>
+  </g>
+  <path class="line" d="M1700 440 L1700 516" marker-end="url(#arrow)"/>
+
+  <!-- the agent, your component -->
+  <g id="agent">
+    <rect class="glassbox focus" x="1160" y="520" width="1080" height="220" rx="18"/>
+    <text class="sans label" x="1700" y="580" text-anchor="middle">agent</text>
+    <text class="sans sub" x="1700" y="640" text-anchor="middle">one instance per session; one request at a time</text>
+    <text class="sans sub" x="1700" y="695" text-anchor="middle">tools and guardrails: yours, run by the platform</text>
+  </g>
+  <path class="line" d="M1700 740 L1700 816" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1740" y="778">returns an effect</text>
+
+  <!-- the loop, the platform's -->
+  <g id="loop">
+    <rect class="slatebox" x="1160" y="820" width="1080" height="560" rx="18"/>
+    <text class="sans label" x="1200" y="880">the loop</text>
+    <text class="sans sub" x="1460" y="882">the platform's, not the agent's</text>
+    <text class="sans small" x="1200" y="960">1  input guardrails</text>
+    <text class="sans small" x="1200" y="1024">2  assemble instructions, memory, tools</text>
+    <text class="sans small" x="1200" y="1088">3  call the model</text>
+    <text class="sans small" x="1200" y="1152">4  run tools, call again: 100 round trips at most</text>
+    <text class="sans small" x="1200" y="1216">5  output guardrails</text>
+    <text class="sans small" x="1200" y="1280">6  write memory, reply</text>
+  </g>
+  <path class="line" d="M1700 1380 L1700 1456" marker-end="url(#write)"/>
+
+  <!-- session memory, an entity -->
+  <g id="memory">
+    <rect class="store" x="1160" y="1460" width="1080" height="200" rx="10"/>
+    <text class="mono code" x="1700" y="1530" text-anchor="middle">ankka-session-memory</text>
+    <text class="sans sub" x="1700" y="1600" text-anchor="middle">an event sourced entity, one per session</text>
+  </g>
+
+  <!-- the model provider, outside the service -->
+  <path class="line" d="M2240 1088 L2416 1088" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <g id="provider">
+    <rect class="outside" x="2400" y="960" width="420" height="260" rx="18"/>
+    <text class="sans label" x="2610" y="1030" text-anchor="middle">model</text>
+    <text class="sans sub" x="2610" y="1095" text-anchor="middle">provider</text>
+    <text class="sans sub" x="2610" y="1150" text-anchor="middle">Anthropic, OpenAI</text>
+    <text class="sans note" x="2620" y="1280" text-anchor="middle">the runtime calls it,</text>
+    <text class="sans note" x="2620" y="1335" text-anchor="middle">not your code</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">a second request to the same session waits its turn;</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">the memory is an entity, so it can be rebuilt and consumed like any other</text>
+</svg>

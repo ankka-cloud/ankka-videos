@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">One CLI, two installations</title>
+  <desc id="d">One command, ankka services apply -f service.json, with arrows into two dashed regions: a small one, a kind cluster on a laptop, and a large one, a GKE cluster in the cloud. Each holds a control plane and the same service, orders, Ready. The laptop's base domain is 127.0.0.1.sslip.io, with images loaded into the node, a certificate authority inside the cluster and a domain that resolves to 127.0.0.1. The cloud's base domain is its own, with a cloud provider, Workload Identity and a domain that resolves to a load balancer.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#111f26; --slate:#1e2e3a; --ink:#f5f8f7; --ink2:#dfe8e6; --ink3:#ccd9d6; --amber:#f0b83c; --amber-ink:#13343b; --green:#8fe0ad; --red:#ffc4bc; --glass:rgba(255,255,255,0.05); --glass-line:rgba(255,255,255,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(255,255,255,0.08); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .pill { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .ready { fill: var(--green); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#111f26"/><rect width="3840" height="2160" fill="url(#mesh)"/><rect width="3840" height="2160" fill="url(#glow)"/><rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">One CLI, two installations</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">Same command, same descriptor,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">on a laptop and in the cloud.</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the one command -->
+  <rect class="glassbox focus" x="1300" y="300" width="1240" height="180" rx="20"/>
+  <text class="mono code" x="1920" y="390" text-anchor="middle">ankka services apply -f service.json</text>
+
+  <!-- arrows to each control plane -->
+  <path class="line" d="M1760 480 L1760 560 L1470 560 L1470 900" marker-end="url(#arrow)"/>
+  <path class="line" d="M2080 480 L2080 560 L2370 560 L2370 640" marker-end="url(#arrow)"/>
+
+  <!-- the laptop: small -->
+  <rect class="boundary" x="1060" y="900" width="820" height="1000" rx="20"/>
+  <text class="sans label" x="1100" y="970">a kind cluster on a laptop</text>
+  <rect class="slatebox" x="1200" y="1040" width="540" height="160" rx="18"/>
+  <text class="sans label" x="1470" y="1120" text-anchor="middle">control plane</text>
+  <rect class="glassbox" x="1200" y="1270" width="540" height="160" rx="18"/>
+  <text class="mono code" x="1240" y="1350">orders</text>
+  <rect class="ready" x="1560" y="1322" width="150" height="56" rx="28"/>
+  <text class="mono pill" x="1635" y="1352" text-anchor="middle">Ready</text>
+  <text class="sans sub" x="1100" y="1510">base domain</text>
+  <text class="mono code" x="1100" y="1570">127.0.0.1.sslip.io</text>
+  <text class="sans sub" x="1100" y="1670">images loaded into the node</text>
+  <text class="sans sub" x="1100" y="1730">a certificate authority inside</text>
+  <text class="sans sub" x="1100" y="1790">domain resolves to 127.0.0.1</text>
+
+  <!-- the cloud: large -->
+  <rect class="boundary" x="1960" y="640" width="820" height="1260" rx="20"/>
+  <text class="sans label" x="2000" y="710">a GKE cluster in the cloud</text>
+  <rect class="slatebox" x="2100" y="780" width="540" height="160" rx="18"/>
+  <text class="sans label" x="2370" y="860" text-anchor="middle">control plane</text>
+  <rect class="slatebox" x="2100" y="1010" width="540" height="160" rx="18"/>
+  <text class="mono code" x="2370" y="1070" text-anchor="middle">ankka-gcp</text>
+  <text class="sans sub" x="2370" y="1130" text-anchor="middle">the cloud provider</text>
+  <rect class="glassbox" x="2100" y="1270" width="540" height="160" rx="18"/>
+  <text class="mono code" x="2140" y="1350">orders</text>
+  <rect class="ready" x="2460" y="1322" width="150" height="56" rx="28"/>
+  <text class="mono pill" x="2535" y="1352" text-anchor="middle">Ready</text>
+  <text class="sans sub" x="2000" y="1510">base domain</text>
+  <text class="mono code" x="2000" y="1570">&lt;base domain&gt;</text>
+  <text class="sans sub" x="2000" y="1670">images pulled from a registry</text>
+  <text class="sans sub" x="2000" y="1730">Workload Identity, no key file</text>
+  <text class="sans sub" x="2000" y="1790">domain resolves to a load balancer</text>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1964" text-anchor="middle">The local platform is the same platform a cloud cluster runs.</text>
+</svg>

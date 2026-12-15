@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">A session</title>
+  <desc id="d">Nine seconds. Three requests to one session arrive. The first enters the agent and the platform's loop runs it; the other two wait. When it finishes, its turn is written to session memory as an event, and the second request runs, then the third, each adding an event. Each turn is an event in the session's memory, an entity like any other.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 48px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .outside { fill: none; stroke: #ccd9d6; stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .event { fill: #f0b83c; }
+    text { dominant-baseline: middle; }
+
+    /* 9 s scene */
+    .a { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .mv { transform-box: fill-box; transform-origin: center; }
+
+    /* three requests arrive at 0.6, 1.0, 1.4 s; each enters the agent in its turn and leaves when its turn is written */
+    .r1 { animation-name: r1; } @keyframes r1 { 0%,6.67% { opacity:0; transform: translateY(0) } 10%,22.2% { opacity:1; transform: translateY(0) } 26.7%,40% { opacity:1; transform: translateY(250px) } 43.3%,100% { opacity:0; transform: translateY(250px) } }
+    .r2 { animation-name: r2; } @keyframes r2 { 0%,11.1% { opacity:0; transform: translateY(0) } 14.4%,46.7% { opacity:1; transform: translateY(0) } 51.1%,62.2% { opacity:1; transform: translateY(250px) } 65.6%,100% { opacity:0; transform: translateY(250px) } }
+    .r3 { animation-name: r3; } @keyframes r3 { 0%,15.6% { opacity:0; transform: translateY(0) } 18.9%,66.7% { opacity:1; transform: translateY(0) } 71.1%,80% { opacity:1; transform: translateY(250px) } 83.3%,100% { opacity:0; transform: translateY(250px) } }
+    /* a request turns amber as it enters */
+    .b1 { animation-name: b1; } @keyframes b1 { 0%,22.2% { fill: rgba(255,255,255,0.05) } 26.7%,100% { fill:#f0b83c } }
+    .b2 { animation-name: b2; } @keyframes b2 { 0%,46.7% { fill: rgba(255,255,255,0.05) } 51.1%,100% { fill:#f0b83c } }
+    .b3 { animation-name: b3; } @keyframes b3 { 0%,66.7% { fill: rgba(255,255,255,0.05) } 71.1%,100% { fill:#f0b83c } }
+    .x1 { animation-name: x1; } @keyframes x1 { 0%,22.2% { fill:#f5f8f7 } 26.7%,100% { fill:#13343b } }
+    .x2 { animation-name: x2; } @keyframes x2 { 0%,46.7% { fill:#f5f8f7 } 51.1%,100% { fill:#13343b } }
+    .x3 { animation-name: x3; } @keyframes x3 { 0%,66.7% { fill:#f5f8f7 } 71.1%,100% { fill:#13343b } }
+    /* the loop runs while a request is inside */
+    .s-loop { animation-name: s-loop; } @keyframes s-loop { 0%,25% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 27%,39% { stroke:#f0b83c; stroke-width:4 } 41%,50% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 52%,61% { stroke:#f0b83c; stroke-width:4 } 63%,70% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 72%,79% { stroke:#f0b83c; stroke-width:4 } 81%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    /* each turn becomes an event in memory */
+    .m1 { animation-name: m1; } @keyframes m1 { 0%,40% { opacity:0; transform: scale(0.8) } 43.3%,100% { opacity:1; transform: scale(1) } }
+    .m2 { animation-name: m2; } @keyframes m2 { 0%,62.2% { opacity:0; transform: scale(0.8) } 65.6%,100% { opacity:1; transform: scale(1) } }
+    .m3 { animation-name: m3; } @keyframes m3 { 0%,80% { opacity:0; transform: scale(0.8) } 83.3%,100% { opacity:1; transform: scale(1) } }
+    /* captions */
+    .c1 { animation-name: c1; } @keyframes c1 { 0%,28.9% { opacity:0 } 33.3%,82.2% { opacity:1 } 86.7%,100% { opacity:0 } }
+    .c2 { animation-name: c2; } @keyframes c2 { 0%,82.2% { opacity:0 } 86.7%,100% { opacity:1 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">A session</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">three requests, one at a time;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">memory grows as events</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980; the geometry of DG-10 -->
+
+  <!-- the service -->
+  <rect id="service" class="boundary" x="1060" y="220" width="1280" height="1500" rx="20"/>
+  <text class="sans note" x="1100" y="270">your service, on ankka</text>
+  <text class="mono code" x="1200" y="350">session a1b2</text>
+
+  <!-- the agent, your component -->
+  <g id="agent">
+    <rect class="glassbox" x="1160" y="520" width="1080" height="220" rx="18"/>
+    <text class="sans label" x="1200" y="585">agent</text>
+    <text class="sans sub" x="1200" y="650">one request</text>
+    <text class="sans sub" x="1200" y="700">at a time</text>
+  </g>
+  <path class="line" d="M1700 740 L1700 816" marker-end="url(#arrow)"/>
+
+  <!-- the loop, the platform's -->
+  <g id="loop">
+    <rect class="slatebox a s-loop" x="1160" y="820" width="1080" height="560" rx="18"/>
+    <text class="sans label" x="1200" y="880">the loop</text>
+    <text class="sans sub" x="1460" y="882">the platform's, not the agent's</text>
+    <text class="sans small" x="1200" y="960">1  input guardrails</text>
+    <text class="sans small" x="1200" y="1024">2  assemble instructions, memory, tools</text>
+    <text class="sans small" x="1200" y="1088">3  call the model</text>
+    <text class="sans small" x="1200" y="1152">4  run tools, call again: 100 round trips at most</text>
+    <text class="sans small" x="1200" y="1216">5  output guardrails</text>
+    <text class="sans small" x="1200" y="1280">6  write memory, reply</text>
+  </g>
+  <path class="line" d="M1700 1380 L1700 1456" marker-end="url(#write)"/>
+
+  <!-- session memory, an entity whose events are the turns -->
+  <g id="memory">
+    <rect class="store" x="1160" y="1460" width="1080" height="200" rx="10"/>
+    <text class="mono code" x="1200" y="1530">ankka-session-memory</text>
+    <text class="sans sub" x="1200" y="1600">an event sourced entity</text>
+    <g class="a mv m1"><rect class="event" x="1900" y="1515" width="90" height="90" rx="14"/><text class="mono pill" x="1945" y="1562" text-anchor="middle">1</text></g>
+    <g class="a mv m2"><rect class="event" x="2010" y="1515" width="90" height="90" rx="14"/><text class="mono pill" x="2055" y="1562" text-anchor="middle">2</text></g>
+    <g class="a mv m3"><rect class="event" x="2120" y="1515" width="90" height="90" rx="14"/><text class="mono pill" x="2165" y="1562" text-anchor="middle">3</text></g>
+  </g>
+
+  <!-- the model provider, outside the service -->
+  <path class="line" d="M2240 1088 L2396 1088" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <g id="provider">
+    <rect class="outside" x="2400" y="960" width="420" height="260" rx="18"/>
+    <text class="sans label" x="2610" y="1030" text-anchor="middle">model</text>
+    <text class="sans sub" x="2610" y="1095" text-anchor="middle">provider</text>
+    <text class="sans sub" x="2610" y="1150" text-anchor="middle">Anthropic, OpenAI</text>
+  </g>
+
+  <!-- three requests, queued at the top; each moves 250 px down into the agent in its turn -->
+  <g class="a mv r1"><rect class="glassbox a b1" x="1620" y="300" width="200" height="100" rx="14"/><text class="mono code a x1" x="1720" y="352" text-anchor="middle">req 1</text></g>
+  <g class="a mv r2"><rect class="glassbox a b2" x="1830" y="300" width="200" height="100" rx="14"/><text class="mono code a x2" x="1930" y="352" text-anchor="middle">req 2</text></g>
+  <g class="a mv r3"><rect class="glassbox a b3" x="2040" y="300" width="200" height="100" rx="14"/><text class="mono code a x3" x="2140" y="352" text-anchor="middle">req 3</text></g>
+
+  <!-- captions -->
+  <text class="sans note a c1" x="1920" y="1830" text-anchor="middle">requests to one session run one at a time; the rest wait in a queue</text>
+  <text class="sans note a c2" x="1920" y="1830" text-anchor="middle">each turn is an event in the session's memory, an entity like any other</text>
+</svg>

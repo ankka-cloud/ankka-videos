@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">A guarded agent</title>
+  <desc id="d">Inside a dashed boundary, your service on ankka, a message passes left to right through a guardrail on the way in, the agent, and a guardrail on the way out. The agent talks to a model that sits outside the service. Below, two things can happen to what the model asks for: a tool that needs it waits for a person's approval, and a tool call goes to an entity, whose own rule decides and here refuses it, the refusal returning to the agent. At the bottom, typed answers: a choice, a score, or a yes or no, where free text would be a risk. The checks are amber: both guardrails, the approval, the entity's rule and the typed answers. The runtime runs the model loop and your code never holds the model's key.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #ffc4bc; stroke-width: 4; }
+    .rule { stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#ffc4bc"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">A guarded agent:</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">a check on the way in,</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">and on the way out</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <g id="model">
+    <rect class="glassbox" x="1620" y="200" width="600" height="200" rx="18"/>
+    <text class="sans label" x="1920" y="269" text-anchor="middle">model</text>
+    <text class="sans sub" x="1920" y="339" text-anchor="middle">outside your service</text>
+  </g>
+  <rect class="boundary" x="1020" y="500" width="1800" height="1340" rx="20"/>
+  <text class="sans note" x="1070" y="560" text-anchor="start">your service, on ankka</text>
+  <g id="input-guardrail">
+    <rect class="slatebox focus" x="1080" y="640" width="480" height="240" rx="18"/>
+    <text class="sans label" x="1320" y="729" text-anchor="middle">guardrail</text>
+    <text class="sans sub" x="1320" y="799" text-anchor="middle">on the way in</text>
+  </g>
+  <g id="agent">
+    <rect class="glassbox" x="1680" y="640" width="480" height="240" rx="18"/>
+    <text class="sans label" x="1920" y="729" text-anchor="middle">agent</text>
+    <text class="sans sub" x="1920" y="799" text-anchor="middle">the model loop</text>
+  </g>
+  <g id="output-guardrail">
+    <rect class="slatebox focus" x="2280" y="640" width="480" height="240" rx="18"/>
+    <text class="sans label" x="2520" y="729" text-anchor="middle">guardrail</text>
+    <text class="sans sub" x="2520" y="799" text-anchor="middle">on the way out</text>
+  </g>
+  <path class="line" d="M1560 760 L1676 760" marker-end="url(#arrow)"/>
+  <path class="line" d="M2160 760 L2276 760" marker-end="url(#arrow)"/>
+  <path class="line" d="M1880 640 L1880 404" marker-end="url(#arrow)"/>
+  <path class="line" d="M1960 400 L1960 636" marker-end="url(#arrow)"/>
+  <g id="approval">
+    <rect class="slatebox focus" x="1080" y="1080" width="480" height="240" rx="18"/>
+    <text class="sans label" x="1320" y="1169" text-anchor="middle">approval</text>
+    <text class="sans sub" x="1320" y="1239" text-anchor="middle">a person says yes</text>
+  </g>
+  <g id="entity">
+    <rect class="glassbox focus" x="2280" y="1080" width="480" height="240" rx="18"/>
+    <text class="sans label" x="2520" y="1169" text-anchor="middle">entity</text>
+    <text class="sans sub" x="2520" y="1239" text-anchor="middle">its own rule decides</text>
+  </g>
+  <path class="line" d="M1860 880 L1860 1160 L1564 1160" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1710" y="1110" text-anchor="middle">waits for</text>
+  <path class="line" d="M1980 880 L1980 1160 L2276 1160" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2130" y="1110" text-anchor="middle">a tool call</text>
+  <path class="refusal" d="M2276 1250 L1920 1250 L1920 884" marker-end="url(#arrow-red)"/>
+  <g id="refused">
+    <rect x="2020" y="1290" width="220" height="72" rx="36" fill="#ffc4bc"/>
+    <text class="mono pill" x="2130" y="1328" text-anchor="middle">refused</text>
+  </g>
+  <g id="typed">
+    <rect class="slatebox focus" x="1080" y="1520" width="1680" height="240" rx="18"/>
+    <text class="sans label" x="1920" y="1609" text-anchor="middle">typed answers</text>
+    <text class="sans sub" x="1920" y="1679" text-anchor="middle">a choice, a score, a yes or no, where free text would be a risk</text>
+  </g>
+  <text class="sans note" x="1920" y="1920" text-anchor="middle">the runtime runs the model loop; your code never holds the model's key</text>
+
+  </g>
+</svg>

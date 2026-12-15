@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The developer journey</title>
+  <desc id="d">Four stages left to right: discover, understand, play, build. Under each, the episodes that serve it: the demo and two explainers under discover; the ten explainers under understand; the first four quickstarts and the five language variants under play; quickstarts five to nine under build. Below, a note that after build the docs, the skills and ankka mcp carry the rest.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    text { dominant-baseline: middle; }
+
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The developer journey</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">where each episode sits,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">and where the videos stop</text>
+  <g id="discover">
+    <text class="sans label" x="1245" y="300" text-anchor="middle">discover</text>
+    <text class="sans sub" x="1245" y="366" text-anchor="middle">notice it</text>
+    <rect class="glassbox" x="1027" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1095" y="585" text-anchor="middle">D1</text>
+  </g>
+  <g id="understand">
+    <text class="sans label" x="1695" y="300" text-anchor="middle">understand</text>
+    <text class="sans sub" x="1695" y="366" text-anchor="middle">how it thinks</text>
+    <rect class="glassbox" x="1477" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1545" y="585" text-anchor="middle">X1</text>
+    <rect class="glassbox" x="1627" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1695" y="585" text-anchor="middle">X2</text>
+    <rect class="glassbox" x="1777" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1845" y="585" text-anchor="middle">X3</text>
+    <rect class="glassbox" x="1477" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1545" y="697" text-anchor="middle">X4</text>
+    <rect class="glassbox" x="1627" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1695" y="697" text-anchor="middle">X5</text>
+    <rect class="glassbox" x="1777" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1845" y="697" text-anchor="middle">X6</text>
+    <rect class="glassbox" x="1477" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1545" y="809" text-anchor="middle">X7</text>
+    <rect class="glassbox" x="1627" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1695" y="809" text-anchor="middle">X8</text>
+    <rect class="glassbox" x="1777" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1845" y="809" text-anchor="middle">X9</text>
+    <rect class="glassbox" x="1477" y="876" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1545" y="921" text-anchor="middle">X10</text>
+  </g>
+  <g id="play">
+    <text class="sans label" x="2145" y="300" text-anchor="middle">play</text>
+    <text class="sans sub" x="2145" y="366" text-anchor="middle">succeed once</text>
+    <rect class="glassbox" x="1927" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1995" y="585" text-anchor="middle">Q1</text>
+    <rect class="glassbox" x="2077" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2145" y="585" text-anchor="middle">Q2</text>
+    <rect class="glassbox" x="2227" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2295" y="585" text-anchor="middle">Q3</text>
+    <rect class="glassbox" x="1927" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1995" y="697" text-anchor="middle">Q4</text>
+    <rect class="glassbox" x="2077" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2145" y="697" text-anchor="middle">L1</text>
+    <rect class="glassbox" x="2227" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2295" y="697" text-anchor="middle">L2</text>
+    <rect class="glassbox" x="1927" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="1995" y="809" text-anchor="middle">L3</text>
+    <rect class="glassbox" x="2077" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2145" y="809" text-anchor="middle">L4</text>
+    <rect class="glassbox" x="2227" y="764" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2295" y="809" text-anchor="middle">L5</text>
+  </g>
+  <g id="build">
+    <text class="sans label" x="2595" y="300" text-anchor="middle">build</text>
+    <text class="sans sub" x="2595" y="366" text-anchor="middle">a real problem</text>
+    <rect class="glassbox" x="2377" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2445" y="585" text-anchor="middle">Q5</text>
+    <rect class="glassbox" x="2527" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2595" y="585" text-anchor="middle">Q6</text>
+    <rect class="glassbox" x="2677" y="540" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2745" y="585" text-anchor="middle">Q7</text>
+    <rect class="glassbox" x="2377" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2445" y="697" text-anchor="middle">Q8</text>
+    <rect class="glassbox" x="2527" y="652" width="136" height="88" rx="10"/>
+    <text class="mono small" x="2595" y="697" text-anchor="middle">Q9</text>
+  </g>
+  <path class="line" d="M1020 440 L2814 440" marker-end="url(#arrow)"/>
+  <g id="after">
+    <rect class="boundary" x="1020" y="1180" width="1800" height="200" rx="20"/>
+    <text class="sans sub" x="1920" y="1250" text-anchor="middle">after build: the docs, the skills and <tspan class="mono">ankka mcp</tspan></text>
+    <text class="sans sub" x="1920" y="1316" text-anchor="middle">carry the rest; the videos hand over here</text>
+  </g>
+  <text class="sans note" x="1920" y="1600" text-anchor="middle">a short on any channel points at one of these;</text>
+  <text class="sans note" x="1920" y="1665" text-anchor="middle">each of these points at the next and at its docs page</text>
+</svg>

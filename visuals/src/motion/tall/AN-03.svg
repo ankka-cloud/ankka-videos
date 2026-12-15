@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">AN-03: a descriptor becoming Ready</title>
+  <desc id="d">Animated DG-07. The descriptor is applied and stamped generation 1; the control plane projects it into an AnkkaService; the operator reconciles the namespace: database, certificates, route, then an instance that joins; the status appears as UpdateInProgress and turns Ready, generation 1, confirmed. Ten seconds, two of them held.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .gen { fill: #f0b83c; }
+    .ready { fill: #8fe0ad; }
+    .progress { fill: #f0b83c; }
+    text { dominant-baseline: middle; }
+
+    /* timeline: 10 s, looping for the preview; 1% = 100 ms */
+    .a { animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .pop { transform-box: fill-box; transform-origin: center; }
+    .f1  { animation-name: f1; }  @keyframes f1  { 0%,4%  { opacity:0 } 7%,100%  { opacity:1 } }
+    .f2  { animation-name: f2; }  @keyframes f2  { 0%,8%  { opacity:0; transform: scale(0.6) } 11%,100% { opacity:1; transform: scale(1) } }
+    .f3  { animation-name: f3; }  @keyframes f3  { 0%,14% { opacity:0 } 17%,100% { opacity:1 } }
+    .f4  { animation-name: f4; }  @keyframes f4  { 0%,24% { opacity:0 } 27%,100% { opacity:1 } }
+    .f5  { animation-name: f5; }  @keyframes f5  { 0%,27% { opacity:0 } 30%,100% { opacity:1 } }
+    .f6  { animation-name: f6; }  @keyframes f6  { 0%,30% { opacity:0; transform: scale(0.6) } 33%,100% { opacity:1; transform: scale(1) } }
+    .f7  { animation-name: f7; }  @keyframes f7  { 0%,38% { opacity:0 } 41%,100% { opacity:1 } }
+    .f8  { animation-name: f8; }  @keyframes f8  { 0%,48% { opacity:0 } 51%,100% { opacity:1 } }
+    .f9  { animation-name: f9; }  @keyframes f9  { 0%,52% { opacity:0 } 55%,100% { opacity:1 } }
+    .f10 { animation-name: f10; } @keyframes f10 { 0%,57% { opacity:0 } 60%,100% { opacity:1 } }
+    .f11 { animation-name: f11; } @keyframes f11 { 0%,62% { opacity:0 } 65%,100% { opacity:1 } }
+    .f12 { animation-name: f12; } @keyframes f12 { 0%,67% { opacity:0 } 70%,100% { opacity:1 } }
+    .f13 { animation-name: f13; } @keyframes f13 { 0%,70% { opacity:0 } 73%,100% { opacity:1 } }
+    .f14 { animation-name: f14; } @keyframes f14 { 0%,72% { opacity:0 } 75%,100% { opacity:1 } }
+    .f15 { animation-name: f15; } @keyframes f15 { 0%,82% { opacity:0 } 85%,100% { opacity:1 } }
+    .f16 { animation-name: f16; } @keyframes f16 { 0%,85% { opacity:0 } 88%,100% { opacity:1 } }
+    .f17 { animation-name: f17; } @keyframes f17 { 0%,89% { opacity:0 } 92%,100% { opacity:1 } }
+    /* the instance count: 0 of 1 until it joins */
+    .before-join { animation-name: before-join; } @keyframes before-join { 0%,67% { opacity:0 } 70%,76% { opacity:1 } 79%,100% { opacity:0 } }
+    .after-join  { animation-name: after-join; }  @keyframes after-join  { 0%,76% { opacity:0 } 79%,100% { opacity:1 } }
+    /* the status pill: UpdateInProgress, then Ready */
+    .in-progress { animation-name: in-progress; } @keyframes in-progress { 0%,72% { opacity:0 } 75%,79% { opacity:1 } 82%,100% { opacity:0 } }
+    .is-ready    { animation-name: is-ready; }    @keyframes is-ready    { 0%,79% { opacity:0 } 82%,100% { opacity:1 } }
+
+    /* amber moves with the sentence */
+    .s-cp  { animation-name: s-cp; }  @keyframes s-cp  { 0%,17% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 20%,24% { stroke:#f0b83c; stroke-width:4 } 27%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-op  { animation-name: s-op; }  @keyframes s-op  { 0%,41% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 44%,79% { stroke:#f0b83c; stroke-width:4 } 82%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-you { animation-name: s-you; } @keyframes s-you { 0%,85% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 88%,100% { stroke:#f0b83c; stroke-width:4 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="150" dominant-baseline="auto">Desired and observed state</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="210" dominant-baseline="auto">what you asked for, stamped;</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="254" dominant-baseline="auto">what is there, with the stamp it answers</text>
+  <g transform="translate(-535.2 239.2) scale(0.56)">
+
+  <!-- static structure -->
+  <g id="you">
+    <rect class="glassbox a s-you" x="1060" y="260" width="560" height="200" rx="18"/>
+    <text class="mono small" x="1340" y="325" text-anchor="middle">ankka services apply</text>
+    <text class="sans sub" x="1340" y="395" text-anchor="middle">you, or a deploy token</text>
+  </g>
+  <g id="controlplane">
+    <rect class="slatebox a s-cp" x="2180" y="260" width="600" height="200" rx="18"/>
+    <text class="sans label" x="2480" y="325" text-anchor="middle">control plane</text>
+    <text class="sans sub" x="2480" y="395" text-anchor="middle">an ankka application</text>
+  </g>
+  <g id="operator">
+    <rect class="slatebox a s-op" x="2180" y="920" width="600" height="200" rx="18"/>
+    <text class="sans label" x="2480" y="985" text-anchor="middle">operator</text>
+    <text class="sans sub" x="2480" y="1055" text-anchor="middle">not an ankka application</text>
+  </g>
+  <g id="namespace">
+    <rect class="boundary" x="1060" y="920" width="1040" height="700" rx="20"/>
+    <text class="mono small" x="1100" y="980">namespace ankka-checkout</text>
+  </g>
+
+  <!-- apply: the descriptor, stamped -->
+  <g class="a f1">
+    <path class="line" d="M1620 360 L1696 360" marker-end="url(#arrow)"/>
+    <rect class="store" x="1700" y="260" width="400" height="200" rx="10"/>
+    <text class="mono code" x="1900" y="365" text-anchor="middle">service.json</text>
+  </g>
+  <g class="a f2 pop">
+    <rect class="gen" x="1980" y="232" width="150" height="56" rx="28"/>
+    <text class="mono pill" x="2055" y="262" text-anchor="middle">gen 1</text>
+  </g>
+
+  <!-- the control plane records it -->
+  <g class="a f3">
+    <path class="line" d="M2100 360 L2176 360" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- and projects it -->
+  <g class="a f4">
+    <path class="line" d="M2480 460 L2480 596" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2520" y="528">projects</text>
+  </g>
+  <g class="a f5">
+    <rect class="store" x="2180" y="600" width="600" height="200" rx="10"/>
+    <text class="mono code" x="2480" y="665" text-anchor="middle">AnkkaService</text>
+    <text class="mono small" x="2480" y="735" text-anchor="middle">orders</text>
+  </g>
+  <g class="a f6 pop">
+    <rect class="gen" x="2660" y="572" width="150" height="56" rx="28"/>
+    <text class="mono pill" x="2735" y="602" text-anchor="middle">gen 1</text>
+  </g>
+
+  <!-- the operator watches -->
+  <g class="a f7">
+    <path class="line" d="M2480 800 L2480 916" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2520" y="858">watched by</text>
+  </g>
+
+  <!-- and reconciles the namespace, one thing at a time -->
+  <g class="a f8">
+    <path class="line" d="M2180 1020 L2104 1020" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2000" y="880" text-anchor="middle">reconciles</text>
+  </g>
+  <g class="a f9">
+    <rect class="slatebox" x="1610" y="1060" width="460" height="200" rx="14"/>
+    <text class="sans label" x="1840" y="1125" text-anchor="middle">database</text>
+    <text class="sans sub" x="1840" y="1195" text-anchor="middle">one of its own</text>
+  </g>
+  <g class="a f10">
+    <rect class="slatebox" x="1110" y="1340" width="460" height="200" rx="14"/>
+    <text class="sans label" x="1340" y="1405" text-anchor="middle">certificates</text>
+    <text class="sans sub" x="1340" y="1475" text-anchor="middle">mutual TLS identity</text>
+  </g>
+  <g class="a f11">
+    <rect class="slatebox" x="1610" y="1340" width="460" height="200" rx="14"/>
+    <text class="sans label" x="1840" y="1405" text-anchor="middle">route</text>
+    <text class="sans sub" x="1840" y="1475" text-anchor="middle">exposed hostname</text>
+  </g>
+  <g class="a f12">
+    <rect class="slatebox" x="1110" y="1060" width="460" height="200" rx="14"/>
+    <text class="sans label" x="1340" y="1125" text-anchor="middle">instances</text>
+  </g>
+  <text class="sans sub a before-join" x="1340" y="1195" text-anchor="middle">0 of 1 joined</text>
+  <text class="sans sub a after-join" x="1340" y="1195" text-anchor="middle">1 of 1 joined</text>
+
+  <!-- observed state flows back -->
+  <g class="a f13">
+    <path class="dotted" d="M1200 920 L1200 806" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1240" y="862">observed</text>
+  </g>
+  <g class="a f14">
+    <rect class="glassbox" x="1060" y="620" width="700" height="180" rx="14"/>
+    <text class="mono small" x="1540" y="683">gen 1</text>
+  </g>
+  <g class="a in-progress">
+    <rect class="progress" x="1090" y="650" width="420" height="64" rx="32"/>
+    <text class="mono pill" x="1300" y="683" text-anchor="middle">UpdateInProgress</text>
+  </g>
+  <g class="a is-ready">
+    <rect class="ready" x="1090" y="650" width="180" height="64" rx="32"/>
+    <text class="mono pill" x="1180" y="683" text-anchor="middle">Ready</text>
+  </g>
+  <g class="a f15">
+    <text class="sans sub" x="1090" y="760">confirmed by a fresh report</text>
+  </g>
+  <g class="a f16">
+    <path class="dotted" d="M1200 620 L1200 466" marker-end="url(#arrow)"/>
+    <text class="mono small" x="1240" y="540">ankka services list</text>
+  </g>
+  <g class="a f17">
+    <text class="sans note" x="1920" y="1850" text-anchor="middle">every status report names the generation it describes,</text>
+    <text class="sans note" x="1920" y="1915" text-anchor="middle">so a late report can never overwrite a newer one</text>
+  </g>
+
+  </g>
+</svg>

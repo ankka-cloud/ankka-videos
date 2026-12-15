@@ -1,0 +1,228 @@
+{
+ "1": {
+  "code": {
+   "title": "A command handler",
+   "panels": [
+    {
+     "label": "ItemEntity.scala",
+     "lines": [
+      "def addItem(request: AddItem): Effect[Done] =",
+      "  if request.count <= 0 then",
+      "    effects.error(s\"count must be greater than zero, was ${request.count}\")",
+      "  else",
+      "»    effects.persist(ItemAdded(request.name, request.count)).thenReply(_ => Done)"
+     ]
+    }
+   ],
+   "note": "this line builds a value; nothing is written"
+  }
+ },
+ "5": {
+  "code": {
+   "title": "Each component kind has its own vocabulary",
+   "panels": [
+    {
+     "label": "an entity",
+     "lines": [
+      "effects",
+      "  .persist(ItemAdded(item))",
+      "  .thenReply(_ => Done)",
+      " ",
+      " "
+     ]
+    },
+    {
+     "label": "a workflow step",
+     "lines": [
+      "stepEffects",
+      "  .updateState(s)",
+      "  .thenTransitionTo(deposit)",
+      " ",
+      " "
+     ]
+    },
+    {
+     "label": "an agent",
+     "lines": [
+      "effects",
+      "  .systemMessage(\"...\")",
+      "  .userMessage(q)",
+      "  .tools(getWeather)",
+      "  .thenReply()"
+     ]
+    }
+   ],
+   "note": "all of them are values; none of them does anything"
+  }
+ },
+ "6": {
+  "code": {
+   "title": "A unit test, with nothing running",
+   "panels": [
+    {
+     "label": "ItemEntitySuite.scala",
+     "lines": [
+      "test(\"adding persists exactly one event and acknowledges\") {",
+      "  val kit    = EventSourcedTestKit.of(ItemEntity, \"item-1\")",
+      "»  val result = kit.call(ItemEntity.addItem)(AddItem(\"Widget\", 2))",
+      "  assertEquals(result.replyValue, Done)",
+      "  assertEquals(result.events, Vector(ItemAdded(\"Widget\", 2)))",
+      "}"
+     ]
+    }
+   ],
+   "note": "no actor system, no cluster, no database: milliseconds"
+  }
+ },
+ "7": {
+  "1": {
+   "code": {
+    "title": "A refusal is a value",
+    "panels": [
+     {
+      "label": "ItemEntity.scala",
+      "lines": [
+       "def addItem(request: AddItem): Effect[Done] =",
+       "  if request.count <= 0 then",
+       "»    effects.error(s\"count must be greater than zero, was ${request.count}\")",
+       "  else",
+       "    effects.persist(ItemAdded(request.name, request.count)).thenReply(_ => Done)"
+      ]
+     }
+    ],
+    "note": "nothing is persisted; the caller gets a typed failure"
+   }
+  },
+  "5": {
+   "code": {
+    "title": "The code travels with the refusal",
+    "panels": [
+     {
+      "label": "error code, and the status an HTTP endpoint answers with",
+      "lines": [
+       "ErrorCode.BadRequest    400    the default",
+       "ErrorCode.Conflict      409",
+       "ErrorCode.NotFound      404"
+      ]
+     }
+    ],
+    "note": "the endpoint needs no error mapping of its own"
+   }
+  },
+  "6": {
+   "code": {
+    "title": "A refusal is not an exception",
+    "panels": [
+     {
+      "prose": true,
+      "label": "a refusal",
+      "lines": [
+       "a decision the handler made",
+       "returned as a value",
+       "never retried",
+       "never logged as a failure"
+      ]
+     },
+     {
+      "prose": true,
+      "label": "an exception",
+      "lines": [
+       "a fault the handler did not decide",
+       "thrown",
+       "reported by the runtime as a fault",
+       " "
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "8": {
+  "1": "DG-03",
+  "5": "DG-09"
+ },
+ "9": {
+  "code": {
+   "title": "A query cannot persist",
+   "panels": [
+    {
+     "label": "ItemEntity.scala",
+     "lines": [
+      "»def getItem: ReadOnlyEffect[Item] = effects.reply(currentState)",
+      " ",
+      "val addItem = command(\"add-item\")(_.addItem)",
+      "»val getItem = query(\"get-item\")(_.getItem)"
+     ]
+    }
+   ],
+   "note": "a read-only effect is a reply or an error; in Scala the compiler checks it"
+  }
+ },
+ "10": {
+  "1": {
+   "code": {
+    "title": "Replay is safe",
+    "panels": [
+     {
+      "label": "ItemEntity.scala",
+      "lines": [
+       "def applyEvent(event: ItemEvent): Item = event match",
+       "»  case ItemAdded(name, count) => currentState.onAdded(name, count)"
+      ]
+     }
+    ],
+    "note": "only applyEvent runs during a replay, so rebuilding state has no side effects"
+   }
+  },
+  "4": {
+   "code": {
+    "title": "A handler cannot half-succeed",
+    "panels": [
+     {
+      "prose": true,
+      "label": "either",
+      "lines": [
+       "the events are written",
+       "and the reply is sent"
+      ]
+     },
+     {
+      "prose": true,
+      "label": "or",
+      "lines": [
+       "nothing is written",
+       "and the caller gets a failure"
+      ]
+     }
+    ],
+    "note": "the runtime applies an effect as a whole"
+   }
+  }
+ },
+ "11": {
+  "code": {
+   "title": "Before a handler returns",
+   "panels": [
+    {
+     "prose": true,
+     "label": "it may",
+     "lines": [
+      "compute whatever it needs",
+      "from its input",
+      "and its current state"
+     ]
+    },
+    {
+     "prose": true,
+     "label": "it must not",
+     "lines": [
+      "call a database",
+      "call over HTTP",
+      "call a model"
+     ]
+    }
+   ],
+   "note": "a value that is not repeatable, like the current time, goes into the event"
+  }
+ }
+}

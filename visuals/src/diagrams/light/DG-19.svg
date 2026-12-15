@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">Erasure</title>
+  <desc id="d">Four stores in a row, the journal, view rows, topics and backups, each hold the same record: an amount in the clear and a name as ciphertext. Every ciphertext is encrypted under one subject key, held in the keyring, which is apart from every database and backup. An erasure destroys that key. Afterwards the record reads amount 42.00 as written and name erased, in every copy, and nothing was rewritten.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root {
+      --base:#e6eeee; --slate:#cfe0dc; --ink:#13343b; --ink2:#2b4a52; --ink3:#4f6b72;
+      --amber:#e0a526; --amber-ink:#13343b; --green:#2f8f5b; --red:#b3382c;
+      --glass:rgba(19,52,59,0.05); --glass-line:rgba(19,52,59,0.20);
+      --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(19,52,59,0.10);
+    }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .station { fill: var(--amber); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/>
+    </marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+      <rect x="4" y="4" width="12" height="12" fill="#2b4a52"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Erasure</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">destroy one key; every</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">copy reads as erased</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <g id="store1">
+    <rect class="glassbox" x="1020" y="260" width="405" height="400" rx="18"/>
+    <text class="sans label" x="1222" y="335" text-anchor="middle">journal</text>
+    <text class="mono code" x="1060" y="460" style="font-size:40px">amount 42.00</text>
+    <text class="mono code" x="1060" y="565" style="font-size:40px">name</text>
+    <rect x="1180" y="535" width="205" height="60" rx="10" fill="rgba(240,184,60,0.18)" stroke="#e0a526" stroke-width="3"/>
+    <path d="M1200 565 h165" stroke="#e0a526" stroke-width="6" stroke-dasharray="14 10" fill="none"/>
+  </g>
+  <path class="line" d="M1282 595 L1282 800 L1650 800 L1650 936" marker-end="url(#arrow)" style="stroke:#e0a526;stroke-width:3"/>
+  <g id="store2">
+    <rect class="glassbox" x="1485" y="260" width="405" height="400" rx="18"/>
+    <text class="sans label" x="1687" y="335" text-anchor="middle">view rows</text>
+    <text class="mono code" x="1525" y="460" style="font-size:40px">amount 42.00</text>
+    <text class="mono code" x="1525" y="565" style="font-size:40px">name</text>
+    <rect x="1645" y="535" width="205" height="60" rx="10" fill="rgba(240,184,60,0.18)" stroke="#e0a526" stroke-width="3"/>
+    <path d="M1665 565 h165" stroke="#e0a526" stroke-width="6" stroke-dasharray="14 10" fill="none"/>
+  </g>
+  <path class="line" d="M1747 595 L1747 800 L1830 800 L1830 936" marker-end="url(#arrow)" style="stroke:#e0a526;stroke-width:3"/>
+  <g id="store3">
+    <rect class="glassbox" x="1950" y="260" width="405" height="400" rx="18"/>
+    <text class="sans label" x="2152" y="335" text-anchor="middle">topics</text>
+    <text class="mono code" x="1990" y="460" style="font-size:40px">amount 42.00</text>
+    <text class="mono code" x="1990" y="565" style="font-size:40px">name</text>
+    <rect x="2110" y="535" width="205" height="60" rx="10" fill="rgba(240,184,60,0.18)" stroke="#e0a526" stroke-width="3"/>
+    <path d="M2130 565 h165" stroke="#e0a526" stroke-width="6" stroke-dasharray="14 10" fill="none"/>
+  </g>
+  <path class="line" d="M2212 595 L2212 800 L2010 800 L2010 936" marker-end="url(#arrow)" style="stroke:#e0a526;stroke-width:3"/>
+  <g id="store4">
+    <rect class="glassbox" x="2415" y="260" width="405" height="400" rx="18"/>
+    <text class="sans label" x="2617" y="335" text-anchor="middle">backups</text>
+    <text class="mono code" x="2455" y="460" style="font-size:40px">amount 42.00</text>
+    <text class="mono code" x="2455" y="565" style="font-size:40px">name</text>
+    <rect x="2575" y="535" width="205" height="60" rx="10" fill="rgba(240,184,60,0.18)" stroke="#e0a526" stroke-width="3"/>
+    <path d="M2595 565 h165" stroke="#e0a526" stroke-width="6" stroke-dasharray="14 10" fill="none"/>
+  </g>
+  <path class="line" d="M2677 595 L2677 800 L2190 800 L2190 936" marker-end="url(#arrow)" style="stroke:#e0a526;stroke-width:3"/>
+  <text class="sans note" x="2300" y="850">a personal field, encrypted</text>
+  <text class="sans note" x="2300" y="910">under its subject's key</text>
+  <g id="keyring">
+    <rect class="slatebox focus" x="1420" y="940" width="1000" height="300" rx="18"/>
+    <text class="sans label" x="1920" y="1020" text-anchor="middle">keyring</text>
+    <text class="sans sub" x="1920" y="1100" text-anchor="middle">one key per data subject, apart</text>
+    <text class="sans sub" x="1920" y="1160" text-anchor="middle">from every database and backup</text>
+  </g>
+  <path class="line" d="M1920 1240 L1920 1476" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1960" y="1330">an erasure</text>
+  <text class="sans note" x="1960" y="1390">destroys the key</text>
+  <g id="after">
+    <rect class="glassbox" x="1320" y="1480" width="1200" height="330" rx="18"/>
+    <text class="sans sub" x="1380" y="1550">the same record, read from any copy</text>
+    <text class="mono code" x="1380" y="1650">amount 42.00</text>
+    <text class="sans note" x="1860" y="1650">as written</text>
+    <text class="mono code" x="1380" y="1740">name</text>
+    <text class="mono code" x="1540" y="1740" style="fill:#b3382c">erased</text>
+  </g>
+  <text class="sans note" x="1920" y="1900" text-anchor="middle">nothing is rewritten; the backups hold only ciphertext</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">What the runtime is built on</title>
+  <desc id="d">A stack. Your components on top, in four groups, each over what hosts it inside the ankka runtime: entities, workflows and agents as sharded actors, one per id; views and consumers as projections of a source's changes; timed actions as a swept table of due calls; endpoints as a route tree. Under the runtime, Apache Pekko. Under that, one Postgres per service. A bracket marks the runtime and Pekko as Apache 2.0.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .amberline { fill: none; stroke: #f0b83c; stroke-width: 4; }
+    .ambertext { font-size: 56px; font-weight: 500; fill: #f0b83c; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">What the runtime is built on</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">each kind of component,</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">over what hosts it</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+    <!-- title, in the left margin -->
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+  <!-- four columns 370 wide at x 1060 1470 1880 2290; components y 330..520; runtime y 620..1020; Pekko y 1080..1280; Postgres y 1340..1520 -->
+
+  <text class="sans note" x="1060" y="270">your components</text>
+  <g id="runtime">
+    <rect class="slatebox" x="1020" y="620" width="1680" height="400" rx="18"/>
+    <text class="sans label" x="1060" y="690">ankka runtime</text>
+    <text class="sans note" x="2660" y="690" text-anchor="end">the component client routes every call</text>
+  </g>
+  <g id="col1">
+    <rect class="glassbox" x="1060" y="330" width="370" height="190" rx="18"/>
+    <text class="sans label" x="1245" y="395" text-anchor="middle">entities</text>
+    <text class="sans sub" x="1245" y="460" text-anchor="middle">workflows, agents</text>
+    <path class="line" d="M1245 520 L1245 614" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1060" y="760" width="370" height="200" rx="14"/>
+    <text class="sans small" x="1245" y="830" text-anchor="middle" style="font-weight:500">a sharded actor</text>
+    <text class="sans sub" x="1245" y="895" text-anchor="middle" style="font-size:38px">one for each id</text>
+  </g>
+  <g id="col2">
+    <rect class="glassbox" x="1470" y="330" width="370" height="190" rx="18"/>
+    <text class="sans label" x="1655" y="395" text-anchor="middle">views</text>
+    <text class="sans sub" x="1655" y="460" text-anchor="middle">consumers</text>
+    <path class="line" d="M1655 520 L1655 614" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1470" y="760" width="370" height="200" rx="14"/>
+    <text class="sans small" x="1655" y="830" text-anchor="middle" style="font-weight:500">a projection</text>
+    <text class="sans sub" x="1655" y="895" text-anchor="middle" style="font-size:38px">of a source's changes</text>
+  </g>
+  <g id="col3">
+    <rect class="glassbox" x="1880" y="330" width="370" height="190" rx="18"/>
+    <text class="sans label" x="2065" y="395" text-anchor="middle">timed actions</text>
+    <text class="sans sub" x="2065" y="460" text-anchor="middle">calls, later</text>
+    <path class="line" d="M2065 520 L2065 614" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1880" y="760" width="370" height="200" rx="14"/>
+    <text class="sans small" x="2065" y="830" text-anchor="middle" style="font-weight:500">a swept table</text>
+    <text class="sans sub" x="2065" y="895" text-anchor="middle" style="font-size:38px">of due calls</text>
+  </g>
+  <g id="col4">
+    <rect class="glassbox" x="2290" y="330" width="370" height="190" rx="18"/>
+    <text class="sans label" x="2475" y="395" text-anchor="middle">endpoints</text>
+    <text class="sans sub" x="2475" y="460" text-anchor="middle">HTTP, gRPC, MCP</text>
+    <path class="line" d="M2475 520 L2475 614" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="2290" y="760" width="370" height="200" rx="14"/>
+    <text class="sans small" x="2475" y="830" text-anchor="middle" style="font-weight:500">a route tree</text>
+    <text class="sans sub" x="2475" y="895" text-anchor="middle" style="font-size:38px">served by Pekko HTTP</text>
+  </g>
+  <text class="sans note" x="1285" y="570">hosted as</text>
+
+  <g id="pekko">
+    <rect class="slatebox" x="1020" y="1080" width="1680" height="200" rx="18"/>
+    <text class="sans label" x="1860" y="1150" text-anchor="middle">Apache Pekko</text>
+    <text class="sans sub" x="1860" y="1215" text-anchor="middle">actors, cluster sharding, persistence, projections, HTTP</text>
+  </g>
+
+  <g id="database">
+    <rect class="store" x="1020" y="1340" width="1680" height="180" rx="10"/>
+    <text class="mono code" x="1860" y="1405" text-anchor="middle">journal, snapshots, rows, timers</text>
+    <text class="sans sub" x="1860" y="1468" text-anchor="middle">one Postgres per service</text>
+  </g>
+
+  <!-- the licence, down the side of the runtime and Pekko -->
+  <g id="licence">
+    <path class="amberline" d="M2730 620 L2756 620 L2756 1280 L2730 1280"/>
+    <text class="sans ambertext" transform="translate(2800 950) rotate(90)" text-anchor="middle">Apache 2.0</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1860" y="1690" text-anchor="middle">built in Scala 3 on Apache Pekko,</text>
+  <text class="sans note" x="1860" y="1755" text-anchor="middle">with no licence condition on who runs it</text>
+
+  </g>
+</svg>

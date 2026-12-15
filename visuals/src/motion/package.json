@@ -1,0 +1,12 @@
+{
+  "name": "ankka-videos-motion",
+  "private": true,
+  "type": "module",
+  "description": "Renders the animated SVG scenes to MP4 frames. See render.mjs.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

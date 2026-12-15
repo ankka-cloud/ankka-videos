@@ -1,0 +1,8 @@
+node_modules/
+visuals/src/screens/
+visuals/render/
+*.mp4
+*.mov
+.DS_Store
+__pycache__/
+*.pyc

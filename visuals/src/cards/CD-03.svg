@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">CD-03 command lower-third</title>
+  <desc id="d">A slate band across the core width at the bottom of the frame carrying the command being typed, in mono, on a transparent background for overlay on a screen capture.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .ink { fill: #f5f8f7; } .ink2 { fill: #dfe8e6; } .ink3 { fill: #ccd9d6; } .amber { fill: #f0b83c; }
+    .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w600 { font-weight: 600; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+
+  </style>
+  <defs>
+  </defs>
+  <g id="lower-third">
+    <rect class="slatebox" x="1020" y="1900" width="1800" height="120" rx="14"/>
+    <text class="mono w500 amber" x="1070" y="1962" font-size="48">❯</text>
+    <text id="command" class="mono w400 ink" x="1130" y="1962" font-size="48">ankka services apply -f service.json</text>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">The sidecar protocol</title>
+  <desc id="d">Eight seconds. A pod of two containers: your process on loopback port 9010 and the runtime as a sidecar on 9011, speaking protobuf over gRPC. A command arrives at the runtime, the pod's outward face. The sidecar asks the process over loopback to handle the command. The process answers with an effect: persist this event, then reply. The runtime writes the journal; the process never touches anything durable.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .token { fill: #f0b83c; }
+    text { dominant-baseline: middle; }
+
+    /* 8 s scene */
+    .a { animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .mv { transform-box: fill-box; transform-origin: center; }
+
+    /* captions, one at a time, at 0.8 s, 2.4 s, 4.0 s, 5.44 s */
+    .c1 { animation-name: c1; } @keyframes c1 { 0%,10% { opacity:0 } 14%,30% { opacity:1 } 34%,100% { opacity:0 } }
+    .c2 { animation-name: c2; } @keyframes c2 { 0%,30% { opacity:0 } 34%,50% { opacity:1 } 54%,100% { opacity:0 } }
+    .c3 { animation-name: c3; } @keyframes c3 { 0%,50% { opacity:0 } 54%,68% { opacity:1 } 72%,100% { opacity:0 } }
+    .c4 { animation-name: c4; } @keyframes c4 { 0%,68% { opacity:0 } 72%,100% { opacity:1 } }
+
+    /* the amber token: four legs, each its own element */
+    .k1 { animation-name: k1; } @keyframes k1 { 0%,10% { opacity:0; transform: translateX(0) } 12.5% { opacity:1; transform: translateX(0) } 18.75% { opacity:1; transform: translateX(340px) } 21%,100% { opacity:0; transform: translateX(340px) } }
+    .k2 { animation-name: k2; } @keyframes k2 { 0%,30% { opacity:0; transform: translateY(0) } 32.5% { opacity:1; transform: translateY(0) } 38.75% { opacity:1; transform: translateY(-160px) } 41%,100% { opacity:0; transform: translateY(-160px) } }
+    .k3 { animation-name: k3; } @keyframes k3 { 0%,50% { opacity:0; transform: translateY(0) } 52.5% { opacity:1; transform: translateY(0) } 58.75% { opacity:1; transform: translateY(160px) } 61%,100% { opacity:0; transform: translateY(160px) } }
+    .k4 { animation-name: k4; } @keyframes k4 { 0%,68% { opacity:0; transform: translateY(0) } 70% { opacity:1; transform: translateY(0) } 76% { opacity:1; transform: translateY(230px) } 78%,100% { opacity:0; transform: translateY(230px) } }
+
+    /* the process decides, 3.1 s to 4.7 s; the journal takes the write from 6.1 s */
+    .s-proc { animation-name: s-proc; } @keyframes s-proc { 0%,37% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 40%,58% { stroke:#f0b83c; stroke-width:4 } 61%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-store { animation-name: s-store; } @keyframes s-store { 0%,74% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 77%,92% { stroke:#f0b83c; stroke-width:4 } 95%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">The sidecar protocol</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">the process decides;</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">the runtime does</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- title, in the left margin -->
+
+  <!-- the square core: x 1020..2820, y 180..1980; DG-09's process column, widened -->
+
+  <!-- the pod -->
+  <text class="sans sub" x="1920" y="260" text-anchor="middle">one pod, two containers</text>
+  <rect class="boundary" x="1420" y="300" width="1000" height="1000" rx="20"/>
+
+  <!-- your process -->
+  <g id="process">
+    <rect class="glassbox a s-proc" x="1470" y="360" width="900" height="260" rx="18"/>
+    <text class="sans label" x="1920" y="430" text-anchor="middle">your process</text>
+    <text class="mono code" x="1920" y="500" text-anchor="middle">:9010</text>
+    <text class="sans sub" x="1920" y="565" text-anchor="middle">Python or TypeScript</text>
+  </g>
+
+  <!-- the protocol between the two -->
+  <path class="line" d="M1700 620 L1700 816" marker-end="url(#arrow)"/>
+  <path class="line" d="M2140 820 L2140 624" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1920" y="692" text-anchor="middle">gRPC on loopback</text>
+  <text class="sans note" x="1920" y="746" text-anchor="middle">protobuf</text>
+
+  <!-- the runtime as a sidecar -->
+  <g id="sidecar">
+    <rect class="slatebox focus" x="1470" y="820" width="900" height="420" rx="18"/>
+    <text class="sans label" x="1920" y="890" text-anchor="middle">runtime</text>
+    <text class="sans sub" x="1920" y="950" text-anchor="middle">as a sidecar</text>
+    <text class="mono code" x="1920" y="1030" text-anchor="middle">:9011</text>
+    <text class="sans sub" x="1920" y="1120" text-anchor="middle">sharding, journal, timers,</text>
+    <text class="sans sub" x="1920" y="1175" text-anchor="middle">projections, HTTP, the cluster</text>
+  </g>
+
+  <!-- the command's way in, and the write's way down -->
+  <path class="line" d="M1080 1030 L1466 1030" marker-end="url(#arrow)"/>
+  <text class="mono code" x="1270" y="960" text-anchor="middle">add-item</text>
+  <path class="line" d="M1920 1240 L1920 1476" marker-end="url(#write)"/>
+
+  <!-- the database -->
+  <g id="database">
+    <rect class="store a s-store" x="1420" y="1480" width="1000" height="180" rx="10"/>
+    <text class="mono code" x="1920" y="1545" text-anchor="middle">journal</text>
+    <text class="sans sub" x="1920" y="1608" text-anchor="middle">one Postgres per service</text>
+  </g>
+
+  <!-- the token, one leg at a time -->
+  <circle class="token a mv k1" cx="1100" cy="1030" r="20"/>
+  <circle class="token a mv k2" cx="2140" cy="800" r="20"/>
+  <circle class="token a mv k3" cx="1700" cy="640" r="20"/>
+  <circle class="token a mv k4" cx="1920" cy="1240" r="20"/>
+
+  <!-- captions, one at a time -->
+  <text class="sans note a c1" x="1920" y="1830" text-anchor="middle">a command arrives at the runtime: the pod's outward face is the sidecar's</text>
+  <text class="sans note a c2" x="1920" y="1830" text-anchor="middle">the sidecar asks the process over loopback: handle this command</text>
+  <text class="sans note a c3" x="1920" y="1830" text-anchor="middle">the process answers with an effect: persist this event, then reply</text>
+  <text class="sans note a c4" x="1920" y="1830" text-anchor="middle">the runtime writes the journal; the process never touches anything durable</text>
+
+  </g>
+</svg>

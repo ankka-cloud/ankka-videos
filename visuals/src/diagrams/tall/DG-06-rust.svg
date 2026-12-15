@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">The shape of a service, Rust</title>
+  <desc id="d">The tree of the cart crate the Rust quickstart builds by hand with cargo: Cargo.toml and .cargo/config.toml; under src, domain.rs with serde types only, entity.rs, endpoint.rs and lib.rs, which registers them and emits the module's exports; under tests, cart.rs with the unit, endpoint and integration tests.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .dim { fill: #ccd9d6; }
+    .amber { fill: #f0b83c; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .guide { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-linecap: round; }
+    .bracket { fill: none; stroke: #dfe8e6; stroke-width: 3; stroke-linecap: round; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">The shape of a service</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">the page's tree, built by hand,</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">in Rust</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- title, in the left margin -->
+
+  <!-- the square core: x 1020..2820, y 180..1980; tree lines 110 px apart from y 400; depth d names start at x 1060 + 120 d -->
+  <g id="guides">
+    <path class="guide" d="M1080 440 L1080 1280"/>
+    <path class="guide" d="M1080 510 L1160 510 M1080 620 L1160 620 M1080 730 L1160 730 M1080 1280 L1160 1280"/>
+    <path class="guide" d="M1200 770 L1200 1170"/>
+    <path class="guide" d="M1200 840 L1280 840 M1200 950 L1280 950 M1200 1060 L1280 1060 M1200 1170 L1280 1170"/>
+    <path class="guide" d="M1200 1320 L1200 1390"/>
+    <path class="guide" d="M1200 1390 L1280 1390"/>
+  </g>
+
+  <g id="tree" class="mono code">
+    <text x="1060" y="400">cart/</text>
+    <text x="1180" y="510">Cargo.toml</text>
+    <text x="1180" y="620">.cargo/config.toml</text>
+    <text x="1180" y="730">src/</text>
+    <text x="1300" y="840">domain.rs</text>
+    <text x="1300" y="950">entity.rs</text>
+    <text x="1300" y="1060">endpoint.rs</text>
+    <text x="1300" y="1170" class="amber">lib.rs</text>
+    <text x="1180" y="1280">tests/</text>
+    <text x="1300" y="1390">cart.rs</text>
+  </g>
+  <text class="sans note" x="1552" y="1170">what is registered</text>
+
+  <g id="bracket-domain">
+    <path class="bracket" d="M2190 810 L2210 810 L2210 870 L2190 870 M2210 840 L2234 840"/>
+    <text class="sans label" x="2250" y="816">domain</text>
+    <text class="sans sub" x="2250" y="868">serde types only</text>
+  </g>
+  <g id="bracket-application">
+    <path class="bracket" d="M2190 920 L2210 920 L2210 980 L2190 980 M2210 950 L2234 950"/>
+    <text class="sans label" x="2250" y="926">application</text>
+    <text class="sans sub" x="2250" y="978">the entity</text>
+  </g>
+  <g id="bracket-api">
+    <path class="bracket" d="M2190 1030 L2210 1030 L2210 1090 L2190 1090 M2210 1060 L2234 1060"/>
+    <text class="sans label" x="2250" y="1036">api</text>
+    <text class="sans sub" x="2250" y="1088">the HTTP routes</text>
+  </g>
+  <g id="bracket-test">
+    <path class="bracket" d="M2190 1360 L2210 1360 L2210 1420 L2190 1420 M2210 1390 L2234 1390"/>
+    <text class="sans label" x="2250" y="1366">test</text>
+    <text class="sans sub" x="2250" y="1418">three tests, one file</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">lib.rs registers every component;</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">one you forget fails at startup, not at its first request</text>
+
+  </g>
+</svg>

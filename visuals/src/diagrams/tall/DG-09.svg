@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">Three ways to host a service</title>
+  <desc id="d">Three columns. JVM, for Scala, Java and Kotlin: your code and the runtime share one JVM in one container, and a handler is a method call. Process, for Python, TypeScript and Go: a pod of two containers, your process on loopback port 9010 and the runtime as a sidecar on 9011, speaking protobuf over gRPC. Module, for Rust: one container, the runtime with your WebAssembly module loaded into its JVM; the module has no network, no files and no clock of its own and calls across its memory. Beneath all three, one Postgres per service holds the journal, snapshots, rows and timers, and the runtime is its only writer. Your code decides; the runtime does everything durable and distributed, and only the runtime talks to the database and the model provider.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">Three ways to host a service</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">the runtime always owns</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">what is durable</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- title, in the left margin -->
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+  <!-- three columns, 520 wide, at x 1060 1680 2300; pods y 420..1300; journal y 1500..1680 -->
+
+  <!-- column 1: embedded -->
+  <g id="embedded">
+    <text class="sans label" x="1320" y="260" text-anchor="middle">JVM</text>
+    <text class="sans sub" x="1320" y="318" text-anchor="middle">Scala, Java, Kotlin</text>
+    <text class="sans sub" x="1320" y="372" text-anchor="middle">one JVM, one container</text>
+    <rect class="boundary" x="1060" y="420" width="520" height="880" rx="20"/>
+    <rect class="glassbox" x="1100" y="480" width="440" height="180" rx="18"/>
+    <text class="sans label" x="1320" y="545" text-anchor="middle">your code</text>
+    <text class="sans sub" x="1320" y="605" text-anchor="middle">the components</text>
+    <path class="line" d="M1200 660 L1200 736" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1240" y="698">a method call</text>
+    <rect id="rt-embedded" class="slatebox focus" x="1100" y="740" width="440" height="500" rx="18"/>
+    <text class="sans label" x="1320" y="810" text-anchor="middle">runtime</text>
+    <text class="sans sub" x="1320" y="900" text-anchor="middle">sharding, journal</text>
+    <text class="sans sub" x="1320" y="960" text-anchor="middle">projections, timers</text>
+    <text class="sans sub" x="1320" y="1020" text-anchor="middle">workflows, agents</text>
+    <text class="sans sub" x="1320" y="1080" text-anchor="middle">HTTP, the cluster</text>
+    <text class="sans sub" x="1320" y="1170" text-anchor="middle">in the same JVM</text>
+  </g>
+
+  <!-- column 2: process beside the sidecar -->
+  <g id="process">
+    <text class="sans label" x="1940" y="260" text-anchor="middle">process</text>
+    <text class="sans sub" x="1940" y="318" text-anchor="middle">Python, TypeScript, Go</text>
+    <text class="sans sub" x="1940" y="372" text-anchor="middle">two containers, one pod</text>
+    <rect class="boundary" x="1680" y="420" width="520" height="880" rx="20"/>
+    <rect id="proc-box" class="glassbox" x="1720" y="480" width="440" height="200" rx="18"/>
+    <text class="sans label" x="1940" y="545" text-anchor="middle">your process</text>
+    <text class="mono code" x="1940" y="620" text-anchor="middle">:9010</text>
+    <path id="proto-down" class="line" d="M1732 680 L1732 796" marker-end="url(#arrow)"/>
+    <path id="proto-up" class="line" d="M2148 800 L2148 684" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1940" y="712" text-anchor="middle">gRPC on loopback</text>
+    <text class="sans note" x="1940" y="766" text-anchor="middle">protobuf</text>
+    <rect id="rt-sidecar" class="slatebox focus" x="1720" y="800" width="440" height="440" rx="18"/>
+    <text class="sans label" x="1940" y="870" text-anchor="middle">runtime</text>
+    <text class="sans sub" x="1940" y="930" text-anchor="middle">as a sidecar</text>
+    <text class="mono code" x="1940" y="1010" text-anchor="middle">:9011</text>
+    <text class="sans sub" x="1940" y="1090" text-anchor="middle">asks the process</text>
+    <text class="sans sub" x="1940" y="1145" text-anchor="middle">to decide; does</text>
+    <text class="sans sub" x="1940" y="1200" text-anchor="middle">everything durable</text>
+  </g>
+
+  <!-- column 3: WebAssembly module -->
+  <g id="module">
+    <text class="sans label" x="2560" y="260" text-anchor="middle">module</text>
+    <text class="sans sub" x="2560" y="318" text-anchor="middle">Rust</text>
+    <text class="sans sub" x="2560" y="372" text-anchor="middle">one container</text>
+    <rect class="boundary" x="2300" y="420" width="520" height="880" rx="20"/>
+    <rect id="rt-wasm" class="slatebox focus" x="2340" y="480" width="440" height="760" rx="18"/>
+    <text class="sans label" x="2560" y="550" text-anchor="middle">runtime</text>
+    <rect class="glassbox" x="2380" y="620" width="360" height="200" rx="14"/>
+    <text class="sans label" x="2560" y="690" text-anchor="middle">your module</text>
+    <text class="mono code" x="2560" y="760" text-anchor="middle">.wasm</text>
+    <text class="sans sub" x="2560" y="900" text-anchor="middle">loaded into the JVM</text>
+    <text class="sans sub" x="2560" y="980" text-anchor="middle">no network, no files,</text>
+    <text class="sans sub" x="2560" y="1035" text-anchor="middle">no clock of its own</text>
+    <text class="sans sub" x="2560" y="1130" text-anchor="middle">the same messages,</text>
+    <text class="sans sub" x="2560" y="1185" text-anchor="middle">across its memory</text>
+  </g>
+
+  <!-- writes to the one database -->
+  <path class="line" d="M1320 1240 L1320 1496" marker-end="url(#write)"/>
+  <path class="line" d="M1940 1240 L1940 1496" marker-end="url(#write)"/>
+  <path class="line" d="M2560 1240 L2560 1496" marker-end="url(#write)"/>
+
+  <g id="database">
+    <rect class="store" x="1060" y="1500" width="1760" height="180" rx="10"/>
+    <text class="mono code" x="1940" y="1565" text-anchor="middle">journal, snapshots, rows, timers</text>
+    <text class="sans sub" x="1940" y="1628" text-anchor="middle">one Postgres per service; the runtime is its only writer</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">your code decides; the runtime does everything durable and distributed,</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">and only the runtime talks to the database and the model provider</text>
+
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+diff --git a/src/main/scala/com/example/orders/domain/Item.scala b/src/main/scala/com/example/orders/domain/Item.scala
+index 0c5af72..06055fb 100644
+--- a/src/main/scala/com/example/orders/domain/Item.scala
++++ b/src/main/scala/com/example/orders/domain/Item.scala
+@@ -12,9 +12,12 @@ final case class Item(id: String, name: String, count: Int):
+   def onAdded(name: String, count: Int): Item =
+     copy(name = name, count = this.count + count)
+ 
++  def onRenamed(name: String): Item = copy(name = name)
++
+ object Item:
+   def empty(id: String): Item = Item(id, name = "", count = 0)
+ 
+ /** What has happened to an item. Events are the durable record; state is derived from them. */
+ enum ItemEvent:
+   case ItemAdded(name: String, count: Int)
++  case Renamed(name: String)

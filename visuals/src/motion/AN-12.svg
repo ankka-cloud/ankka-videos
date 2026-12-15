@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-12: the same feature, written twice</title>
+  <desc id="d">Two editor panels side by side. On the left, written from scratch in a general-purpose language, add-item for a shopping cart is typed line by line and scrolls: a retry loop, an advisory lock, a table of handled requests, loading a snapshot and replaying a journal, decoding and encoding JSON, the rule itself, then inserts into the journal and an outbox, and helper functions, ending with a comment listing what is still to write. Under it, a chip appears as each kind of plumbing starts: retries, locking, idempotency, persistence, serialisation, queues. On the right, written on ankka as components, the cart entity is typed in nineteen lines: the class, its event fold and add-item, over a bar reading ankka runtime, the plumbing, already there. Thirty-two seconds; the left is written in the first eighteen. The left code is illustrative; the right is an excerpt of ankka's tested sample.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #ffc4bc; stroke-width: 4; }
+    .rule { stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+    .ln { font-size: 34px; fill: #dfe8e6; animation-name: type; animation-timing-function: steps(24, end); animation-fill-mode: both; }
+    .dim { fill: #ccd9d6; opacity: 0.75; }
+    @keyframes type { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -2% -20% 0); } }
+    .panel { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .chip { animation-name: appear; animation-duration: 0.4s; animation-timing-function: ease-out; animation-fill-mode: both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    #scroll { animation-name: scroll; animation-timing-function: linear; animation-fill-mode: both;
+              animation-delay: 6.049s; animation-duration: 11.351s; }
+    @keyframes scroll { from { transform: translateY(0); } to { transform: translateY(-2700px); } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#ffc4bc"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <clipPath id="left-window"><rect x="140" y="340" width="1700" height="1360"/></clipPath>
+  <text class="sans label" x="140" y="240">written from scratch</text>
+  <text class="sans sub" x="1840" y="244" text-anchor="end">in a general-purpose language</text>
+  <text class="sans label" x="1900" y="240">written on ankka</text>
+  <text class="sans sub" x="3700" y="244" text-anchor="end">as components</text>
+  <rect class="panel" x="140" y="330" width="1700" height="1380" rx="20"/>
+  <rect class="panel" x="1900" y="330" width="1800" height="1380" rx="20"/>
+  <g clip-path="url(#left-window)">
+    <g id="scroll">
+      <text xml:space="preserve" class="mono ln" x="190" y="400" style="animation-delay:0.500s; animation-duration:0.214s"><tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">addItem</tspan>(cartId: <tspan fill="#9fd0f0">String</tspan>, item: <tspan fill="#9fd0f0">LineItem</tspan>, requestId: <tspan fill="#9fd0f0">String</tspan>): <tspan fill="#9fd0f0">Result</tspan> =</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="460" style="animation-delay:0.752s; animation-duration:0.214s">  retry(times = <tspan fill="#ffc4bc">5</tspan>, backoff = <tspan fill="#ffc4bc">50</tspan>.millis):</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="520" style="animation-delay:1.004s; animation-duration:0.214s">    db.transaction: tx =&gt;</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="580" style="animation-delay:1.257s; animation-duration:0.214s">      <tspan fill="#8fa3a0">// one writer at a time for this cart</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="640" style="animation-delay:1.509s; animation-duration:0.214s">      tx.execute(<tspan fill="#8fe0ad">&quot;SELECT pg_advisory_xact_lock(hashtext(?))&quot;</tspan>, cartId)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="760" style="animation-delay:2.013s; animation-duration:0.214s">      <tspan fill="#8fa3a0">// has this request been handled already?</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="820" style="animation-delay:2.266s; animation-duration:0.214s">      <tspan fill="#f0b83c">val</tspan> seen = tx.query(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="880" style="animation-delay:2.518s; animation-duration:0.214s">        <tspan fill="#8fe0ad">&quot;SELECT 1 FROM handled_requests WHERE id = ?&quot;</tspan>, requestId)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="940" style="animation-delay:2.770s; animation-duration:0.214s">      <tspan fill="#f0b83c">if</tspan> seen.nonEmpty <tspan fill="#f0b83c">then</tspan> <tspan fill="#9fd0f0">Result</tspan>.<tspan fill="#9fd0f0">Done</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1000" style="animation-delay:3.022s; animation-duration:0.214s">      <tspan fill="#f0b83c">else</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1060" style="animation-delay:3.275s; animation-duration:0.214s">        <tspan fill="#8fa3a0">// load the cart: the latest snapshot, then the events after it</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1120" style="animation-delay:3.527s; animation-duration:0.214s">        <tspan fill="#f0b83c">val</tspan> snapshot = tx.query(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1180" style="animation-delay:3.779s; animation-duration:0.214s">          <tspan fill="#8fe0ad">&quot;SELECT seq, state FROM snapshots WHERE cart_id = ? &quot;</tspan> +</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1240" style="animation-delay:4.031s; animation-duration:0.214s">          <tspan fill="#8fe0ad">&quot;ORDER BY seq DESC LIMIT 1&quot;</tspan>, cartId).headOption</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1300" style="animation-delay:4.284s; animation-duration:0.214s">        <tspan fill="#f0b83c">val</tspan> from = snapshot.map(_.long(<tspan fill="#8fe0ad">&quot;seq&quot;</tspan>)).getOrElse(<tspan fill="#ffc4bc">0L</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1360" style="animation-delay:4.536s; animation-duration:0.214s">        <tspan fill="#f0b83c">val</tspan> start = snapshot</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1420" style="animation-delay:4.788s; animation-duration:0.214s">          .map(row =&gt; decode[<tspan fill="#9fd0f0">ShoppingCart</tspan>](row.string(<tspan fill="#8fe0ad">&quot;state&quot;</tspan>)))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1480" style="animation-delay:5.040s; animation-duration:0.214s">          .getOrElse(<tspan fill="#9fd0f0">ShoppingCart</tspan>.empty(cartId))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1540" style="animation-delay:5.293s; animation-duration:0.214s">        <tspan fill="#f0b83c">val</tspan> rows = tx.query(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1600" style="animation-delay:5.545s; animation-duration:0.214s">          <tspan fill="#8fe0ad">&quot;SELECT seq, manifest, payload FROM journal &quot;</tspan> +</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1660" style="animation-delay:5.797s; animation-duration:0.214s">          <tspan fill="#8fe0ad">&quot;WHERE cart_id = ? AND seq &gt; ? ORDER BY seq&quot;</tspan>, cartId, from)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1720" style="animation-delay:6.049s; animation-duration:0.214s">        <tspan fill="#f0b83c">val</tspan> cart = rows.foldLeft(start): (state, row) =&gt;</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1780" style="animation-delay:6.301s; animation-duration:0.214s">          applyEvent(state, decodeEvent(row))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1900" style="animation-delay:6.806s; animation-duration:0.214s">        <tspan fill="#8fa3a0">// the rule itself</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="1960" style="animation-delay:7.058s; animation-duration:0.214s">        <tspan fill="#f0b83c">if</tspan> cart.checkedOut <tspan fill="#f0b83c">then</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2020" style="animation-delay:7.310s; animation-duration:0.214s">          <tspan fill="#9fd0f0">Result</tspan>.<tspan fill="#9fd0f0">Refused</tspan>(<tspan fill="#8fe0ad">&quot;cart is already checked out&quot;</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2080" style="animation-delay:7.563s; animation-duration:0.214s">        <tspan fill="#f0b83c">else</tspan> <tspan fill="#f0b83c">if</tspan> item.quantity &lt;= <tspan fill="#ffc4bc">0</tspan> <tspan fill="#f0b83c">then</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2140" style="animation-delay:7.815s; animation-duration:0.214s">          <tspan fill="#9fd0f0">Result</tspan>.<tspan fill="#9fd0f0">Refused</tspan>(<tspan fill="#8fe0ad">&quot;quantity must be greater than zero&quot;</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2200" style="animation-delay:8.067s; animation-duration:0.214s">        <tspan fill="#f0b83c">else</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2260" style="animation-delay:8.319s; animation-duration:0.214s">          <tspan fill="#f0b83c">val</tspan> seq = from + rows.size + <tspan fill="#ffc4bc">1</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2320" style="animation-delay:8.572s; animation-duration:0.214s">          <tspan fill="#f0b83c">val</tspan> event = <tspan fill="#9fd0f0">ItemAdded</tspan>(item)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2380" style="animation-delay:8.824s; animation-duration:0.214s">          tx.execute(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2440" style="animation-delay:9.076s; animation-duration:0.214s">            <tspan fill="#8fe0ad">&quot;INSERT INTO journal (cart_id, seq, manifest, payload) &quot;</tspan> +</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2500" style="animation-delay:9.328s; animation-duration:0.214s">            <tspan fill="#8fe0ad">&quot;VALUES (?, ?, ?, ?)&quot;</tspan>, cartId, seq, <tspan fill="#8fe0ad">&quot;item-added&quot;</tspan>, encode(event))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2560" style="animation-delay:9.581s; animation-duration:0.214s">          tx.execute(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2620" style="animation-delay:9.833s; animation-duration:0.214s">            <tspan fill="#8fe0ad">&quot;INSERT INTO handled_requests (id) VALUES (?)&quot;</tspan>, requestId)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2680" style="animation-delay:10.085s; animation-duration:0.214s">          <tspan fill="#8fa3a0">// tell whatever reacts to carts, once this commits</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2740" style="animation-delay:10.337s; animation-duration:0.214s">          tx.execute(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2800" style="animation-delay:10.590s; animation-duration:0.214s">            <tspan fill="#8fe0ad">&quot;INSERT INTO outbox (topic, key, payload) VALUES (?, ?, ?)&quot;</tspan>,</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2860" style="animation-delay:10.842s; animation-duration:0.214s">            <tspan fill="#8fe0ad">&quot;cart-events&quot;</tspan>, cartId, encode(event))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2920" style="animation-delay:11.094s; animation-duration:0.214s">          <tspan fill="#f0b83c">if</tspan> seq % <tspan fill="#ffc4bc">100</tspan> == <tspan fill="#ffc4bc">0</tspan> <tspan fill="#f0b83c">then</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="2980" style="animation-delay:11.346s; animation-duration:0.214s">            <tspan fill="#f0b83c">val</tspan> next = encode(applyEvent(cart, event))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3040" style="animation-delay:11.599s; animation-duration:0.214s">            tx.execute(</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3100" style="animation-delay:11.851s; animation-duration:0.214s">              <tspan fill="#8fe0ad">&quot;INSERT INTO snapshots (cart_id, seq, state) &quot;</tspan> +</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3160" style="animation-delay:12.103s; animation-duration:0.214s">              <tspan fill="#8fe0ad">&quot;VALUES (?, ?, ?)&quot;</tspan>, cartId, seq, next)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3220" style="animation-delay:12.355s; animation-duration:0.214s">          <tspan fill="#9fd0f0">Result</tspan>.<tspan fill="#9fd0f0">Done</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3340" style="animation-delay:12.860s; animation-duration:0.214s"><tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">retry</tspan>[<tspan fill="#9fd0f0">A</tspan>](times: <tspan fill="#9fd0f0">Int</tspan>, backoff: <tspan fill="#9fd0f0">FiniteDuration</tspan>)(body: =&gt; <tspan fill="#9fd0f0">A</tspan>): <tspan fill="#9fd0f0">A</tspan> =</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3400" style="animation-delay:13.112s; animation-duration:0.214s">  <tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">attempt</tspan>(n: <tspan fill="#9fd0f0">Int</tspan>): <tspan fill="#9fd0f0">A</tspan> =</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3460" style="animation-delay:13.364s; animation-duration:0.214s">    <tspan fill="#f0b83c">try</tspan> body</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3520" style="animation-delay:13.616s; animation-duration:0.214s">    <tspan fill="#f0b83c">catch</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3580" style="animation-delay:13.869s; animation-duration:0.214s">      <tspan fill="#f0b83c">case</tspan> _: <tspan fill="#9fd0f0">SQLTransientException</tspan> <tspan fill="#f0b83c">if</tspan> n &lt; times =&gt;</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3640" style="animation-delay:14.121s; animation-duration:0.214s">        <tspan fill="#9fd0f0">Thread</tspan>.sleep(backoff.toMillis * (<tspan fill="#ffc4bc">1L</tspan> &lt;&lt; n))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3700" style="animation-delay:14.373s; animation-duration:0.214s">        attempt(n + <tspan fill="#ffc4bc">1</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3760" style="animation-delay:14.625s; animation-duration:0.214s">  attempt(<tspan fill="#ffc4bc">0</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3880" style="animation-delay:15.130s; animation-duration:0.214s"><tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">decodeEvent</tspan>(row: <tspan fill="#9fd0f0">Row</tspan>): <tspan fill="#9fd0f0">ShoppingCartEvent</tspan> =</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="3940" style="animation-delay:15.382s; animation-duration:0.214s">  row.string(<tspan fill="#8fe0ad">&quot;manifest&quot;</tspan>) <tspan fill="#f0b83c">match</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4000" style="animation-delay:15.634s; animation-duration:0.214s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#8fe0ad">&quot;item-added&quot;</tspan>   =&gt; decode[<tspan fill="#9fd0f0">ItemAdded</tspan>](row.string(<tspan fill="#8fe0ad">&quot;payload&quot;</tspan>))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4060" style="animation-delay:15.887s; animation-duration:0.214s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#8fe0ad">&quot;item-removed&quot;</tspan> =&gt; decode[<tspan fill="#9fd0f0">ItemRemoved</tspan>](row.string(<tspan fill="#8fe0ad">&quot;payload&quot;</tspan>))</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4120" style="animation-delay:16.139s; animation-duration:0.214s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#8fe0ad">&quot;checked-out&quot;</tspan>  =&gt; <tspan fill="#9fd0f0">CheckedOut</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4180" style="animation-delay:16.391s; animation-duration:0.214s">    <tspan fill="#f0b83c">case</tspan> other          =&gt; <tspan fill="#f0b83c">throw</tspan> <tspan fill="#9fd0f0">IllegalStateException</tspan>(<tspan fill="#8fe0ad">s&quot;unknown $other&quot;</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4300" style="animation-delay:16.896s; animation-duration:0.214s"><tspan fill="#8fa3a0">// still to write: the outbox relay, the view of carts, the timers,</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="190" y="4360" style="animation-delay:17.148s; animation-duration:0.214s"><tspan fill="#8fa3a0">// and routing a cart to the instance that has it in memory</tspan></text>
+    </g>
+  </g>
+  <g id="right-code">
+      <text xml:space="preserve" class="mono ln" x="1950" y="400" style="animation-delay:19.400s; animation-duration:0.367s"><tspan fill="#f0b83c">final</tspan> <tspan fill="#f0b83c">class</tspan> <tspan fill="#9fd0f0">ShoppingCartEntity</tspan>(context: <tspan fill="#9fd0f0">EventSourcedEntityContext</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="460" style="animation-delay:19.832s; animation-duration:0.367s">    <tspan fill="#f0b83c">extends</tspan> <tspan fill="#9fd0f0">EventSourcedEntity</tspan>[<tspan fill="#9fd0f0">ShoppingCart</tspan>, <tspan fill="#9fd0f0">ShoppingCartEvent</tspan>]:</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="580" style="animation-delay:20.695s; animation-duration:0.367s">  <tspan fill="#f0b83c">private</tspan> <tspan fill="#f0b83c">val</tspan> cartId: <tspan fill="#9fd0f0">String</tspan> = context.entityId</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="700" style="animation-delay:21.558s; animation-duration:0.367s">  <tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">emptyState</tspan>: <tspan fill="#9fd0f0">ShoppingCart</tspan> = <tspan fill="#9fd0f0">ShoppingCart</tspan>.empty(cartId)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="820" style="animation-delay:22.421s; animation-duration:0.367s">  <tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">applyEvent</tspan>(event: <tspan fill="#9fd0f0">ShoppingCartEvent</tspan>): <tspan fill="#9fd0f0">ShoppingCart</tspan> = event <tspan fill="#f0b83c">match</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="880" style="animation-delay:22.853s; animation-duration:0.367s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#9fd0f0">ItemAdded</tspan>(item)        =&gt; currentState.addItem(item)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="940" style="animation-delay:23.284s; animation-duration:0.367s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#9fd0f0">ItemRemoved</tspan>(productId) =&gt; currentState.removeItem(productId)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1000" style="animation-delay:23.716s; animation-duration:0.367s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#9fd0f0">CheckedOut</tspan>             =&gt; currentState.onCheckedOut</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1060" style="animation-delay:24.147s; animation-duration:0.367s">    <tspan fill="#f0b83c">case</tspan> <tspan fill="#9fd0f0">Discarded</tspan>              =&gt; currentState</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1180" style="animation-delay:25.011s; animation-duration:0.367s">  <tspan fill="#f0b83c">def</tspan> <tspan fill="#ffffff" font-weight="600">addItem</tspan>(item: <tspan fill="#9fd0f0">LineItem</tspan>): <tspan fill="#9fd0f0">Effect</tspan>[<tspan fill="#9fd0f0">Done</tspan>] =</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1240" style="animation-delay:25.442s; animation-duration:0.367s">    <tspan fill="#f0b83c">if</tspan> currentState.checkedOut <tspan fill="#f0b83c">then</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1300" style="animation-delay:25.874s; animation-duration:0.367s">      effects.error(<tspan fill="#8fe0ad">&quot;cart is already checked out&quot;</tspan>, <tspan fill="#9fd0f0">ErrorCode</tspan>.<tspan fill="#9fd0f0">Conflict</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1360" style="animation-delay:26.305s; animation-duration:0.367s">    <tspan fill="#f0b83c">else</tspan> <tspan fill="#f0b83c">if</tspan> item.quantity &lt;= <tspan fill="#ffc4bc">0</tspan> <tspan fill="#f0b83c">then</tspan></text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1420" style="animation-delay:26.737s; animation-duration:0.367s">      effects.error(<tspan fill="#8fe0ad">s&quot;quantity must be greater than zero, was ${item.quantity}&quot;</tspan>)</text>
+      <text xml:space="preserve" class="mono ln" x="1950" y="1480" style="animation-delay:27.168s; animation-duration:0.367s">    <tspan fill="#f0b83c">else</tspan> effects.persist(<tspan fill="#9fd0f0">ItemAdded</tspan>(item)).thenReply(_ =&gt; <tspan fill="#9fd0f0">Done</tspan>)</text>
+  </g>
+  <g class="chip" style="animation-delay:0.752s"><rect class="glassbox" x="140" y="1770" width="210" height="100" rx="14"/><text class="sans sub" x="245" y="1822" text-anchor="middle">retries</text></g>
+  <g class="chip" style="animation-delay:1.509s"><rect class="glassbox" x="366" y="1770" width="210" height="100" rx="14"/><text class="sans sub" x="471" y="1822" text-anchor="middle">locking</text></g>
+  <g class="chip" style="animation-delay:2.266s"><rect class="glassbox" x="592" y="1770" width="298" height="100" rx="14"/><text class="sans sub" x="741" y="1822" text-anchor="middle">idempotency</text></g>
+  <g class="chip" style="animation-delay:3.527s"><rect class="glassbox" x="906" y="1770" width="298" height="100" rx="14"/><text class="sans sub" x="1055" y="1822" text-anchor="middle">persistence</text></g>
+  <g class="chip" style="animation-delay:4.788s"><rect class="glassbox" x="1220" y="1770" width="342" height="100" rx="14"/><text class="sans sub" x="1391" y="1822" text-anchor="middle">serialisation</text></g>
+  <g class="chip" style="animation-delay:10.337s"><rect class="glassbox" x="1578" y="1770" width="188" height="100" rx="14"/><text class="sans sub" x="1672" y="1822" text-anchor="middle">queues</text></g>
+  <text class="sans note chip" x="140" y="1950" style="animation-delay:17.400s">mostly plumbing, and there is more to write</text>
+  <g id="runtime">
+    <rect class="slatebox" x="1900" y="1770" width="1800" height="100" rx="14"/>
+    <text class="sans sub" x="2800" y="1822" text-anchor="middle">ankka runtime: the plumbing, already there</text>
+  </g>
+  <text class="sans note chip" x="1900" y="1950" style="animation-delay:27.600s">the feature, and nothing else</text>
+</svg>

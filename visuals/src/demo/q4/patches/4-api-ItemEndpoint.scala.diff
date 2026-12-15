@@ -1,0 +1,29 @@
+diff --git a/src/main/scala/com/example/orders/api/ItemEndpoint.scala b/src/main/scala/com/example/orders/api/ItemEndpoint.scala
+index d411288..41bcd48 100644
+--- a/src/main/scala/com/example/orders/api/ItemEndpoint.scala
++++ b/src/main/scala/com/example/orders/api/ItemEndpoint.scala
+@@ -1,6 +1,6 @@
+ package com.example.orders.api
+ 
+-import com.example.orders.application.{AddItem, ItemEntity, ItemRow, ItemRows}
++import com.example.orders.application.{AddItem, ItemEntity, ItemRow, ItemRows, Rename}
+ import com.example.orders.domain.Item
+ import com.github.plokhotnyuk.jsoniter_scala.core.JsonValueCodec
+ import com.thinkmorestupidless.ankka.core.{Codecs, EntityId}
+@@ -22,6 +22,7 @@ final class ItemEndpoint(client: ComponentClient, views: com.thinkmorestupidless
+ 
+   private given JsonValueCodec[Item]    = Codecs.make[Item]
+   private given JsonValueCodec[AddItem] = Codecs.make[AddItem]
++  private given JsonValueCodec[Rename]  = Codecs.make[Rename]
+   private given JsonValueCodec[ItemRow]         = Codecs.make[ItemRow]
+   private given JsonValueCodec[Vector[ItemRow]] = Codecs.make[Vector[ItemRow]]
+ 
+@@ -41,4 +42,8 @@ final class ItemEndpoint(client: ComponentClient, views: com.thinkmorestupidless
+     item(id).call(ItemEntity.addItem).invoke(request)
+   }
+ 
++  postBody("/{id}/name") { (id: String, request: Rename) =>
++    item(id).call(ItemEntity.rename).invoke(request)
++  }
++
+   private def item(id: String) = client.forEventSourcedEntity(EntityId(id))

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The specification is the source</title>
+  <desc id="d">At the top, in amber, the specification, the source of truth, holding one scenario in Gherkin: adding a product the cart already holds adds to that product's quantity; given a cart holding 2 of Widget, when the customer adds 3 of Widget, then the cart holds 5 of Widget, and the cart holds 5 items in total. Two arrows lead down from it. One goes to the code, a projection of the specification, written by the coding agent, beside the note that the specification is compact and takes little of the agent's context. The other goes to the tests, written from the scenarios in the scenarios' words, beside the note that each scenario is the basis for a test. Both lead down to the running service, checked against every scenario and marked met. The tests say when the specification has been built.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #ffc4bc; stroke-width: 4; }
+    .rule { stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#ffc4bc"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The specification</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">is the source;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">the code follows it</text>
+
+  <g id="spec">
+    <rect class="glassbox focus" x="1020" y="200" width="1800" height="640" rx="20"/>
+    <text class="sans label" x="1080" y="290">the specification</text>
+    <text class="sans sub" x="2760" y="292" text-anchor="end">the source of truth</text>
+  </g>
+  <g id="scenario">
+    <text xml:space="preserve" class="mono" x="1080" y="410" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c">Scenario:</tspan> adding a product the cart already holds</text>
+    <text xml:space="preserve" class="mono" x="1080" y="482" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c"></tspan>          adds to that product&#x27;s quantity</text>
+    <text xml:space="preserve" class="mono" x="1080" y="554" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c">  Given</tspan> a cart holding 2 of &quot;Widget&quot;</text>
+    <text xml:space="preserve" class="mono" x="1080" y="626" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c">  When</tspan> the customer adds 3 of &quot;Widget&quot;</text>
+    <text xml:space="preserve" class="mono" x="1080" y="698" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c">  Then</tspan> the cart holds 5 of &quot;Widget&quot;</text>
+    <text xml:space="preserve" class="mono" x="1080" y="770" style="font-size:40px; fill:#dfe8e6"><tspan fill="#f0b83c">  And</tspan> the cart holds 5 items in total</text>
+  </g>
+  <g id="code">
+    <path class="line" d="M1440 840 L1440 1056" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1020" y="1060" width="840" height="300" rx="18"/>
+    <text class="sans label" x="1440" y="1170" text-anchor="middle">the code</text>
+    <text class="sans sub" x="1440" y="1250" text-anchor="middle">a projection of the specification,</text>
+    <text class="sans sub" x="1440" y="1310" text-anchor="middle">written by the coding agent</text>
+  </g>
+  <g id="compact">
+  <text class="sans note" x="1480" y="960" text-anchor="start">compact: little of the agent's context</text>
+  </g>
+  <g id="tests">
+    <path class="line" d="M2400 840 L2400 1056" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2440" y="960" text-anchor="start">the basis for a test</text>
+    <rect class="glassbox" x="1980" y="1060" width="840" height="300" rx="18"/>
+    <text class="sans label" x="2400" y="1170" text-anchor="middle">the tests</text>
+    <text class="sans sub" x="2400" y="1250" text-anchor="middle">written from the scenarios,</text>
+    <text class="sans sub" x="2400" y="1310" text-anchor="middle">in the scenarios' words</text>
+  </g>
+  <g id="service">
+    <path class="line" d="M1440 1360 L1440 1576" marker-end="url(#arrow)"/>
+    <path class="line" d="M2400 1360 L2400 1576" marker-end="url(#arrow)"/>
+    <rect class="slatebox" x="1020" y="1580" width="1800" height="260" rx="18"/>
+    <text class="sans label" x="1920" y="1690" text-anchor="middle">the running service</text>
+    <text class="sans sub" x="1920" y="1770" text-anchor="middle">checked against every scenario</text>
+  </g>
+  <g id="met">
+    <rect x="2500" y="1672" width="220" height="72" rx="36" fill="#8fe0ad"/>
+    <text class="mono pill" x="2610" y="1710" text-anchor="middle">met</text>
+  <text class="sans note" x="1920" y="1940" text-anchor="middle">the tests say when the specification has been built</text>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">A web-hosted interface</title>
+  <desc id="d">The descriptor says hosting web with a mount of /api to the service backend. A browser sends requests to the proxy at shop-web-checkout.base domain. The proxy sends GET / to your process, the static app or server, and sends GET /api/carts/c1 to backend as GET /carts/c1, with /api removed. The backend is never exposed. A request under /api never reaches your process.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#111f26; --slate:#1e2e3a; --ink:#f5f8f7; --ink2:#dfe8e6; --ink3:#ccd9d6; --amber:#f0b83c; --amber-ink:#13343b; --green:#8fe0ad; --red:#ffc4bc; --glass:rgba(255,255,255,0.05); --glass-line:rgba(255,255,255,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(255,255,255,0.08); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .code3 { font-size: 48px; font-weight: 400; fill: var(--ink3); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .amber { fill: var(--amber); }
+    .struck { text-decoration: line-through; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">A web-hosted interface</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">The proxy serves your app and mounts</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">a backend under the same address.</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the descriptor -->
+  <rect class="glassbox" x="1060" y="260" width="1720" height="240" rx="20"/>
+  <text class="sans sub" x="1120" y="310">service.json</text>
+  <text class="mono code" x="1120" y="380">"hosting": "web",</text>
+  <text class="mono code" x="1120" y="450">"mounts": [{ "path": <tspan class="amber">"/api"</tspan>, "service": "backend" }]</text>
+
+  <!-- browser -->
+  <rect class="glassbox" x="1620" y="620" width="600" height="140" rx="18"/>
+  <text class="sans label" x="1920" y="690" text-anchor="middle">a browser</text>
+  <path class="line" d="M1920 760 L1920 880" marker-end="url(#arrow)"/>
+
+  <!-- the proxy -->
+  <rect class="slatebox" x="1400" y="880" width="1040" height="260" rx="20"/>
+  <text class="sans label" x="1920" y="960" text-anchor="middle">the proxy</text>
+  <text class="mono code" x="1920" y="1050" text-anchor="middle">shop-web-checkout.&lt;base domain&gt;</text>
+
+  <!-- two arrows down -->
+  <path class="line" d="M1400 1140 L1400 1560" marker-end="url(#arrow)"/>
+  <path class="line" d="M2440 1140 L2440 1560" marker-end="url(#arrow)"/>
+
+  <!-- left: the request as sent -->
+  <text class="mono code" x="1460" y="1250">GET /</text>
+  <text class="sans sub" x="1460" y="1320">the path as sent</text>
+
+  <!-- right: the mounted request -->
+  <text class="mono code" x="2380" y="1250" text-anchor="end">GET <tspan class="amber">/api</tspan>/carts/c1</text>
+  <text class="sans sub" x="2380" y="1320" text-anchor="end">arrives as</text>
+  <text class="mono code" x="2380" y="1390" text-anchor="end">GET /carts/c1</text>
+
+  <!-- your process -->
+  <rect class="glassbox" x="1060" y="1560" width="700" height="220" rx="20"/>
+  <text class="sans label" x="1120" y="1630">your process</text>
+  <text class="sans sub" x="1120" y="1710">the static app, or a server</text>
+
+  <!-- backend -->
+  <rect class="glassbox" x="2080" y="1560" width="700" height="220" rx="20"/>
+  <text class="mono code" x="2140" y="1630">backend</text>
+  <text class="sans sub" x="2140" y="1710">a service, never exposed</text>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1944" text-anchor="middle">A request under <tspan class="mono">/api</tspan> never reaches your process.</text>
+
+  </g>
+</svg>

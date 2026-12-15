@@ -1,0 +1,101 @@
+{
+ "2": {
+  "code": {
+   "title": "A command handler",
+   "panels": [
+    {
+     "label": "ItemEntity.scala",
+     "lines": [
+      "def addItem(request: AddItem): Effect[Done] =",
+      "  if request.count <= 0 then",
+      "    effects.error(s\"count must be greater than zero, was ${request.count}\")",
+      "  else",
+      "»    effects.persist(ItemAdded(request.name, request.count)).thenReply(_ => Done)"
+     ]
+    }
+   ],
+   "note": "this line builds a value; nothing is saved"
+  }
+ },
+ "5": {
+  "code": {
+   "title": "A unit test, with nothing running",
+   "panels": [
+    {
+     "label": "ItemEntitySuite.scala",
+     "lines": [
+      "test(\"adding persists exactly one event and acknowledges\") {",
+      "  val kit    = EventSourcedTestKit.of(ItemEntity, \"item-1\")",
+      "»  val result = kit.call(ItemEntity.addItem)(AddItem(\"Widget\", 2))",
+      "  assertEquals(result.replyValue, Done)",
+      "  assertEquals(result.events, Vector(ItemAdded(\"Widget\", 2)))",
+      "}"
+     ]
+    }
+   ],
+   "note": "no actor system, no cluster, no database: milliseconds"
+  }
+ },
+ "6": {
+  "1": {
+   "code": {
+    "title": "A refusal is a value",
+    "panels": [
+     {
+      "label": "ItemEntity.scala",
+      "lines": [
+       "def addItem(request: AddItem): Effect[Done] =",
+       "  if request.count <= 0 then",
+       "»    effects.error(s\"count must be greater than zero, was ${request.count}\")",
+       "  else",
+       "    effects.persist(ItemAdded(request.name, request.count)).thenReply(_ => Done)"
+      ]
+     }
+    ],
+    "note": "nothing is persisted; the caller gets a typed failure"
+   }
+  },
+  "4": {
+   "code": {
+    "title": "The code travels with the refusal",
+    "panels": [
+     {
+      "label": "error code, and the status an HTTP endpoint answers with",
+      "lines": [
+       "ErrorCode.BadRequest    400    the default",
+       "ErrorCode.Conflict      409",
+       "ErrorCode.NotFound      404"
+      ]
+     }
+    ],
+    "note": "the endpoint needs no error mapping of its own"
+   }
+  }
+ },
+ "7": {
+  "code": {
+   "title": "Before a handler returns",
+   "panels": [
+    {
+     "prose": true,
+     "label": "it may",
+     "lines": [
+      "compute whatever it needs",
+      "from its input",
+      "and its current state"
+     ]
+    },
+    {
+     "prose": true,
+     "label": "it must not",
+     "lines": [
+      "call a database",
+      "call over HTTP",
+      "call a model"
+     ]
+    }
+   ],
+   "note": "a value that is not repeatable, like the current time, goes into the event"
+  }
+ }
+}

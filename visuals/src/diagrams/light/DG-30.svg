@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">A deployment</title>
+  <desc id="d">Two dashed regions. Above, your machine: a coding agent is told to deploy the orders service and calls ankka mcp, the MCP server built into the ankka CLI. An arrow labelled apply_service leads down into the second region, the platform on Kubernetes, to the control plane, which records what you want. The control plane leads to the operator, which makes it so: it creates the service's own database, its service account and its address inside the cluster, and the orders service itself, your service, running, which is marked Ready last.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .label { font-size: 56px; font-weight: 500; fill: #13343b; }
+    .sub { font-size: 44px; fill: #4f6b72; }
+    .code { font-size: 48px; fill: #13343b; }
+    .note { font-size: 44px; fill: #4f6b72; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .focus { stroke: #e0a526; stroke-width: 4; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #b3382c; stroke-width: 4; }
+    .rule { stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#e0a526" stop-opacity="0.14"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#f1d5c2" stop-opacity="0.50"/><stop offset="1" stop-color="#f1d5c2" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#b3382c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">A deployment:</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">from a sentence</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">to Ready</text>
+
+  <rect class="boundary" x="1020" y="200" width="1800" height="420" rx="20"/>
+  <text class="sans note" x="1070" y="256" text-anchor="start">your machine</text>
+  <g id="prompt">
+    <rect class="glassbox" x="1080" y="320" width="860" height="240" rx="18"/>
+    <text class="sans label" x="1510" y="395" text-anchor="middle">a coding agent</text>
+    <text class="mono code" x="1510" y="480" text-anchor="middle">"deploy the orders service"</text>
+  </g>
+  <g id="mcp">
+    <rect class="slatebox" x="2100" y="320" width="660" height="240" rx="18"/>
+    <text class="mono code" x="2430" y="400" text-anchor="middle" style="font-size:56px">ankka mcp</text>
+    <text class="sans sub" x="2430" y="480" text-anchor="middle">the CLI's MCP server</text>
+    <path class="line" d="M1940 440 L2096 440" marker-end="url(#arrow)"/>
+  </g>
+  <rect class="boundary" x="1020" y="800" width="1800" height="1100" rx="20"/>
+  <text class="sans note" x="2770" y="856" text-anchor="end">the platform, on Kubernetes</text>
+  <g id="control-plane">
+    <path class="line" d="M2430 560 L2430 710 L1450 710 L1450 916" marker-end="url(#arrow)"/>
+    <text class="mono code" x="1940" y="760" text-anchor="middle">apply_service</text>
+    <rect class="slatebox" x="1080" y="920" width="740" height="240" rx="18"/>
+    <text class="sans label" x="1450" y="1000" text-anchor="middle">control plane</text>
+    <text class="sans sub" x="1450" y="1080" text-anchor="middle">records what you want</text>
+  </g>
+  <g id="operator">
+    <path class="line" d="M1820 1040 L2016 1040" marker-end="url(#arrow)"/>
+    <rect class="slatebox" x="2020" y="920" width="740" height="240" rx="18"/>
+    <text class="sans label" x="2390" y="1000" text-anchor="middle">operator</text>
+    <text class="sans sub" x="2390" y="1080" text-anchor="middle">makes it so</text>
+  </g>
+  <g id="database">
+    <path class="line" d="M2390 1160 L2390 1396" marker-end="url(#arrow)"/>
+    <rect class="store" x="2020" y="1400" width="740" height="180" rx="18"/>
+    <text class="sans sub" x="2390" y="1490" text-anchor="middle">its own database</text>
+  </g>
+  <g id="account">
+    <rect class="store" x="2020" y="1620" width="740" height="180" rx="18"/>
+    <text class="sans sub" x="2390" y="1710" text-anchor="middle">its account, its address in the cluster</text>
+  </g>
+  <g id="service">
+    <path class="line" d="M2200 1160 L2200 1270 L1450 1270 L1450 1396" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1080" y="1400" width="740" height="400" rx="18"/>
+    <text class="mono code" x="1450" y="1500" text-anchor="middle" style="font-size:56px">orders</text>
+    <text class="sans sub" x="1450" y="1580" text-anchor="middle">your service, running</text>
+  </g>
+  <g id="ready">
+    <rect x="1340" y="1660" width="220" height="72" rx="36" fill="#2f8f5b"/>
+    <text class="mono pill" x="1450" y="1698" text-anchor="middle">Ready</text>
+  </g>
+</svg>

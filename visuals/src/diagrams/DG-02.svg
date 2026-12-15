@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The components of a service</title>
+  <desc id="d">Redrawn from the docs' components.svg. Callers reach an endpoint. The endpoint, workflow steps, agent tools, consumers and timed actions all call components through the component client, which routes each call by component id to an entity, a workflow or an agent. Agents call the model provider. Entities, workflows and agents write to the service's Postgres database: the event journal and durable state. Projections of those changes feed consumers and views; views write rows. Stored timers fire timed actions. Consumers and views can read Kafka topics, and consumers can publish to them.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .labels { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The components</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">of one service, and the three ways</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">they reach each other</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- callers -->
+  <rect class="glassbox" x="1620" y="220" width="600" height="160" rx="18"/>
+  <text class="sans label" x="1920" y="278" text-anchor="middle">callers</text>
+  <text class="sans sub" x="1920" y="340" text-anchor="middle">clients, other services</text>
+  <path class="line" d="M1920 380 L1920 456" marker-end="url(#arrow)"/>
+
+  <!-- endpoint -->
+  <rect class="glassbox" x="1620" y="460" width="600" height="160" rx="18"/>
+  <text class="sans label" x="1920" y="518" text-anchor="middle">endpoint</text>
+  <text class="sans sub" x="1920" y="580" text-anchor="middle">HTTP, gRPC, MCP</text>
+  <path class="line" d="M1920 620 L1920 696" marker-end="url(#arrow)"/>
+
+  <!-- component client -->
+  <rect class="slatebox" x="1060" y="700" width="1720" height="140" rx="18"/>
+  <text class="sans label" x="1920" y="770" text-anchor="middle">component client</text>
+  <text class="sans note" x="1100" y="770">routes a call by id</text>
+  <text class="sans note" x="2740" y="770" text-anchor="end">calls go through it</text>
+
+  <!-- calls down to the components; workflows and agents also call back through it -->
+  <path class="line" d="M1260 840 L1260 936" marker-end="url(#arrow)"/>
+  <path class="line" d="M1700 840 L1700 936" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path class="line" d="M2140 840 L2140 936" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- entity, workflow, agent, model provider -->
+  <rect class="glassbox" x="1060" y="940" width="400" height="160" rx="18"/>
+  <text class="sans label" x="1260" y="998" text-anchor="middle">entity</text>
+  <text class="sans sub" x="1260" y="1060" text-anchor="middle">one per id</text>
+  <rect class="glassbox" x="1500" y="940" width="400" height="160" rx="18"/>
+  <text class="sans label" x="1700" y="998" text-anchor="middle">workflow</text>
+  <text class="sans sub" x="1700" y="1060" text-anchor="middle">steps call</text>
+  <rect class="glassbox" x="1940" y="940" width="400" height="160" rx="18"/>
+  <text class="sans label" x="2140" y="998" text-anchor="middle">agent</text>
+  <text class="sans sub" x="2140" y="1060" text-anchor="middle">tools call</text>
+  <path class="line" d="M2340 1020 L2376 1020" marker-end="url(#arrow)"/>
+  <rect class="store" x="2380" y="940" width="400" height="160" rx="10"/>
+  <text class="sans labels" x="2580" y="998" text-anchor="middle">model provider</text>
+  <text class="sans sub" x="2580" y="1060" text-anchor="middle">external</text>
+
+  <!-- writes to Postgres -->
+  <path class="line" d="M1260 1100 L1260 1196" marker-end="url(#write)"/>
+  <path class="line" d="M1700 1100 L1700 1196" marker-end="url(#write)"/>
+  <path class="line" d="M2140 1100 L2140 1196" marker-end="url(#write)"/>
+  <rect class="store" x="1060" y="1200" width="1280" height="160" rx="10"/>
+  <text class="sans label" x="1700" y="1258" text-anchor="middle">Postgres</text>
+  <text class="sans sub" x="1700" y="1320" text-anchor="middle">event journal, durable state, view rows, offsets</text>
+
+  <!-- timers, a table of the same database -->
+  <rect class="store" x="2380" y="1200" width="400" height="160" rx="10"/>
+  <text class="sans label" x="2580" y="1258" text-anchor="middle">timers</text>
+  <text class="sans sub" x="2580" y="1320" text-anchor="middle">stored, swept</text>
+  <path class="line" d="M2580 1360 L2580 1456" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2620" y="1408">fires</text>
+
+  <!-- projections of the changes -->
+  <path class="dotted" d="M1260 1360 L1260 1456" marker-end="url(#arrow)"/>
+  <path class="dotted" d="M1700 1360 L1700 1456" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1480" y="1408" text-anchor="middle">projections</text>
+
+  <!-- consumer, view, timed action -->
+  <rect class="glassbox" x="1060" y="1460" width="400" height="160" rx="18"/>
+  <text class="sans label" x="1260" y="1518" text-anchor="middle">consumer</text>
+  <text class="sans sub" x="1260" y="1580" text-anchor="middle">reacts, calls</text>
+  <rect class="glassbox" x="1500" y="1460" width="400" height="160" rx="18"/>
+  <text class="sans label" x="1700" y="1518" text-anchor="middle">view</text>
+  <text class="sans sub" x="1700" y="1580" text-anchor="middle">writes rows</text>
+  <rect class="glassbox" x="2380" y="1460" width="400" height="160" rx="18"/>
+  <text class="sans label" x="2580" y="1518" text-anchor="middle">timed action</text>
+  <text class="sans sub" x="2580" y="1580" text-anchor="middle">calls, later</text>
+
+  <!-- the view writes its rows back into Postgres -->
+  <path class="line" d="M1860 1460 L1860 1364" marker-end="url(#write)"/>
+
+  <!-- consumers and timed actions call through the client: the two return paths -->
+  <path class="line" d="M1060 1540 L1030 1540 L1030 770 L1056 770" marker-end="url(#arrow)"/>
+  <path class="line" d="M2780 1540 L2810 1540 L2810 770 L2784 770" marker-end="url(#arrow)"/>
+
+  <!-- Kafka topics -->
+  <path class="dotted" d="M1200 1740 L1200 1624" marker-end="url(#arrow)"/>
+  <path class="line" d="M1320 1620 L1320 1736" marker-end="url(#write)"/>
+  <path class="dotted" d="M1700 1740 L1700 1624" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1100" y="1680">read</text>
+  <text class="sans note" x="1760" y="1680">read</text>
+  <text class="sans note" x="1350" y="1680">publish</text>
+  <rect class="store" x="1060" y="1740" width="840" height="160" rx="10"/>
+  <text class="sans label" x="1480" y="1798" text-anchor="middle">Kafka topics</text>
+  <text class="sans sub" x="1480" y="1860" text-anchor="middle">a broker the service is given</text>
+
+  <!-- legend of the three ways -->
+  <path class="line" d="M2000 1780 L2120 1780" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2160" y="1780">a call</text>
+  <path class="dotted" d="M2000 1840 L2120 1840" marker-end="url(#arrow)"/>
+  <text class="sans note" x="2160" y="1840">a change, projected</text>
+  <path class="line" d="M2000 1900 L2120 1900" marker-end="url(#write)"/>
+  <text class="sans note" x="2160" y="1900">a write</text>
+</svg>

@@ -1,0 +1,37 @@
+# ankka-video: the recording profile, generated from tokens.json by make-profiles.mjs
+font-family = JetBrains Mono
+font-size = 20
+adjust-cell-height = 15%
+background = #111f26
+foreground = #f5f8f7
+cursor-color = #f0b83c
+cursor-text = #13343b
+cursor-style = block
+cursor-style-blink = false
+selection-background = #1e2e3a
+selection-foreground = #f5f8f7
+palette = 0=#1e2e3a
+palette = 1=#ffc4bc
+palette = 2=#8fe0ad
+palette = 3=#f0b83c
+palette = 4=#dfe8e6
+palette = 5=#deaa84
+palette = 6=#ccd9d6
+palette = 7=#f5f8f7
+palette = 8=#4f6b72
+palette = 9=#ffc4bc
+palette = 10=#8fe0ad
+palette = 11=#f0b83c
+palette = 12=#dfe8e6
+palette = 13=#deaa84
+palette = 14=#ccd9d6
+palette = 15=#f5f8f7
+background-opacity = 1
+window-padding-x = 24
+window-padding-y = 16
+window-width = 120
+window-height = 34
+window-decoration = false
+macos-titlebar-style = hidden
+shell-integration-features = no-cursor
+command = zsh -c 'source /Users/thinkmore/Documents/ankka-videos/visuals/src/terminal/ankka-video.zsh; clear; exec zsh'

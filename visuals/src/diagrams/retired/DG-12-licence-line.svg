@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The licence line</title>
+  <desc id="d">A timeline. Akka 2.6, Apache 2.0, branches in two: Akka 2.7 and later under the Business Source License, drawn dimmed, and Apache Pekko, the Apache 2.0 fork of Akka 2.6 and its maintained continuation, at pekko 1.7.0. From Pekko an arrow leads to ankka, Akka's component model reimplemented in Scala 3 on Pekko, and beside it the divergences page lists every deliberate departure and why. No logos.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#111f26; --slate:#1e2e3a; --ink:#f5f8f7; --ink2:#dfe8e6; --ink3:#ccd9d6; --amber:#f0b83c; --amber-ink:#13343b; --green:#8fe0ad; --red:#ffc4bc; --glass:rgba(255,255,255,0.05); --glass-line:rgba(255,255,255,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(255,255,255,0.08); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .code3 { font-size: 48px; font-weight: 400; fill: var(--ink3); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .station { fill: var(--ink2); }
+    .dim { opacity: 0.5; }
+    .amber { fill: var(--amber); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#111f26"/><rect width="3840" height="2160" fill="url(#mesh)"/><rect width="3840" height="2160" fill="url(#glow)"/><rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The licence line</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">Akka's component model,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">reimplemented on Apache Pekko.</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the trunk: Akka 2.6 -->
+  <circle class="station" cx="1100" cy="760" r="14"/>
+  <path class="line" d="M1100 760 L1700 760"/>
+  <text class="sans label" x="1100" y="640">Akka 2.6</text>
+  <text class="sans sub" x="1100" y="700">Apache 2.0</text>
+
+  <!-- upper branch: Akka after 2.6, dimmed -->
+  <g class="dim">
+    <path class="line" d="M1700 760 C1800 760 1800 520 1900 520 L2740 520" marker-end="url(#arrow)"/>
+    <text class="sans label" x="1960" y="440">Akka 2.7 and later</text>
+    <text class="sans sub" x="1960" y="590">Business Source License 1.1</text>
+  </g>
+
+  <!-- lower branch: Pekko -->
+  <path class="line" d="M1700 760 C1800 760 1800 1000 1900 1000 L2740 1000" marker-end="url(#arrow)"/>
+  <text class="sans label" x="1960" y="920">Apache Pekko</text>
+  <text class="sans sub" x="1960" y="1070">the maintained Apache 2.0 fork</text>
+  <text class="mono code3" x="1960" y="1130">pekko 1.7.0</text>
+
+  <!-- ankka, on Pekko -->
+  <path class="line" d="M2720 1000 L2720 1240" marker-end="url(#arrow)"/>
+  <rect class="glassbox focus" x="1900" y="1240" width="880" height="280" rx="20"/>
+  <text class="mono label" x="1940" y="1310">ankka</text>
+  <text class="sans sub" x="1940" y="1390">Akka's component model,</text>
+  <text class="sans sub" x="1940" y="1450">reimplemented in Scala 3 on Pekko</text>
+
+  <!-- the divergences list: the honest list -->
+  <path class="line" d="M1900 1380 L1820 1380" marker-end="url(#arrow)"/>
+  <rect class="store" x="1060" y="1240" width="740" height="660" rx="20"/>
+  <text class="mono code" x="1100" y="1310">akka-divergences.md</text>
+  <text class="sans sub" x="1100" y="1380">every deliberate departure,</text>
+  <text class="sans sub" x="1100" y="1430">and why</text>
+  <g class="sans sub">
+    <text x="1100" y="1540">explicit registration</text>
+    <text x="1100" y="1600">typed handles, no reflection</text>
+    <text x="1100" y="1660">real SQL for view queries</text>
+    <text x="1100" y="1720">an ACL on every endpoint</text>
+    <text x="1100" y="1780">one instance by default</text>
+    <text x="1100" y="1840">eight lifecycle states</text>
+  </g>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1964" text-anchor="middle">Apache 2.0 from top to bottom, with no licence condition on who runs it.</text>
+</svg>

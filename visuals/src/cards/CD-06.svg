@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">CD-06 command card</title>
+  <desc id="d">A command card: up to two commands as a terminal would show them, each with one line saying what it gives you. For a beat that names a command and has no screen capture. Text ids line1, note1, line2, note2.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .ink { fill: #f5f8f7; } .ink2 { fill: #dfe8e6; } .ink3 { fill: #ccd9d6; } .amber { fill: #f0b83c; }
+    .w400 { font-weight: 400; } .w500 { font-weight: 500; } .w600 { font-weight: 600; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+  <rect class="glassbox" x="760" y="700" width="2320" height="760" rx="24"/>
+  <text class="mono w500 amber" x="880" y="880" font-size="72">❯</text>
+  <text id="line1" class="mono w500 ink" x="980" y="880" font-size="72">brew install thinkmorestupidless/tap/ankka</text>
+  <text id="note1" class="sans w400 ink3" x="980" y="980" font-size="48">the CLI</text>
+  <text class="mono w500 amber" x="880" y="1190" font-size="72">❯</text>
+  <text id="line2" class="mono w500 ink" x="980" y="1190" font-size="72">ankka init orders</text>
+  <text id="note2" class="sans w400 ink3" x="980" y="1290" font-size="48">a service</text>
+</svg>

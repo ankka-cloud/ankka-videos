@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">What a coding agent gets</title>
+  <desc id="d">Two columns feed one box, a coding agent. The left column, skills, is the documentation of this version, one skill per kind of task: fourteen mono names from ankka to ankka-platform. The right column, ankka mcp, is a tool server with three groups: control plane tools acting on deployed services, this-machine tools acting on services running locally, and documentation tools reading this CLI's version of the docs.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#111f26; --slate:#1e2e3a; --ink:#f5f8f7; --ink2:#dfe8e6; --ink3:#ccd9d6; --amber:#f0b83c; --amber-ink:#13343b; --green:#8fe0ad; --red:#ffc4bc; --glass:rgba(255,255,255,0.05); --glass-line:rgba(255,255,255,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(255,255,255,0.08); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#111f26"/><rect width="3840" height="2160" fill="url(#mesh)"/><rect width="3840" height="2160" fill="url(#glow)"/><rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">What a coding agent gets</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">The skills say how. The tools act,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">on the platform and on this machine.</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the agent -->
+  <rect class="glassbox focus" x="1560" y="260" width="720" height="180" rx="20"/>
+  <text class="sans label" x="1920" y="350" text-anchor="middle">a coding agent</text>
+
+  <!-- arrows up from each column -->
+  <path class="line" d="M1460 620 L1460 530 L1740 530 L1740 440" marker-end="url(#arrow)"/>
+  <path class="line" d="M2370 620 L2370 530 L2100 530 L2100 440" marker-end="url(#arrow)"/>
+
+  <!-- skills -->
+  <rect class="glassbox" x="1060" y="620" width="800" height="1280" rx="20"/>
+  <text class="sans label" x="1100" y="690">skills</text>
+  <text class="sans sub" x="1100" y="754">the docs of this version,</text>
+  <text class="sans sub" x="1100" y="808">one per kind of task</text>
+  <g class="mono code">
+    <text x="1100" y="900">ankka</text>
+    <text x="1100" y="970">ankka-design</text>
+    <text x="1100" y="1040">ankka-inspect</text>
+    <text x="1100" y="1110">ankka-port</text>
+    <text x="1100" y="1180">ankka-entities</text>
+    <text x="1100" y="1250">ankka-views-consumers</text>
+    <text x="1100" y="1320">ankka-workflows</text>
+    <text x="1100" y="1390">ankka-agents</text>
+    <text x="1100" y="1460">ankka-endpoints</text>
+    <text x="1100" y="1530">ankka-python</text>
+    <text x="1100" y="1600">ankka-typescript</text>
+    <text x="1100" y="1670">ankka-rust</text>
+    <text x="1100" y="1740">ankka-deploy</text>
+    <text x="1100" y="1810">ankka-platform</text>
+  </g>
+
+  <!-- ankka mcp -->
+  <rect class="glassbox" x="1940" y="620" width="860" height="1280" rx="20"/>
+  <text class="mono label" x="1980" y="690">ankka mcp</text>
+  <text class="sans sub" x="1980" y="754">a tool server, three groups</text>
+
+  <text class="sans sub" x="1980" y="880">control plane, as the logged-in user</text>
+  <g class="mono code">
+    <text x="1980" y="950">apply_service</text>
+    <text x="1980" y="1020">get_service</text>
+    <text x="1980" y="1090">service_logs</text>
+    <text x="1980" y="1160">expose_service</text>
+  </g>
+  <text class="sans sub" x="1980" y="1226">and ten more</text>
+
+  <text class="sans sub" x="1980" y="1340">this machine, services running locally</text>
+  <g class="mono code">
+    <text x="1980" y="1410">list_local_services</text>
+    <text x="1980" y="1480">local_traces</text>
+    <text x="1980" y="1550">call_local_endpoint</text>
+  </g>
+
+  <text class="sans sub" x="1980" y="1664">documentation, this CLI's version</text>
+  <g class="mono code">
+    <text x="1980" y="1734">search_docs</text>
+    <text x="1980" y="1804">read_doc</text>
+  </g>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1964" text-anchor="middle">A project made by <tspan class="mono">ankka init</tspan> has both already.</text>
+</svg>

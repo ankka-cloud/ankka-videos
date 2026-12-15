@@ -1,0 +1,29 @@
+{
+  "2": {
+    "1": "DG-01",
+    "2": "DG-12"
+  },
+  "3": {
+    "1": "DG-02",
+    "3": "DG-03"
+  },
+  "4": "DG-01@0.5,0.25,2.1",
+  "5": "DG-20",
+  "6": {
+    "1": "AN-03",
+    "3": "DG-19"
+  },
+  "8": {
+    "1": "DG-14",
+    "2": "DG-13"
+  },
+  "9": {
+    "card": "CD-06",
+    "edits": [
+      "line1=brew install thinkmorestupidless/tap/ankka",
+      "note1=the CLI, as one native executable",
+      "line2=ankka init orders",
+      "note2=a service with tests, a descriptor and the docs as agent skills"
+    ]
+  }
+}

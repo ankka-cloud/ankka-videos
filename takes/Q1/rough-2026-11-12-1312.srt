@@ -1,0 +1,172 @@
+1
+00:00:00,000 --> 00:00:08,480
+At the end of this, you have the ankka command on your path. Your build can resolve libraries
+
+2
+00:00:08,480 --> 00:00:13,400
+and you can create a service. Should take around 4 minutes.
+
+3
+00:00:13,400 --> 00:00:18,500
+ankka is used through 3 things. Libraries your service depends on, a command line tool
+
+4
+00:00:18,500 --> 00:00:23,260
+and a platform to deploy to. The platform has its own episode and you only need it when
+
+5
+00:00:23,260 --> 00:00:26,860
+you deploy. This episode installs the first two.
+
+6
+00:00:26,860 --> 00:00:37,640
+First, what a Scala service needs on your machine. A JDK, version 21 or above. SBT, because
+
+7
+00:00:37,640 --> 00:00:43,740
+ankka in it uses it to expand the template. And Docker. You need Docker even for a service
+
+8
+00:00:43,740 --> 00:00:48,480
+you never deploy because the test kit starts to throw away Postgres in a container. There's
+
+9
+00:00:48,480 --> 00:00:53,540
+no model API key anywhere in this. Nothing in the series calls a model until the agent episode.
+
+10
+00:00:53,540 --> 00:01:02,880
+On a Mac or on Linux with homebrew, the CLI comes from ankka's tap one command. It installs
+
+11
+00:01:02,880 --> 00:01:08,860
+a native executable so there's no JVM to start and no pause when you run it. ankka version
+
+12
+00:01:08,860 --> 00:01:16,000
+prints 0.20.0. That's the version this whole series records with. Later, brew upgrade ankka
+
+13
+00:01:16,000 --> 00:01:23,420
+moves you to a newer release. Without homebrew, every release carries the CLI as one executable
+
+14
+00:01:23,420 --> 00:01:31,660
+per platform. Linux and Mac, OS, X64 and ARM64. Each beside a checksum file. Pick the version
+
+15
+00:01:31,660 --> 00:01:53,240
+and the platform. Download both files. Check the checksum and unpack. There's the OK. One file
+
+16
+00:01:53,240 --> 00:02:03,240
+comes out called ankka. Put it on your path and you're done.
+
+17
+00:02:03,240 --> 00:02:08,280
+I'm doing this in a scratch directory because the homebrew one is already installed. Two notes.
+
+18
+00:02:08,280 --> 00:02:15,580
+The Linux builds need glibc 2.35 or later, so they do not run on Alpine. And the Mac OS
+
+19
+00:02:15,580 --> 00:02:21,680
+builds are not signed by Apple. So download them with curl as here, not through a browser.
+
+20
+00:02:21,680 --> 00:02:25,480
+Keeper refuses a browser download unless you clear the quarantine attribute.
+
+21
+00:02:27,880 --> 00:02:35,720
+This series starts in Scala and the install page lists the other languages. Python, TypeScript,
+
+22
+00:02:35,720 --> 00:02:42,220
+Go, Rust, Java and Kotlin each have a row here and each has its own first episode service.
+
+23
+00:02:42,960 --> 00:02:47,940
+You only need that row for that episode. Three of them, Python, TypeScript and Go,
+
+24
+00:02:47,940 --> 00:02:54,240
+also pull a container image called the sidecar. What the sidecar is and why those three need it
+
+25
+00:02:54,240 --> 00:03:00,120
+is the explainer called one journal, seven languages, not this one. That's the install.
+
+26
+00:03:00,580 --> 00:03:07,260
+This list is what the rest of the series uses. In it makes a service from a template.
+
+27
+00:03:07,260 --> 00:03:17,260
+Local runs on this machine and lets you look inside. Login and services talk to a platform.
+
+28
+00:03:17,260 --> 00:03:24,300
+And MCP gives an AI assistant the same tools you have here. So library is a command line tool and a platform.
+
+29
+00:03:24,300 --> 00:03:32,940
+Two of the three are on your machine now. Next, your first service in Scala. 15 minutes from a template to a running service you can change.
+
+30
+00:03:32,940 --> 00:03:34,940
+And then you can change.
+
+31
+00:03:34,940 --> 00:03:36,940
+And then you can change.
+
+32
+00:03:36,940 --> 00:03:38,940
+And then you can change.
+
+33
+00:03:38,940 --> 00:03:40,940
+And then you can change.
+
+34
+00:03:40,940 --> 00:03:42,940
+And then you can change.
+
+35
+00:03:42,940 --> 00:03:44,940
+And then you can change.
+
+36
+00:03:44,940 --> 00:03:46,940
+And then you can change.
+
+37
+00:03:46,940 --> 00:03:48,940
+And then you can change.
+
+38
+00:03:48,940 --> 00:03:50,940
+And then you can change.
+
+39
+00:03:50,940 --> 00:03:52,940
+And then you can change.
+
+40
+00:03:52,940 --> 00:03:54,940
+And then you can change.
+
+41
+00:03:54,940 --> 00:03:56,940
+And then you can change.
+
+42
+00:03:56,940 --> 00:03:58,940
+And then you can change.
+
+43
+00:03:58,940 --> 00:04:00,940
+And then you can change.
+

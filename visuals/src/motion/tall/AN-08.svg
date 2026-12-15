@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">AN-08: a rename</title>
+  <desc id="d">Animated DG-04. The declaration val addItem = command("add-item")(_.addItem) stands over two columns. First the method name addItem becomes add: the code line and the left header change, and a green pill says nothing breaks. Then the wire name "add-item" becomes "add": the code line and the right header change, the row for the other instances turns red and reads the in-flight call fails, the row for a stored timer turns red and reads retried forever, and a red pill says a protocol change. Eight seconds, held at the end.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .labels { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .subred { font-size: 44px; fill: #ffc4bc; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .codeL { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .amber { fill: #f0b83c; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .green { fill: #8fe0ad; }
+    .red { fill: #ffc4bc; }
+    .pop { transform-box: fill-box; transform-origin: center; }
+    text { dominant-baseline: middle; }
+
+    /* timeline: 8 s; 1% = 80 ms */
+    .a { animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    /* the method name: 1.0 s */
+    .o1 { animation-name: o1; } @keyframes o1 { 0%,12.5% { opacity:1 } 17.5%,100% { opacity:0 } }
+    .f1 { animation-name: f1; } @keyframes f1 { 0%,12.5% { opacity:0 } 17.5%,100% { opacity:1 } }
+    .o2 { animation-name: o2; } @keyframes o2 { 0%,17.5% { opacity:1 } 22.5%,100% { opacity:0 } }
+    .f2 { animation-name: f2; } @keyframes f2 { 0%,17.5% { opacity:0 } 22.5%,100% { opacity:1 } }
+    .f3 { animation-name: f3; } @keyframes f3 { 0%,25% { opacity:0; transform: scale(0.9) } 30%,100% { opacity:1; transform: scale(1) } }
+    /* the wire name: 3.5 s */
+    .o4 { animation-name: o4; } @keyframes o4 { 0%,43.75% { opacity:1 } 48.75%,100% { opacity:0 } }
+    .f4 { animation-name: f4; } @keyframes f4 { 0%,43.75% { opacity:0 } 48.75%,100% { opacity:1 } }
+    .o5 { animation-name: o5; } @keyframes o5 { 0%,48.75% { opacity:1 } 53.75%,100% { opacity:0 } }
+    .f5 { animation-name: f5; } @keyframes f5 { 0%,48.75% { opacity:0 } 53.75%,100% { opacity:1 } }
+    .o6 { animation-name: o6; } @keyframes o6 { 0%,55% { opacity:1 } 60%,100% { opacity:0 } }
+    .f6 { animation-name: f6; } @keyframes f6 { 0%,55% { opacity:0 } 60%,100% { opacity:1 } }
+    .o7 { animation-name: o7; } @keyframes o7 { 0%,65% { opacity:1 } 70%,100% { opacity:0 } }
+    .f7 { animation-name: f7; } @keyframes f7 { 0%,65% { opacity:0 } 70%,100% { opacity:1 } }
+    .f8 { animation-name: f8; } @keyframes f8 { 0%,75% { opacity:0; transform: scale(0.9) } 80%,100% { opacity:1; transform: scale(1) } }
+    /* amber follows the sentence: the method column first, then the wire column */
+    .s-method { animation-name: s-method; } @keyframes s-method { 0%,12.5% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 17.5%,43.75% { stroke:#f0b83c; stroke-width:4 } 48.75%,100% { stroke: rgba(255,255,255,0.20); stroke-width:3 } }
+    .s-wire { animation-name: s-wire; } @keyframes s-wire { 0%,43.75% { stroke: rgba(255,255,255,0.20); stroke-width:3 } 48.75%,100% { stroke:#f0b83c; stroke-width:4 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">Two names</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">rename the method: nothing breaks;</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">change the string: everything outside does</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- the declaration: three versions of the line, cross-faded -->
+  <rect class="glassbox" x="1120" y="260" width="1600" height="180" rx="14"/>
+  <text class="mono code a o1" x="1920" y="350" text-anchor="middle">val addItem = command(<tspan class="amber">"add-item"</tspan>)(_.addItem)</text>
+  <text class="mono code a f1 o4" x="1920" y="350" text-anchor="middle">val add = command(<tspan class="amber">"add-item"</tspan>)(_.add)</text>
+  <text class="mono code a f4" x="1920" y="350" text-anchor="middle">val add = command(<tspan class="amber">"add"</tspan>)(_.add)</text>
+
+  <path class="line" d="M1500 440 L1500 556" marker-end="url(#arrow)"/>
+  <path class="line" d="M2340 440 L2340 556" marker-end="url(#arrow)"/>
+
+  <!-- left: the method name -->
+  <g id="method-col">
+    <text class="mono codeL a o2" x="1500" y="620" text-anchor="middle">addItem</text>
+    <text class="mono codeL a f2" x="1500" y="620" text-anchor="middle">add</text>
+    <text class="sans sub" x="1500" y="690" text-anchor="middle">the method name</text>
+    <rect class="glassbox a s-method" x="1120" y="740" width="760" height="900" rx="18"/>
+    <text class="sans note" x="1160" y="810">a detail of the code, held by</text>
+    <text class="sans labels" x="1160" y="900">your code</text>
+    <text class="sans labels" x="1160" y="1020">your tests</text>
+    <text class="sans labels" x="1160" y="1140">nobody else</text>
+    <g class="a f3 pop">
+      <text class="sans note" x="1160" y="1480">renamed:</text>
+      <rect class="green" x="1380" y="1446" width="340" height="68" rx="34"/>
+      <text class="sans pill" x="1550" y="1482" text-anchor="middle">nothing breaks</text>
+    </g>
+  </g>
+
+  <!-- right: the wire name -->
+  <g id="wire-col">
+    <text class="mono codeL amber a o5" x="2340" y="620" text-anchor="middle">"add-item"</text>
+    <text class="mono codeL amber a f5" x="2340" y="620" text-anchor="middle">"add"</text>
+    <text class="sans sub" x="2340" y="690" text-anchor="middle">the wire name</text>
+    <rect class="glassbox a s-wire" x="1960" y="740" width="760" height="900" rx="18"/>
+    <text class="sans note" x="2000" y="810">a promise to everything outside</text>
+    <text class="sans labels" x="2000" y="900">every caller</text>
+    <text class="sans sub" x="2000" y="952">another service or language</text>
+    <text class="sans labels" x="2000" y="1040">the other instances</text>
+    <text class="sans sub a o6" x="2000" y="1092">during a rolling update</text>
+    <text class="sans subred a f6" x="2000" y="1092">the in-flight call fails</text>
+    <text class="sans labels" x="2000" y="1180">a stored timer</text>
+    <text class="sans sub a o7" x="2000" y="1232">hours or days later</text>
+    <text class="sans subred a f7" x="2000" y="1232">retried forever</text>
+    <text class="sans labels" x="2000" y="1320">a trace</text>
+    <text class="sans sub" x="2000" y="1372">in the console</text>
+    <g class="a f8 pop">
+      <text class="sans note" x="2000" y="1480">changed:</text>
+      <rect class="red" x="2210" y="1446" width="400" height="68" rx="34"/>
+      <text class="sans pill" x="2410" y="1482" text-anchor="middle">a protocol change</text>
+    </g>
+  </g>
+
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">the name is declared separately, so the boundary is visible in review</text>
+
+  </g>
+</svg>

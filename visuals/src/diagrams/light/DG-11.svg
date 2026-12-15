@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">Where every piece of state lives</title>
+  <desc id="d">One Postgres database belongs to the service and holds six tables: the event journal, snapshots, durable state, one table per view, projection offsets and timers. Beside it, a greyed region marked memory holds entities only as a cache; an idle entity is dropped after two minutes and rebuilt from the journal. Each service has its own database and two services never share one.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#e6eeee; --slate:#cfe0dc; --ink:#13343b; --ink2:#2b4a52; --ink3:#4f6b72; --amber:#e0a526; --amber-ink:#13343b; --green:#2f8f5b; --red:#b3382c; --glass:rgba(19,52,59,0.05); --glass-line:rgba(19,52,59,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(19,52,59,0.10); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .dim { opacity: 0.55; }
+    .amber { fill: var(--amber); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#2b4a52"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#e6eeee"/><rect width="3840" height="2160" fill="url(#mesh)"/><rect width="3840" height="2160" fill="url(#glow)"/><rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Where state lives</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">One Postgres database per service.</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">Memory is only a cache.</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the database: the one element the sentence is about -->
+  <rect class="store focus" x="1060" y="260" width="1160" height="1620" rx="20"/>
+  <text class="sans label" x="1120" y="340">the service's database</text>
+  <text class="sans sub" x="1120" y="404">Postgres, provisioned by the platform</text>
+
+  <!-- six tables -->
+  <g>
+    <rect class="store" x="1100" y="480" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="540">event journal</text>
+    <text class="sans sub" x="1140" y="614">events, workflow steps, agent conversations</text>
+  </g>
+  <g>
+    <rect class="store" x="1100" y="710" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="770">snapshots</text>
+    <text class="sans sub" x="1140" y="844">an event sourced entity's snapshots</text>
+  </g>
+  <g>
+    <rect class="store" x="1100" y="940" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="1000">durable state</text>
+    <text class="sans sub" x="1140" y="1074">a key value entity's current value</text>
+  </g>
+  <g>
+    <rect class="store" x="1100" y="1170" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="1230">one table per view</text>
+    <text class="sans sub" x="1140" y="1304">each row held as JSON</text>
+  </g>
+  <g>
+    <rect class="store" x="1100" y="1400" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="1460">projection offsets</text>
+    <text class="sans sub" x="1140" y="1534">how far each projection has read</text>
+  </g>
+  <g>
+    <rect class="store" x="1100" y="1630" width="1080" height="190" rx="14"/>
+    <text class="mono code" x="1140" y="1690">timers</text>
+    <text class="sans sub" x="1140" y="1764">every scheduled timer</text>
+  </g>
+
+  <!-- memory: greyed, a cache -->
+  <g class="dim">
+    <rect class="boundary" x="2300" y="260" width="480" height="1620" rx="20"/>
+    <text class="sans label" x="2340" y="340">memory</text>
+    <text class="sans sub" x="2340" y="404">only a cache</text>
+    <rect class="glassbox" x="2350" y="500" width="380" height="120" rx="14"/>
+    <text class="mono code" x="2380" y="560">item#i1</text>
+    <rect class="glassbox" x="2350" y="660" width="380" height="120" rx="14"/>
+    <text class="mono code" x="2380" y="720">item#i2</text>
+    <rect class="glassbox" x="2350" y="820" width="380" height="120" rx="14"/>
+    <text class="mono code" x="2380" y="880">cart#c7</text>
+    <text class="sans sub" x="2340" y="1100">an idle entity is</text>
+    <text class="sans sub" x="2340" y="1160">dropped after</text>
+    <text class="sans sub" x="2340" y="1220">two minutes</text>
+    <text class="sans sub" x="2340" y="1340">and rebuilt from</text>
+    <text class="sans sub" x="2340" y="1400">the journal when</text>
+    <text class="sans sub" x="2340" y="1460">next called</text>
+    <text class="sans sub" x="2340" y="1640">losing an instance</text>
+    <text class="sans sub" x="2340" y="1700">loses nothing</text>
+  </g>
+  <!-- rebuilt from the journal -->
+  <path class="line" d="M2300 560 L2230 560" marker-end="url(#arrow)" opacity="0.8"/>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1944" text-anchor="middle">Each service has its own database. Two services never share one.</text>
+</svg>

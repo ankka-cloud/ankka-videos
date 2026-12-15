@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920" role="img" aria-labelledby="t d">
+  <title id="t">The shape of a service, Python</title>
+  <desc id="d">The tree of the cart project the Python quickstart builds by hand with uv: pyproject.toml; cart.py, the domain and the entity in one file; api.py, the HTTP routes; main.py, which registers both; test_cart.py and test_integration.py, the two levels of test.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .dim { fill: #ccd9d6; }
+    .amber { fill: #f0b83c; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .guide { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-linecap: round; }
+    .bracket { fill: none; stroke: #dfe8e6; stroke-width: 3; stroke-linecap: round; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+  <defs>
+    <pattern id="mesh-tall" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="0.75" cy="0.75" r="0.75" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow-tall" cx="0.5" cy="0.08" r="0.55"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach-tall" cx="0.9" cy="0.92" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#111f26"/>
+  <rect width="1080" height="1920" fill="url(#mesh-tall)"/>
+  <rect width="1080" height="1920" fill="url(#glow-tall)"/>
+  <rect width="1080" height="1920" fill="url(#peach-tall)"/>
+  <text class="sans title" style="font-size:48px" x="48" y="190" dominant-baseline="auto">The shape of a service</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="250" dominant-baseline="auto">the page's tree, built by hand,</text>
+  <text class="sans subtitle" style="font-size:33px" x="48" y="294" dominant-baseline="auto">in Python</text>
+  <g transform="translate(-535.2 319.2) scale(0.56)">
+
+  <!-- title, in the left margin -->
+
+  <!-- the square core: x 1020..2820, y 180..1980; tree lines 130 px apart from y 400; depth d names start at x 1060 + 120 d -->
+  <g id="guides">
+    <path class="guide" d="M1080 440 L1080 1180"/>
+    <path class="guide" d="M1080 530 L1160 530 M1080 660 L1160 660 M1080 790 L1160 790 M1080 920 L1160 920 M1080 1050 L1160 1050 M1080 1180 L1160 1180"/>
+  </g>
+
+  <g id="tree" class="mono code">
+    <text x="1060" y="400">cart/</text>
+    <text x="1180" y="530">pyproject.toml</text>
+    <text x="1180" y="660">cart.py</text>
+    <text x="1180" y="790">api.py</text>
+    <text x="1180" y="920" class="amber">main.py</text>
+    <text x="1180" y="1050">test_cart.py</text>
+    <text x="1180" y="1180">test_integration.py</text>
+  </g>
+  <text class="sans note" x="1461" y="920">what is registered</text>
+
+  <g id="bracket-domain">
+    <path class="bracket" d="M2190 630 L2210 630 L2210 690 L2190 690 M2210 660 L2234 660"/>
+    <text class="sans label" x="2250" y="636">domain, entity</text>
+    <text class="sans sub" x="2250" y="688">data, events, handlers</text>
+  </g>
+  <g id="bracket-api">
+    <path class="bracket" d="M2190 760 L2210 760 L2210 820 L2190 820 M2210 790 L2234 790"/>
+    <text class="sans label" x="2250" y="766">api</text>
+    <text class="sans sub" x="2250" y="818">the HTTP routes</text>
+  </g>
+  <g id="bracket-test">
+    <path class="bracket" d="M2190 1020 L2210 1020 L2210 1210 L2190 1210 M2210 1115 L2234 1115"/>
+    <text class="sans label" x="2250" y="1091">test</text>
+    <text class="sans sub" x="2250" y="1143">two levels of proof</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">main.py registers every component;</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">one you forget fails at startup, not at its first request</text>
+
+  </g>
+</svg>

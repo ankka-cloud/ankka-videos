@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">A rolling update</title>
+  <desc id="d">Ten seconds. Three instances of a service run as ready members of one cluster, entities spread across them, one journal beneath. A fourth instance appears, joining; it joins the cluster and becomes ready, which means a member, not healthy. Instance 3's entities are handed over to it. Instance 3 is marked leaving, waits five seconds while still serving, then disappears. A query lost while its entity moves is sent again; a command is not, and times out.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .ready { fill: #8fe0ad; }
+    text { dominant-baseline: middle; }
+
+    /* 10 s scene; every animated element shares .a */
+    .a { animation-duration: 10s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .mv { transform-box: fill-box; transform-origin: center; }
+
+    /* 1.0 s: the new instance appears */
+    .f-box4 { animation-name: f-box4; } @keyframes f-box4 { 0%,10% { opacity:0 } 14%,100% { opacity:1 } }
+    /* 2.0 s: it joins the cluster; 3.0 s: it is ready, which means a member */
+    .n4a { animation-name: n4a; } @keyframes n4a { 0%,20% { opacity:0 } 24%,30% { opacity:1 } 34%,100% { opacity:0 } }
+    .n4b { animation-name: n4b; } @keyframes n4b { 0%,30% { opacity:0 } 34%,100% { opacity:1 } }
+    .p4 { animation-name: p4; } @keyframes p4 { 0%,30% { fill:#f0b83c } 34%,100% { fill:#8fe0ad } }
+    .t4a { animation-name: t4a; } @keyframes t4a { 0%,30% { opacity:1 } 34%,100% { opacity:0 } }
+    .t4b { animation-name: t4b; } @keyframes t4b { 0%,30% { opacity:0 } 34%,100% { opacity:1 } }
+    /* 4.0 s: instance 3's entities are handed over to its neighbour, as one movement */
+    .mv1 { animation-name: mv1; } @keyframes mv1 { 0%,40% { transform: translate(0,0) } 45%,100% { transform: translate(450px,0) } }
+    .f-w4 { animation-name: f-w4; } @keyframes f-w4 { 0%,45% { opacity:0 } 49%,100% { opacity:1 } }
+    /* 5.0 s: instance 3 is leaving; 6.0 s: five seconds, still serving; 7.0 s: gone */
+    .p1 { animation-name: p1; } @keyframes p1 { 0%,50% { fill:#8fe0ad } 54%,100% { fill:#ffc4bc } }
+    .t1a { animation-name: t1a; } @keyframes t1a { 0%,50% { opacity:1 } 54%,100% { opacity:0 } }
+    .t1b { animation-name: t1b; } @keyframes t1b { 0%,50% { opacity:0 } 54%,100% { opacity:1 } }
+    .n1 { animation-name: n1; } @keyframes n1 { 0%,60% { opacity:0 } 64%,100% { opacity:1 } }
+    .f-out1 { animation-name: f-out1; } @keyframes f-out1 { 0%,70% { opacity:1 } 75%,100% { opacity:0 } }
+    /* 8.0 s: the closing sentence */
+    .f-cap { animation-name: f-cap; } @keyframes f-cap { 0%,80% { opacity:0 } 84%,100% { opacity:1 } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">A rolling update</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">a new instance joins first;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">an old one leaves last</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980; the geometry of DG-08 -->
+
+  <!-- instance 1 -->
+  <g id="instance-1">
+    <rect class="boundary" x="1060" y="360" width="390" height="800" rx="20"/>
+    <rect class="ready" x="1090" y="392" width="200" height="56" rx="28"/>
+    <text class="mono pill" x="1190" y="422" text-anchor="middle">ready</text>
+    <g class="entity"><circle class="glassbox" cx="1180" cy="620" r="54"/><text class="mono code" x="1180" y="622" text-anchor="middle">#3</text></g>
+    <g class="entity"><circle class="glassbox" cx="1330" cy="620" r="54"/><text class="mono code" x="1330" y="622" text-anchor="middle">#42</text></g>
+    <g class="entity"><circle class="glassbox" cx="1180" cy="800" r="54"/><text class="mono code" x="1180" y="802" text-anchor="middle">#58</text></g>
+    <g class="entity"><circle class="glassbox" cx="1330" cy="800" r="54"/><text class="mono code" x="1330" y="802" text-anchor="middle">#91</text></g>
+    <text class="sans label" x="1255" y="1050" text-anchor="middle">instance 1</text>
+    <text class="sans sub" x="1255" y="1106" text-anchor="middle">one pod</text>
+    <path class="line" d="M1255 1160 L1255 1416" marker-end="url(#write)"/>
+  </g>
+
+  <!-- instance 2 -->
+  <g id="instance-2">
+    <rect class="boundary" x="1510" y="360" width="390" height="800" rx="20"/>
+    <rect class="ready" x="1540" y="392" width="200" height="56" rx="28"/>
+    <text class="mono pill" x="1640" y="422" text-anchor="middle">ready</text>
+    <g class="entity"><circle class="glassbox" cx="1630" cy="620" r="54"/><text class="mono code" x="1630" y="622" text-anchor="middle">#24</text></g>
+    <g class="entity"><circle class="glassbox" cx="1780" cy="620" r="54"/><text class="mono code" x="1780" y="622" text-anchor="middle">#17</text></g>
+    <g class="entity"><circle class="glassbox" cx="1630" cy="800" r="54"/><text class="mono code" x="1630" y="802" text-anchor="middle">#66</text></g>
+    <g class="entity"><circle class="glassbox" cx="1780" cy="800" r="54"/><text class="mono code" x="1780" y="802" text-anchor="middle">#80</text></g>
+    <text class="sans label" x="1705" y="1050" text-anchor="middle">instance 2</text>
+    <text class="sans sub" x="1705" y="1106" text-anchor="middle">one pod</text>
+    <path class="line" d="M1705 1160 L1705 1416" marker-end="url(#write)"/>
+  </g>
+
+  <!-- instance 3: box, pill, label, note and write arrow fade out at 7 s; its entities leave at 4 s -->
+  <g id="instance-3" class="a f-out1">
+    <rect class="boundary" x="1960" y="360" width="390" height="800" rx="20"/>
+    <rect class="a p1" x="1990" y="392" width="200" height="56" rx="28"/>
+    <text class="mono pill a t1a" x="2090" y="422" text-anchor="middle">ready</text>
+    <text class="mono pill a t1b" x="2090" y="422" text-anchor="middle">leaving</text>
+    <text class="sans sub a n1" x="2155" y="620" text-anchor="middle">five seconds,</text>
+    <text class="sans sub a n1" x="2155" y="675" text-anchor="middle">still serving</text>
+    <text class="sans label" x="2155" y="1050" text-anchor="middle">instance 3</text>
+    <text class="sans sub" x="2155" y="1106" text-anchor="middle">one pod</text>
+    <path class="line" d="M2155 1160 L2155 1416" marker-end="url(#write)"/>
+  </g>
+
+  <!-- instance 4, the new one: appears at 1 s, ready at 3 s -->
+  <g id="instance-4" class="a f-box4">
+    <rect class="boundary focus" x="2410" y="360" width="390" height="800" rx="20" stroke-dasharray="14 10"/>
+    <rect class="a p4" x="2440" y="392" width="200" height="56" rx="28"/>
+    <text class="mono pill a t4a" x="2540" y="422" text-anchor="middle">joining</text>
+    <text class="mono pill a t4b" x="2540" y="422" text-anchor="middle">ready</text>
+    <text class="sans sub a n4a" x="2605" y="500" text-anchor="middle">joins the cluster</text>
+    <text class="sans sub a n4b" x="2605" y="500" text-anchor="middle">ready: a member</text>
+    <text class="sans label" x="2605" y="1050" text-anchor="middle">instance 4</text>
+    <text class="sans sub" x="2605" y="1106" text-anchor="middle">a new pod</text>
+    <path class="line a f-w4" d="M2605 1160 L2605 1416" marker-end="url(#write)"/>
+  </g>
+
+  <!-- instance 3's entities, drawn last so they pass over the border between; one movement at 4 s -->
+  <g id="dots-3" class="a mv mv1">
+    <g class="entity"><circle class="glassbox" cx="2080" cy="620" r="54"/><text class="mono code" x="2080" y="622" text-anchor="middle">#9</text></g>
+    <g class="entity"><circle class="glassbox" cx="2230" cy="620" r="54"/><text class="mono code" x="2230" y="622" text-anchor="middle">#35</text></g>
+    <g class="entity"><circle class="glassbox" cx="2080" cy="800" r="54"/><text class="mono code" x="2080" y="802" text-anchor="middle">#71</text></g>
+  </g>
+
+  <!-- the journal -->
+  <g id="journal">
+    <rect class="store" x="1060" y="1420" width="1740" height="200" rx="10"/>
+    <text class="mono code" x="1930" y="1492" text-anchor="middle">event journal</text>
+    <text class="sans sub" x="1930" y="1560" text-anchor="middle">one Postgres per service; one writer per entity's journal</text>
+  </g>
+
+  <!-- closing caption, 8 s -->
+  <g class="a f-cap">
+    <text class="sans note" x="1920" y="1800" text-anchor="middle">a query lost while its entity moves is sent again;</text>
+    <text class="sans note" x="1920" y="1865" text-anchor="middle">a command is not, and times out</text>
+  </g>
+</svg>

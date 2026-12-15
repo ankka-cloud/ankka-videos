@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">Event sourcing</title>
+  <desc id="d">An append-only event journal holds three events for the item i1: ItemAdded("Widget", 3), ItemAdded("Widget", 2), Renamed("Sprocket"). Replaying them in order through applyEvent folds them into one state in memory, Item("i1", "Sprocket", 5). Below, a restart: the instance stops (a restart, a loss, or two idle minutes), memory empties while the journal remains, and the next call replays the journal and answers; the state is rebuilt. Caption: memory is a cache; the journal is what is kept.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .label { font-size: 56px; font-weight: 500; fill: #13343b; }
+    .sub { font-size: 44px; fill: #4f6b72; }
+    .code { font-size: 48px; fill: #13343b; }
+    .note { font-size: 44px; fill: #4f6b72; }
+    .seq { font-size: 40px; font-weight: 600; fill: #4f6b72; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .focus { stroke: #e0a526; stroke-width: 4; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .empty { fill: none; stroke: rgba(19,52,59,0.20); stroke-width: 3; stroke-dasharray: 14 10; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#e0a526" stop-opacity="0.14"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#f1d5c2" stop-opacity="0.50"/><stop offset="1" stop-color="#f1d5c2" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#2b4a52"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">Event sourcing</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the journal is what is kept;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">state is rebuilt from it</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the journal -->
+  <g id="journal">
+    <rect class="store" x="1060" y="240" width="1720" height="400" rx="10"/>
+    <text class="mono code" x="1100" y="300">event journal</text>
+    <text class="sans note" x="2740" y="300" text-anchor="end">append only</text>
+
+    <g id="e1">
+      <rect class="glassbox" x="1100" y="360" width="520" height="220" rx="14"/>
+      <text class="sans seq" x="1130" y="400">1</text>
+      <text class="mono code" x="1360" y="440" text-anchor="middle">ItemAdded</text>
+      <text class="mono code" x="1360" y="512" text-anchor="middle">("Widget", 3)</text>
+    </g>
+    <g id="e2">
+      <rect class="glassbox" x="1660" y="360" width="520" height="220" rx="14"/>
+      <text class="sans seq" x="1690" y="400">2</text>
+      <text class="mono code" x="1920" y="440" text-anchor="middle">ItemAdded</text>
+      <text class="mono code" x="1920" y="512" text-anchor="middle">("Widget", 2)</text>
+    </g>
+    <g id="e3">
+      <rect class="glassbox" x="2220" y="360" width="520" height="220" rx="14"/>
+      <text class="sans seq" x="2250" y="400">3</text>
+      <text class="mono code" x="2480" y="440" text-anchor="middle">Renamed</text>
+      <text class="mono code" x="2480" y="512" text-anchor="middle">("Sprocket")</text>
+    </g>
+  </g>
+
+  <!-- replay: the events fold into one state -->
+  <path class="dotted" d="M1360 640 L1360 720 L1920 720 L1920 836" marker-end="url(#arrow)"/>
+  <path class="dotted" d="M1920 640 L1920 720"/>
+  <path class="dotted" d="M2480 640 L2480 720 L1920 720"/>
+  <text class="sans note" x="1960" y="780">replay, in order:</text>
+  <text class="mono code" x="2300" y="780">applyEvent</text>
+
+  <g id="state">
+    <rect class="glassbox focus" x="1420" y="840" width="1000" height="240" rx="18"/>
+    <text class="mono code" x="1920" y="920" text-anchor="middle">Item("i1", "Sprocket", 5)</text>
+    <text class="sans sub" x="1920" y="1000" text-anchor="middle">the state, in memory only</text>
+  </g>
+
+  <!-- a restart -->
+  <g id="restart">
+    <rect class="slatebox" x="1140" y="1300" width="520" height="200" rx="18"/>
+    <text class="sans label" x="1400" y="1370" text-anchor="middle">instance stops</text>
+    <text class="sans sub" x="1400" y="1440" text-anchor="middle">restart, loss, or idle</text>
+    <path class="line" d="M1660 1400 L1696 1400" marker-end="url(#arrow)"/>
+
+    <rect class="empty" x="1700" y="1300" width="520" height="200" rx="18"/>
+    <text class="sans label" x="1960" y="1370" text-anchor="middle">memory empties</text>
+    <text class="sans sub" x="1960" y="1440" text-anchor="middle">the journal remains</text>
+    <path class="line" d="M2220 1400 L2256 1400" marker-end="url(#arrow)"/>
+
+    <rect class="glassbox" x="2260" y="1300" width="520" height="200" rx="18"/>
+    <text class="sans label" x="2520" y="1370" text-anchor="middle">next call</text>
+    <text class="sans sub" x="2520" y="1440" text-anchor="middle">replay, then answer</text>
+
+    <!-- rebuilt -->
+    <path class="line" d="M2520 1300 L2520 1180 L2424 1180" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2560" y="1240">rebuilt</text>
+  </g>
+
+  <text class="sans note" x="1920" y="1700" text-anchor="middle">memory is a cache; the journal is what is kept.</text>
+  <text class="sans note" x="1920" y="1764" text-anchor="middle">an idle entity is dropped after two minutes and rebuilt on its next call</text>
+</svg>

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">An effect's life</title>
+  <desc id="d">A caller sends the command add-item to the handler ItemEntity.addItem, your component. The handler returns an effect, a value: persist ItemAdded, then reply Done. Nothing has happened yet. The runtime reads the value and carries it out: it appends ItemAdded to the event journal and sends the reply Done back to the caller.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root {
+      --base:#e6eeee; --slate:#cfe0dc; --ink:#13343b; --ink2:#2b4a52; --ink3:#4f6b72;
+      --amber:#e0a526; --amber-ink:#13343b; --green:#2f8f5b; --red:#b3382c;
+      --glass:rgba(19,52,59,0.05); --glass-line:rgba(19,52,59,0.20);
+      --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(19,52,59,0.10);
+    }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .station { fill: var(--amber); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5">
+      <stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/>
+    </marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+      <rect x="4" y="4" width="12" height="12" fill="#2b4a52"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">An effect's life</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the handler describes;</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">the runtime does</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- caller -->
+  <g id="caller">
+    <rect class="glassbox" x="1620" y="240" width="600" height="160" rx="18"/>
+    <text class="sans label" x="1920" y="300" text-anchor="middle">caller</text>
+    <text class="sans sub" x="1920" y="360" text-anchor="middle">an endpoint, a test</text>
+  </g>
+
+  <!-- command arrow -->
+  <path id="cmd" class="line" d="M1920 400 L1920 536" marker-end="url(#arrow)"/>
+  <text class="mono code" x="1960" y="470">add-item</text>
+  <text class="sans note" x="2230" y="470">command</text>
+
+  <!-- handler -->
+  <g id="handler">
+    <rect class="glassbox focus" x="1470" y="540" width="900" height="180" rx="18"/>
+    <text class="mono code" x="1920" y="605" text-anchor="middle">ItemEntity.addItem</text>
+    <text class="sans sub" x="1920" y="672" text-anchor="middle">your component: it decides</text>
+    <circle class="station" cx="1410" cy="630" r="36"/>
+    <text class="sans num" x="1410" y="632" text-anchor="middle">1</text>
+  </g>
+
+  <!-- returns -->
+  <path class="line" d="M1920 720 L1920 816" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1960" y="768">returns</text>
+
+  <!-- the effect, a value -->
+  <g id="effect">
+    <rect class="glassbox focus" x="1320" y="820" width="1200" height="220" rx="14"/>
+    <text class="mono code" x="1370" y="885">effects.persist(ItemAdded(name, count))</text>
+    <text class="mono code" x="1370" y="965">  .thenReply(_ =&gt; Done)</text>
+    <text class="sans note" x="1920" y="1100" text-anchor="middle">a value; nothing has happened yet</text>
+  </g>
+
+  <!-- runtime reads -->
+  <path class="line" d="M1920 1140 L1920 1256" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1960" y="1198">the runtime reads it</text>
+
+  <!-- runtime -->
+  <g id="runtime">
+    <rect class="slatebox" x="1470" y="1260" width="900" height="180" rx="18"/>
+    <text class="sans label" x="1920" y="1325" text-anchor="middle">runtime</text>
+    <text class="sans sub" x="1920" y="1392" text-anchor="middle">carries it out</text>
+    <circle class="station" cx="1410" cy="1350" r="36"/>
+    <text class="sans num" x="1410" y="1352" text-anchor="middle">2</text>
+  </g>
+
+  <!-- write to the journal -->
+  <path class="line" d="M2300 1440 L2500 1596" marker-end="url(#write)"/>
+  <text class="sans note" x="2450" y="1490">write</text>
+  <g id="journal">
+    <rect class="store" x="2220" y="1600" width="560" height="200" rx="10"/>
+    <text class="mono code" x="2500" y="1665" text-anchor="middle">event journal</text>
+    <text class="sans sub" x="2500" y="1738" text-anchor="middle">ItemAdded appended</text>
+    <circle class="station" cx="2170" cy="1700" r="36"/>
+    <text class="sans num" x="2170" y="1702" text-anchor="middle">3</text>
+  </g>
+
+  <!-- reply back to the caller -->
+  <path id="reply" class="line" d="M1470 1410 L1200 1410 L1200 320 L1616 320" marker-end="url(#arrow)"/>
+  <text class="sans note" x="1270" y="270">reply</text>
+  <text class="mono code" x="1390" y="270">Done</text>
+  <circle class="station" cx="1200" cy="320" r="36"/>
+  <text class="sans num" x="1200" y="322" text-anchor="middle">4</text>
+</svg>

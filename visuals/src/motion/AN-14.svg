@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-14: a replicated entity</title>
+  <desc id="d">Animated DG-31. Three installations side by side, arrakis, caladan and giedi prime, each a dashed region holding a copy of the same entity over its own journal, the same history in each. The copy at arrakis is the home, in amber, and writes its journal; the other two are followers, and the home's records reach their journals along dotted lines. Every installation answers reads from its own copy, with a reader shown at each. A write made anywhere, here at giedi prime, is forwarded to the home. The home can move: the entity hands it over to another installation. A follower keeps answering reads when the home cannot be reached, and nothing is ever written in two places. The home appears first, then the followers and the records reaching them, then the readers, then the forwarded write, then the line about the home moving, then the last line. Twenty-eight seconds.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { stroke: #f0b83c; stroke-width: 4; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .refusal { fill: none; stroke: #ffc4bc; stroke-width: 4; }
+    .rule { stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    text { dominant-baseline: middle; }
+    /* timeline: 28 s, looping for the preview */
+    .a { animation-duration: 28s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .r1 { animation-name: r1; } @keyframes r1 { 0%,1.43% { opacity:0; transform: translateY(20px) } 3.04%,100% { opacity:1; transform: translateY(0) } }
+    .r2 { animation-name: r2; } @keyframes r2 { 0%,10.71% { opacity:0; transform: translateY(20px) } 12.32%,100% { opacity:1; transform: translateY(0) } }
+    .r3 { animation-name: r3; } @keyframes r3 { 0%,28.57% { opacity:0; transform: translateY(20px) } 30.18%,100% { opacity:1; transform: translateY(0) } }
+    .r4 { animation-name: r4; } @keyframes r4 { 0%,50.00% { opacity:0; transform: translateY(20px) } 51.61%,100% { opacity:1; transform: translateY(0) } }
+    .r6 { animation-name: r6; } @keyframes r6 { 0%,64.29% { opacity:0; transform: translateY(20px) } 65.89%,100% { opacity:1; transform: translateY(0) } }
+    .r5 { animation-name: r5; } @keyframes r5 { 0%,78.57% { opacity:0; transform: translateY(20px) } 80.18%,100% { opacity:1; transform: translateY(0) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+    <marker id="arrow-red" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#ffc4bc"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">A replicated entity:</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">read everywhere,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">written at one home</text>
+
+  <g id="arrakis" class="a r1">
+    <rect class="boundary" x="1020" y="620" width="560" height="850" rx="20"/>
+    <text class="mono code" x="1070" y="1420">arrakis</text>
+    <rect class="glassbox focus" x="1070" y="700" width="460" height="300" rx="18"/>
+    <text class="sans label" x="1300" y="790" text-anchor="middle">the entity</text>
+    <rect x="1180" y="870" width="240" height="72" rx="36" fill="#f0b83c"/>
+    <text class="mono pill" x="1300" y="908" text-anchor="middle">home</text>
+    <rect class="store" x="1070" y="1160" width="460" height="220" rx="18"/>
+    <text class="sans sub" x="1300" y="1240" text-anchor="middle">its journal:</text>
+    <text class="sans sub" x="1300" y="1300" text-anchor="middle">the same history</text>
+    <path class="line" d="M1300 1000 L1300 1156" marker-end="url(#write)"/>
+  </g>
+  <g id="caladan" class="a r2">
+    <rect class="boundary" x="1640" y="620" width="560" height="850" rx="20"/>
+    <text class="mono code" x="1690" y="1420">caladan</text>
+    <rect class="glassbox" x="1690" y="700" width="460" height="300" rx="18"/>
+    <text class="sans label" x="1920" y="790" text-anchor="middle">the entity</text>
+    <rect x="1800" y="870" width="240" height="72" rx="36" fill="#ccd9d6"/>
+    <text class="mono pill" x="1920" y="908" text-anchor="middle">follower</text>
+    <rect class="store" x="1690" y="1160" width="460" height="220" rx="18"/>
+    <text class="sans sub" x="1920" y="1240" text-anchor="middle">its journal:</text>
+    <text class="sans sub" x="1920" y="1300" text-anchor="middle">the same history</text>
+    <path class="dotted" d="M1920 1156 L1920 1004" marker-end="url(#arrow)"/>
+  </g>
+  <g id="giedi-prime" class="a r2">
+    <rect class="boundary" x="2260" y="620" width="560" height="850" rx="20"/>
+    <text class="mono code" x="2310" y="1420">giedi prime</text>
+    <rect class="glassbox" x="2310" y="700" width="460" height="300" rx="18"/>
+    <text class="sans label" x="2540" y="790" text-anchor="middle">the entity</text>
+    <rect x="2420" y="870" width="240" height="72" rx="36" fill="#ccd9d6"/>
+    <text class="mono pill" x="2540" y="908" text-anchor="middle">follower</text>
+    <rect class="store" x="2310" y="1160" width="460" height="220" rx="18"/>
+    <text class="sans sub" x="2540" y="1240" text-anchor="middle">its journal:</text>
+    <text class="sans sub" x="2540" y="1300" text-anchor="middle">the same history</text>
+    <path class="dotted" d="M2540 1156 L2540 1004" marker-end="url(#arrow)"/>
+  </g>
+  <g id="records" class="a r2">
+    <path class="dotted" d="M1530 1270 L1686 1270" marker-end="url(#arrow)"/>
+    <path class="dotted" d="M2150 1270 L2306 1270" marker-end="url(#arrow)"/>
+  </g>
+  <g id="reads" class="a r3">
+    <text class="sans note" x="1300" y="330" text-anchor="middle">a reader here</text>
+    <path class="line" d="M1300 380 L1300 696" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1920" y="330" text-anchor="middle">a reader here</text>
+    <path class="line" d="M1920 380 L1920 696" marker-end="url(#arrow)"/>
+    <text class="sans note" x="2540" y="330" text-anchor="middle">a reader here</text>
+    <path class="line" d="M2540 380 L2540 696" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1920" y="240" text-anchor="middle">every installation answers reads from its own copy</text>
+  </g>
+  <g id="writes" class="a r4">
+    <path class="line" d="M2490 1460 L2490 1600 L1300 1600 L1300 1464" marker-end="url(#arrow)"/>
+    <text class="sans note" x="1900" y="1660" text-anchor="middle">a write anywhere is forwarded to the home</text>
+  </g>
+  <g id="apart" class="a r5">
+    <text class="sans note" x="1920" y="1900" text-anchor="middle">a follower keeps answering reads when the home cannot be reached;</text>
+    <text class="sans note" x="1920" y="1970" text-anchor="middle">nothing is ever written in two places</text>
+  </g>
+  <g id="handover" class="a r6">
+    <text class="sans note" x="1920" y="1780" text-anchor="middle" style="fill:#f0b83c">the home can move: the entity hands it over to another installation</text>
+  </g>
+</svg>

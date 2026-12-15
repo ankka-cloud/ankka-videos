@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The shape of a service</title>
+  <desc id="d">The tree of the template project orders: build.sbt, docker-compose.yml, service.json, README.md and src. Under src/main, Main.scala registers everything; domain/Item.scala is plain data and rules with no ankka types; application holds ItemEntity.scala and ItemRows.scala, the components; api/ItemEndpoint.scala holds the HTTP routes. Under src/test, three suites prove the service at three levels: the entity alone, the routes over a real runtime, and the service end to end.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 44px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .small { font-size: 44px; fill: #f5f8f7; }
+    .note { font-size: 44px; fill: #ccd9d6; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .dim { fill: #ccd9d6; }
+    .amber { fill: #f0b83c; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .guide { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-linecap: round; }
+    .bracket { fill: none; stroke: #dfe8e6; stroke-width: 3; stroke-linecap: round; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#dfe8e6"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <!-- title, in the left margin -->
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The shape of a service</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the template's tree,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">four layers named</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+  <!-- tree lines are 76 px apart from y 400 (line 1) to y 1616 (line 17); depth d names start at x 1060 + 120 d -->
+
+  <!-- tree guides: a vertical per parent, a stub per child -->
+  <g id="guides">
+    <!-- orders/ children: lines 2 to 6 -->
+    <path class="guide" d="M1080 440 L1080 780"/>
+    <path class="guide" d="M1080 476 L1160 476 M1080 552 L1160 552 M1080 628 L1160 628 M1080 704 L1160 704 M1080 780 L1160 780"/>
+    <!-- src/ children: lines 7 and 14 -->
+    <path class="guide" d="M1200 820 L1200 1388"/>
+    <path class="guide" d="M1200 856 L1280 856 M1200 1388 L1280 1388"/>
+    <!-- main/ children: lines 8 to 13 -->
+    <path class="guide" d="M1320 896 L1320 1312"/>
+    <path class="guide" d="M1320 932 L1400 932 M1320 1008 L1400 1008 M1320 1084 L1400 1084 M1320 1312 L1400 1312"/>
+    <!-- application/ children: lines 11 and 12 -->
+    <path class="guide" d="M1440 1124 L1440 1236"/>
+    <path class="guide" d="M1440 1160 L1520 1160 M1440 1236 L1520 1236"/>
+    <!-- test/ children: lines 15 to 17 -->
+    <path class="guide" d="M1320 1428 L1320 1616"/>
+    <path class="guide" d="M1320 1464 L1400 1464 M1320 1540 L1400 1540 M1320 1616 L1400 1616"/>
+  </g>
+
+  <!-- the tree: one text per file -->
+  <g id="tree" class="mono code">
+    <text x="1060" y="400">orders/</text>
+    <text x="1180" y="476">build.sbt</text>
+    <text x="1180" y="552">docker-compose.yml</text>
+    <text x="1180" y="628">service.json</text>
+    <text x="1180" y="704">README.md</text>
+    <text x="1180" y="780">src/</text>
+    <text x="1300" y="856">main/scala/&lt;package&gt;/</text>
+    <text x="1420" y="932" class="amber">Main.scala</text>
+    <text x="1420" y="1008">domain/Item.scala</text>
+    <text x="1420" y="1084">application/</text>
+    <text x="1540" y="1160">ItemEntity.scala</text>
+    <text x="1540" y="1236">ItemRows.scala</text>
+    <text x="1420" y="1312">api/ItemEndpoint.scala</text>
+    <text x="1300" y="1388">test/scala/&lt;package&gt;/</text>
+    <text x="1420" y="1464">ItemEntitySuite.scala</text>
+    <text x="1420" y="1540">ItemHttpSuite.scala</text>
+    <text x="1420" y="1616">ItemIntegrationSuite.scala</text>
+  </g>
+  <text class="sans note" x="1760" y="932">what is registered</text>
+
+  <!-- four brackets, one per layer -->
+  <g id="bracket-domain">
+    <path class="bracket" d="M2190 978 L2210 978 L2210 1038 L2190 1038 M2210 1008 L2234 1008"/>
+    <text class="sans label" x="2250" y="990">domain</text>
+    <text class="sans sub" x="2250" y="1046">no ankka types</text>
+  </g>
+  <g id="bracket-application">
+    <path class="bracket" d="M2190 1054 L2210 1054 L2210 1266 L2190 1266 M2210 1160 L2234 1160"/>
+    <text class="sans label" x="2250" y="1142">application</text>
+    <text class="sans sub" x="2250" y="1198">the components</text>
+  </g>
+  <g id="bracket-api">
+    <path class="bracket" d="M2190 1282 L2210 1282 L2210 1342 L2190 1342 M2210 1312 L2234 1312"/>
+    <text class="sans label" x="2250" y="1294">api</text>
+    <text class="sans sub" x="2250" y="1350">the HTTP routes</text>
+  </g>
+  <g id="bracket-test">
+    <path class="bracket" d="M2190 1434 L2210 1434 L2210 1646 L2190 1646 M2210 1540 L2234 1540"/>
+    <text class="sans label" x="2250" y="1522">test</text>
+    <text class="sans sub" x="2250" y="1578">three levels of proof</text>
+  </g>
+
+  <!-- closing caption -->
+  <text class="sans note" x="1920" y="1800" text-anchor="middle">Main.scala registers every component;</text>
+  <text class="sans note" x="1920" y="1865" text-anchor="middle">one you forget fails at startup, not at its first request</text>
+</svg>

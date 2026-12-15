@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">The hostname</title>
+  <desc id="d">The platform derives an exposed service's hostname as service, hyphen, project, dot, base domain: one label under the base domain. The example orders-checkout.127.0.0.1.sslip.io is built from three coloured parts with the service amber. Below, one wildcard certificate for *.base domain covers orders-checkout.base domain and does not cover the two-label orders.checkout.base domain, because a wildcard covers exactly one label.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    :root { --base:#e6eeee; --slate:#cfe0dc; --ink:#13343b; --ink2:#2b4a52; --ink3:#4f6b72; --amber:#e0a526; --amber-ink:#13343b; --green:#2f8f5b; --red:#b3382c; --glass:rgba(19,52,59,0.05); --glass-line:rgba(19,52,59,0.20); --glow:rgba(212,128,88,0.34); --peach:rgba(222,170,132,0.16); --dot:rgba(19,52,59,0.10); }
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: var(--ink); }
+    .subtitle { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .label { font-size: 56px; font-weight: 500; fill: var(--ink); }
+    .sub { font-size: 44px; font-weight: 400; fill: var(--ink3); }
+    .code { font-size: 48px; font-weight: 400; fill: var(--ink); }
+    .hero { font-size: 64px; font-weight: 500; fill: var(--ink); }
+    .note { font-size: 44px; fill: var(--ink3); }
+    .num { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .pill { font-size: 40px; font-weight: 600; fill: var(--amber-ink); }
+    .glassbox { fill: var(--glass); stroke: var(--glass-line); stroke-width: 3; }
+    .slatebox { fill: var(--slate); stroke: var(--glass-line); stroke-width: 3; }
+    .store { fill: none; stroke: var(--glass-line); stroke-width: 3; }
+    .focus { stroke: var(--amber); stroke-width: 4; }
+    .line { fill: none; stroke: var(--ink2); stroke-width: 4; }
+    .bracket { fill: none; stroke: var(--ink3); stroke-width: 3; }
+    .amber { fill: var(--amber); }
+    .green { fill: var(--green); }
+    .ink3 { fill: var(--ink3); }
+    .ok { fill: var(--green); }
+    .no { fill: var(--red); }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="rgba(212,128,88,0.34)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(212,128,88,0)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="rgba(222,170,132,0.16)" stop-opacity="0.25"/><stop offset="1" stop-color="rgba(222,170,132,0)" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <marker id="write" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="6" markerHeight="6" orient="auto"><rect x="4" y="4" width="12" height="12" fill="#2b4a52"/></marker>
+  </defs>
+  <rect width="3840" height="2160" fill="#e6eeee"/><rect width="3840" height="2160" fill="url(#mesh)"/><rect width="3840" height="2160" fill="url(#glow)"/><rect width="3840" height="2160" fill="url(#peach)"/>
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The hostname</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">Derived by the platform, one label deep,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">under one wildcard certificate.</text>
+
+  <!-- the square core: x 1020..2820, y 180..1980 -->
+
+  <!-- the shape -->
+  <text class="sans sub" x="1060" y="330">the shape</text>
+  <text class="mono hero" x="1060" y="430"><tspan class="amber">&lt;service&gt;</tspan><tspan class="ink3">-</tspan><tspan class="green">&lt;project&gt;</tspan><tspan class="ink3">.&lt;base domain&gt;</tspan></text>
+
+  <!-- the example, three parts with brackets below -->
+  <text class="sans sub" x="1060" y="620">service orders, project checkout, on a local platform</text>
+  <text class="mono hero" x="1060" y="720"><tspan class="amber">orders</tspan><tspan class="ink3">-</tspan><tspan class="green">checkout</tspan><tspan class="ink3">.127.0.0.1.sslip.io</tspan></text>
+  <!-- brackets: hero mono at 64 px is 38.4 px per character -->
+  <path class="bracket" d="M1064 780 L1064 810 L1286 810 L1286 780"/>
+  <text class="sans sub amber" x="1175" y="860" text-anchor="middle">service</text>
+  <path class="bracket" d="M1333 780 L1333 810 L1636 810 L1636 780"/>
+  <text class="sans sub green" x="1484" y="860" text-anchor="middle">project</text>
+  <path class="bracket" d="M1679 780 L1679 810 L2366 810 L2366 780"/>
+  <text class="sans sub" x="2022" y="860" text-anchor="middle">base domain</text>
+  <path class="bracket" d="M1064 940 L1064 970 L1636 970 L1636 940"/>
+  <text class="sans sub" x="1350" y="1020" text-anchor="middle">one label</text>
+
+  <!-- why: one wildcard certificate -->
+  <rect class="store focus" x="1060" y="1140" width="1720" height="200" rx="20"/>
+  <text class="sans sub" x="1120" y="1195">one certificate for every exposed service</text>
+  <text class="mono code" x="1120" y="1275">*.&lt;base domain&gt;</text>
+  <text class="sans sub" x="2720" y="1275" text-anchor="end">a wildcard covers exactly one label</text>
+
+  <text class="mono code" x="1120" y="1460">orders-checkout.&lt;base domain&gt;</text>
+  <rect class="ok" x="2420" y="1432" width="300" height="56" rx="28"/>
+  <text class="mono pill" x="2570" y="1462" text-anchor="middle">covered</text>
+  <text class="mono code" x="1120" y="1580">orders.checkout.&lt;base domain&gt;</text>
+  <rect class="no" x="2420" y="1552" width="300" height="56" rx="28"/>
+  <text class="mono pill" x="2570" y="1582" text-anchor="middle">not covered</text>
+
+  <text class="sans note" x="1060" y="1760">The control plane answers at <tspan class="mono">api.&lt;base domain&gt;</tspan>.</text>
+  <text class="sans note" x="1060" y="1820">Two services with one name in different projects never collide.</text>
+
+  <!-- caption -->
+  <text class="sans note" x="1920" y="1944" text-anchor="middle">You do not choose the hostname. Your own domain can be added beside it.</text>
+</svg>
