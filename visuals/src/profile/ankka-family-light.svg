@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1000 180 1840 1820" width="1840" height="1820" role="img" aria-labelledby="t d">
+  <title id="t">The ankka family</title>
+  <desc id="d">The public ankka repositories and how they fit together. In the middle ankka: building blocks for AI to build with, then it deploys and runs the result. Beside it ankka-flow, streaming pipelines over Kafka topics, joined to it by a dotted arrow both ways. Above ankka, two libraries built on it: ankka-contrib, integrations, first a Neo4j graph store, and ankka-surface, what a person asked for, on every device. Above those, two applications built on it: ankka-reasoning, how a belief formed and on what evidence, with an arrow to ankka-contrib, whose graph store it uses, and ankka-satisfaction, planning problems such as shifts, routes and rides. Below, what a coding agent reads: ankka-marketplace, plugins for Claude Code that carry the documentation as skills, and ankka-brain, what each project is for and the decisions they share.</desc>
+  <style>
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .name { font-size: 48px; font-weight: 500; fill: #13343b; }
+    .root { font-size: 72px; }
+    .sub { font-size: 48px; fill: #4f6b72; }
+    .note { font-size: 48px; fill: #4f6b72; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #e0a526; stroke-width: 5; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 23s; animation-iteration-count: 1; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .f0 { animation-name: f0; } @keyframes f0 { 0% { opacity:1 } 10.870% { opacity:1 } 12.174% { opacity:0 } 86.957% { opacity:0 } 88.913%,100% { opacity:1 } }
+    .m1 { animation-name: m1; } @keyframes m1 { 0%,10.870% { opacity:0; transform: translateY(20px) } 12.826%,100% { opacity:1; transform: translateY(0) } }
+    .f1 { animation-name: f1; } @keyframes f1 { 0%,10.870% { opacity:0 } 12.826% { opacity:1 } 21.739% { opacity:1 } 23.043% { opacity:0 } 100% { opacity:0 } }
+    .m2 { animation-name: m2; } @keyframes m2 { 0%,21.739% { opacity:0; transform: translateY(20px) } 23.696%,100% { opacity:1; transform: translateY(0) } }
+    .f2 { animation-name: f2; } @keyframes f2 { 0%,21.739% { opacity:0 } 23.696% { opacity:1 } 32.609% { opacity:1 } 33.913% { opacity:0 } 100% { opacity:0 } }
+    .m3 { animation-name: m3; } @keyframes m3 { 0%,32.609% { opacity:0; transform: translateY(20px) } 34.565%,100% { opacity:1; transform: translateY(0) } }
+    .f3 { animation-name: f3; } @keyframes f3 { 0%,32.609% { opacity:0 } 34.565% { opacity:1 } 43.478% { opacity:1 } 44.783% { opacity:0 } 100% { opacity:0 } }
+    .m4 { animation-name: m4; } @keyframes m4 { 0%,43.478% { opacity:0; transform: translateY(20px) } 45.435%,100% { opacity:1; transform: translateY(0) } }
+    .f4 { animation-name: f4; } @keyframes f4 { 0%,43.478% { opacity:0 } 45.435% { opacity:1 } 54.348% { opacity:1 } 55.652% { opacity:0 } 100% { opacity:0 } }
+    .m5 { animation-name: m5; } @keyframes m5 { 0%,54.348% { opacity:0; transform: translateY(20px) } 56.304%,100% { opacity:1; transform: translateY(0) } }
+    .f5 { animation-name: f5; } @keyframes f5 { 0%,54.348% { opacity:0 } 56.304% { opacity:1 } 65.217% { opacity:1 } 66.522% { opacity:0 } 100% { opacity:0 } }
+    .m6 { animation-name: m6; } @keyframes m6 { 0%,65.217% { opacity:0; transform: translateY(20px) } 67.174%,100% { opacity:1; transform: translateY(0) } }
+    .f6 { animation-name: f6; } @keyframes f6 { 0%,65.217% { opacity:0 } 67.174% { opacity:1 } 76.087% { opacity:1 } 77.391% { opacity:0 } 100% { opacity:0 } }
+    .m7 { animation-name: m7; } @keyframes m7 { 0%,76.087% { opacity:0; transform: translateY(20px) } 78.043%,100% { opacity:1; transform: translateY(0) } }
+    .f7 { animation-name: f7; } @keyframes f7 { 0%,76.087% { opacity:0 } 78.043% { opacity:1 } 86.957% { opacity:1 } 88.261% { opacity:0 } 100% { opacity:0 } }
+    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .off { opacity: 0; } }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+  </defs>
+
+  <g id="ankka">
+    <rect class="slatebox" x="1020" y="1040" width="1180" height="340" rx="18"/>
+    <text class="mono name root" x="1610" y="1130" text-anchor="middle">ankka</text>
+    <text class="sans sub" x="1610" y="1230" text-anchor="middle">building blocks for AI to build with,</text>
+    <text class="sans sub" x="1610" y="1292" text-anchor="middle">then it deploys and runs the result</text>
+    <rect class="focus a f0" x="1020" y="1040" width="1180" height="340" rx="18"/>
+  </g>
+  <g id="flow" class="a m1">
+    <path class="dotted" d="M2212 1210 L2288 1210" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <rect class="slatebox" x="2300" y="1040" width="520" height="340" rx="18"/>
+    <text class="mono name" x="2560" y="1130" text-anchor="middle">ankka-flow</text>
+    <text class="sans sub" x="2560" y="1230" text-anchor="middle">streaming pipelines</text>
+    <text class="sans sub" x="2560" y="1292" text-anchor="middle">over Kafka topics</text>
+    <rect class="focus a f1 off" x="2300" y="1040" width="520" height="340" rx="18"/>
+  </g>
+  <g id="surface" class="a m2">
+    <text class="sans note" x="2260" y="760">libraries</text><text class="sans note" x="2260" y="820">built on ankka</text>
+    <rect class="glassbox" x="1630" y="620" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1915" y="710" text-anchor="middle">ankka-surface</text>
+    <text class="sans sub" x="1915" y="810" text-anchor="middle">what a person asked</text>
+    <text class="sans sub" x="1915" y="872" text-anchor="middle">for, on every device</text>
+    <rect class="focus a f2 off" x="1630" y="620" width="570" height="340" rx="18"/>
+  </g>
+  <g id="contrib" class="a m3">
+    <rect class="glassbox" x="1020" y="620" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1305" y="710" text-anchor="middle">ankka-contrib</text>
+    <text class="sans sub" x="1305" y="810" text-anchor="middle">integrations, first a</text>
+    <text class="sans sub" x="1305" y="872" text-anchor="middle">Neo4j graph store</text>
+    <rect class="focus a f3 off" x="1020" y="620" width="570" height="340" rx="18"/>
+  </g>
+  <g id="reasoning" class="a m4">
+    <text class="sans note" x="2260" y="340">applications</text><text class="sans note" x="2260" y="400">built on ankka</text><path class="line" d="M1305 540 L1305 612" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1020" y="200" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1305" y="290" text-anchor="middle">ankka-reasoning</text>
+    <text class="sans sub" x="1305" y="390" text-anchor="middle">how a belief formed,</text>
+    <text class="sans sub" x="1305" y="452" text-anchor="middle">and on what evidence</text>
+    <rect class="focus a f4 off" x="1020" y="200" width="570" height="340" rx="18"/>
+  </g>
+  <g id="satisfaction" class="a m5">
+    <rect class="glassbox" x="1630" y="200" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1915" y="290" text-anchor="middle">ankka-satisfaction</text>
+    <text class="sans sub" x="1915" y="390" text-anchor="middle">planning problems:</text>
+    <text class="sans sub" x="1915" y="452" text-anchor="middle">shifts, routes, rides</text>
+    <rect class="focus a f5 off" x="1630" y="200" width="570" height="340" rx="18"/>
+  </g>
+  <g id="marketplace" class="a m6">
+    <rect class="boundary" x="1020" y="1480" width="1800" height="500" rx="20"/><text class="sans note" x="1070" y="1546">what a coding agent reads</text>
+    <rect class="glassbox" x="1070" y="1610" width="830" height="320" rx="18"/>
+    <text class="mono name" x="1485" y="1700" text-anchor="middle">ankka-marketplace</text>
+    <text class="sans sub" x="1485" y="1800" text-anchor="middle">plugins for Claude Code:</text>
+    <text class="sans sub" x="1485" y="1862" text-anchor="middle">the documentation as skills</text>
+    <rect class="focus a f6 off" x="1070" y="1610" width="830" height="320" rx="18"/>
+  </g>
+  <g id="brain" class="a m7">
+    <rect class="glassbox" x="1940" y="1610" width="830" height="320" rx="18"/>
+    <text class="mono name" x="2355" y="1700" text-anchor="middle">ankka-brain</text>
+    <text class="sans sub" x="2355" y="1800" text-anchor="middle">what each project is for,</text>
+    <text class="sans sub" x="2355" y="1862" text-anchor="middle">and the decisions they share</text>
+    <rect class="focus a f7 off" x="1940" y="1610" width="830" height="320" rx="18"/>
+  </g>
+</svg>

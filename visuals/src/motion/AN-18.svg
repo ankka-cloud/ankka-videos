@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-18: ankka</title>
+  <desc id="d">What ankka does. Components drop one by one into a service called orders: entity, view, consumer, workflow, timed action, agent, endpoint; the runtime appears under them. The service becomes one of three in a project called shop. ankka deploys the project to Kubernetes, where each service is a set of pods, beside Postgres, Kafka and the operator. A third orders pod is added; then one pod fails and is replaced while the others carry on.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 22.47s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 1.424% { opacity:0; transform: translate(0px, 20px) } 3.427% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(0px, -240px) } 4.228% { opacity:0; transform: translate(0px, -240px) } 6.231% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, -240px) } 6.587% { opacity:0; transform: translate(0px, -240px) } 8.589% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, -240px) } 8.945% { opacity:0; transform: translate(0px, -240px) } 10.948% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, -240px) } 11.304% { opacity:0; transform: translate(0px, -240px) } 13.307% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, -240px) } 13.663% { opacity:0; transform: translate(0px, -240px) } 15.665% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, -240px) } 16.021% { opacity:0; transform: translate(0px, -240px) } 18.024% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, -240px) } 18.380% { opacity:0; transform: translate(0px, -240px) } 20.383% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 20px) } 24.789% { opacity:0; transform: translate(0px, 20px) } 26.791% { opacity:1; transform: translate(0px, 0px) } 41.300% { opacity:1; transform: translate(0px, 0px) } 42.635% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 20px) } 43.703% { opacity:0; transform: translate(0px, 20px) } 45.705% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 20px) } 43.703% { opacity:0; transform: translate(0px, 20px) } 45.705% { opacity:1; transform: translate(0px, 0px) } 59.057% { opacity:1; transform: translate(0px, 0px) } 60.392% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 20px) } 48.420% { opacity:0; transform: translate(0px, 20px) } 50.423% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e12 { animation-name: e12; } @keyframes e12 { 0.000% { opacity:0; transform: translate(0px, 20px) } 50.779% { opacity:0; transform: translate(0px, 20px) } 52.781% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e13 { animation-name: e13; } @keyframes e13 { 0.000% { opacity:0; transform: translate(0px, 20px) } 53.138% { opacity:0; transform: translate(0px, 20px) } 55.140% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e14 { animation-name: e14; } @keyframes e14 { 0.000% { opacity:0; transform: translate(0px, 20px) } 60.837% { opacity:0; transform: translate(0px, 20px) } 62.839% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e15 { animation-name: e15; } @keyframes e15 { 0.000% { opacity:0; transform: translate(0px, 20px) } 62.216% { opacity:0; transform: translate(0px, 20px) } 64.219% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e16 { animation-name: e16; } @keyframes e16 { 0.000% { opacity:0; transform: translate(0px, 20px) } 64.041% { opacity:0; transform: translate(0px, 20px) } 66.044% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e17 { animation-name: e17; } @keyframes e17 { 0.000% { opacity:0; transform: translate(0px, 20px) } 64.041% { opacity:0; transform: translate(0px, 20px) } 66.044% { opacity:1; transform: translate(0px, 0px) } 89.853% { opacity:1; transform: translate(0px, 0px) } 91.188% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e18 { animation-name: e18; } @keyframes e18 { 0.000% { opacity:0; transform: translate(0px, 20px) } 65.910% { opacity:0; transform: translate(0px, 20px) } 67.913% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e19 { animation-name: e19; } @keyframes e19 { 0.000% { opacity:0; transform: translate(0px, 20px) } 67.735% { opacity:0; transform: translate(0px, 20px) } 69.737% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e20 { animation-name: e20; } @keyframes e20 { 0.000% { opacity:0; transform: translate(0px, 20px) } 70.049% { opacity:0; transform: translate(0px, 20px) } 72.052% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e21 { animation-name: e21; } @keyframes e21 { 0.000% { opacity:0; transform: translate(0px, 20px) } 71.874% { opacity:0; transform: translate(0px, 20px) } 73.876% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e22 { animation-name: e22; } @keyframes e22 { 0.000% { opacity:0; transform: translate(0px, 20px) } 73.743% { opacity:0; transform: translate(0px, 20px) } 75.745% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e23 { animation-name: e23; } @keyframes e23 { 0.000% { opacity:0; transform: translate(0px, 20px) } 79.261% { opacity:0; transform: translate(0px, 20px) } 81.264% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e24 { animation-name: e24; } @keyframes e24 { 0.000% { opacity:0; transform: translate(0px, 20px) } 79.261% { opacity:0; transform: translate(0px, 20px) } 81.264% { opacity:1; transform: translate(0px, 0px) } 85.225% { opacity:1; transform: translate(0px, 0px) } 86.560% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e25 { animation-name: e25; } @keyframes e25 { 0.000% { opacity:0; transform: translate(0px, 20px) } 79.261% { opacity:0; transform: translate(0px, 20px) } 81.264% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e26 { animation-name: e26; } @keyframes e26 { 0.000% { opacity:0; transform: translate(0px, 20px) } 87.094% { opacity:0; transform: translate(0px, 20px) } 89.097% { opacity:1; transform: translate(0px, 0px) } 89.853% { opacity:1; transform: translate(0px, 0px) } 91.188% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e27 { animation-name: e27; } @keyframes e27 { 0.000% { opacity:0; transform: translate(0px, 20px) } 87.094% { opacity:0; transform: translate(0px, 20px) } 89.097% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e28 { animation-name: e28; } @keyframes e28 { 0.000% { opacity:0; transform: translate(0px, 20px) } 87.094% { opacity:0; transform: translate(0px, 20px) } 89.097% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e29 { animation-name: e29; } @keyframes e29 { 0.000% { opacity:0; transform: translate(0px, 20px) } 93.057% { opacity:0; transform: translate(0px, 20px) } 95.060% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">building blocks,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">then deployed and run</text>
+
+  <g class="a e0"><rect class="boundary" x="1060" y="300" width="1720" height="800" rx="20"/><text class="sans note" x="1110" y="356" text-anchor="start">a service: orders</text></g>
+  <g class="a e1"><rect class="glassbox" x="1100" y="430" width="380" height="110" rx="18"/><text class="sans small" x="1290.0" y="487.0" text-anchor="middle">entity</text></g>
+  <g class="a e2"><rect class="glassbox" x="1520" y="430" width="380" height="110" rx="18"/><text class="sans small" x="1710.0" y="487.0" text-anchor="middle">view</text></g>
+  <g class="a e3"><rect class="glassbox" x="1940" y="430" width="380" height="110" rx="18"/><text class="sans small" x="2130.0" y="487.0" text-anchor="middle">consumer</text></g>
+  <g class="a e4"><rect class="glassbox" x="2360" y="430" width="380" height="110" rx="18"/><text class="sans small" x="2550.0" y="487.0" text-anchor="middle">workflow</text></g>
+  <g class="a e5"><rect class="glassbox" x="1310" y="580" width="380" height="110" rx="18"/><text class="sans small" x="1500.0" y="637.0" text-anchor="middle">timed action</text></g>
+  <g class="a e6"><rect class="glassbox" x="1730" y="580" width="380" height="110" rx="18"/><text class="sans small" x="1920.0" y="637.0" text-anchor="middle">agent</text></g>
+  <g class="a e7"><rect class="glassbox" x="2150" y="580" width="380" height="110" rx="18"/><text class="sans small" x="2340.0" y="637.0" text-anchor="middle">endpoint</text></g>
+  <g class="a e8"><rect class="slatebox" x="1100" y="770" width="1640" height="250" rx="18"/><text class="sans label" x="1920.0" y="860.0" text-anchor="middle">the runtime</text><text class="sans sub" x="1920.0" y="945.0" text-anchor="middle">sharding, persistence, timers, the agent loop</text></g>
+  <g class="a e9"><rect class="glassbox" x="1110" y="400" width="500" height="230" rx="18"/><text class="sans label" x="1360.0" y="482.8" text-anchor="middle">orders</text><text class="sans sub" x="1360.0" y="561.0" text-anchor="middle">a service</text></g>
+  <g class="a e10"><rect class="focus" x="1110" y="400" width="500" height="230" rx="18"/></g>
+  <g class="a e11"><rect class="boundary" x="1060" y="240" width="1720" height="440" rx="20"/><text class="sans note" x="1110" y="296" text-anchor="start">a project: shop</text></g>
+  <g class="a e12"><rect class="glassbox" x="1670" y="400" width="500" height="230" rx="18"/><text class="sans label" x="1920.0" y="482.8" text-anchor="middle">payments</text><text class="sans sub" x="1920.0" y="561.0" text-anchor="middle">a service</text></g>
+  <g class="a e13"><rect class="glassbox" x="2230" y="400" width="500" height="230" rx="18"/><text class="sans label" x="2480.0" y="482.8" text-anchor="middle">shipping</text><text class="sans sub" x="2480.0" y="561.0" text-anchor="middle">a service</text></g>
+  <g class="a e14"><path class="line" d="M1920 684 L1920 872" marker-end="url(#arrow)"/><text class="sans note" x="1960" y="780" text-anchor="start">ankka deploys</text></g>
+  <g class="a e15"><rect class="boundary" x="1060" y="880" width="1720" height="920" rx="20"/><text class="sans note" x="1110" y="936" text-anchor="start">Kubernetes: pods</text></g>
+  <g class="a e16"><rect class="slatebox" x="1110" y="1000" width="280" height="110" rx="18"/><text class="mono code" x="1250.0" y="1057.0" text-anchor="middle">orders</text></g>
+  <g class="a e17"><rect class="slatebox" x="1420" y="1000" width="280" height="110" rx="18"/><text class="mono code" x="1560.0" y="1057.0" text-anchor="middle">orders</text></g>
+  <g class="a e18"><rect class="slatebox" x="1110" y="1140" width="280" height="110" rx="18"/><text class="mono code" x="1250.0" y="1197.0" text-anchor="middle">payments</text><rect class="slatebox" x="1420" y="1140" width="280" height="110" rx="18"/><text class="mono code" x="1560.0" y="1197.0" text-anchor="middle">payments</text></g>
+  <g class="a e19"><rect class="slatebox" x="1110" y="1280" width="280" height="110" rx="18"/><text class="mono code" x="1250.0" y="1337.0" text-anchor="middle">shipping</text><rect class="slatebox" x="1420" y="1280" width="280" height="110" rx="18"/><text class="mono code" x="1560.0" y="1337.0" text-anchor="middle">shipping</text></g>
+  <g class="a e20"><rect class="slatebox" x="1110" y="1500" width="520" height="240" rx="18"/><text class="sans label" x="1370.0" y="1586.4" text-anchor="middle">Postgres</text><text class="sans sub" x="1370.0" y="1668.0" text-anchor="middle">a database each</text></g>
+  <g class="a e21"><rect class="slatebox" x="1660" y="1500" width="520" height="240" rx="18"/><text class="sans label" x="1920.0" y="1586.4" text-anchor="middle">Kafka</text><text class="sans sub" x="1920.0" y="1668.0" text-anchor="middle">their topics</text></g>
+  <g class="a e22"><rect class="slatebox" x="2210" y="1500" width="520" height="240" rx="18"/><text class="sans label" x="2470.0" y="1586.4" text-anchor="middle">the operator</text><text class="sans sub" x="2470.0" y="1668.0" text-anchor="middle">makes it so</text></g>
+  <g class="a e23"><rect class="slatebox" x="1730" y="1000" width="280" height="110" rx="18"/><text class="mono code" x="1870.0" y="1057.0" text-anchor="middle">orders</text></g>
+  <g class="a e24"><rect class="focus" x="1730" y="1000" width="280" height="110" rx="18"/></g>
+  <g class="a e25"><text class="sans note" x="2070" y="1055" text-anchor="start">scales by adding pods</text></g>
+  <g class="a e26"><rect class="failed" x="1420" y="1000" width="280" height="110" rx="18"/></g>
+  <g class="a e27"><text class="sans note" x="2070" y="1195" text-anchor="start">one dies, the rest</text></g>
+  <g class="a e28"><text class="sans note" x="2070" y="1257" text-anchor="start">carry on</text></g>
+  <g class="a e29"><rect class="slatebox" x="1420" y="1000" width="280" height="110" rx="18"/><text class="mono code" x="1560.0" y="1057.0" text-anchor="middle">orders</text></g>
+</svg>

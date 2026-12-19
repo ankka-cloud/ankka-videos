@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-19: ankka-flow</title>
+  <desc id="d">What ankka-flow does. A topic, cart-events.v1, feeds a streamlet, cart-cleaner, on Pekko Streams, whose outlet is typed clean-carts.v1. A second streamlet, cart-counter, on Apache Flink, has an inlet of the same type and an outlet typed cart-counts.v1. A blueprint called carts wires the outlet to the inlet, and the contracts are checked and match. On Kubernetes the cleaner runs as a Deployment of two pods and the counter as a FlinkDeployment, a jobmanager and a taskmanager, under the ankka-flow operator and the Flink Kubernetes operator.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 27.1s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 1.218% { opacity:0; transform: translate(0px, 20px) } 2.878% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(0px, 20px) } 8.007% { opacity:0; transform: translate(0px, 20px) } 9.668% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, 20px) } 12.804% { opacity:0; transform: translate(0px, 20px) } 14.465% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, 20px) } 18.044% { opacity:0; transform: translate(0px, 20px) } 19.705% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, 20px) } 21.624% { opacity:0; transform: translate(0px, 20px) } 23.284% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, 20px) } 29.631% { opacity:0; transform: translate(0px, 20px) } 31.292% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, 20px) } 35.609% { opacity:0; transform: translate(0px, 20px) } 37.269% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, 0px) } 35.609% { opacity:0; transform: translate(0px, 0px) } 37.269% { opacity:1; transform: translate(0px, 0px) } 48.967% { opacity:1; transform: translate(0px, 0px) } 50.074% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 20px) } 46.753% { opacity:0; transform: translate(0px, 20px) } 48.413% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 20px) } 63.100% { opacity:0; transform: translate(0px, 20px) } 64.760% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 20px) } 67.565% { opacity:0; transform: translate(0px, 20px) } 69.225% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 20px) } 72.030% { opacity:0; transform: translate(0px, 20px) } 73.690% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e12 { animation-name: e12; } @keyframes e12 { 0.000% { opacity:0; transform: translate(0px, 20px) } 77.638% { opacity:0; transform: translate(0px, 20px) } 79.299% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e13 { animation-name: e13; } @keyframes e13 { 0.000% { opacity:0; transform: translate(0px, 20px) } 80.443% { opacity:0; transform: translate(0px, 20px) } 82.103% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-flow</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">stages with typed ends,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">wired, checked, then run</text>
+
+  <g class="a e0"><text class="mono code" x="1060" y="570" text-anchor="start">cart-events.v1</text><path class="line" d="M1060 780 L1220 780" marker-end="url(#arrow)"/></g>
+  <g class="a e1"><rect class="glassbox" x="1240" y="620" width="580" height="320" rx="18"/><text class="mono code" x="1530.0" y="735.2" text-anchor="middle">cart-cleaner</text><text class="sans sub" x="1530.0" y="844.0" text-anchor="middle">Pekko Streams</text></g>
+  <g class="a e2"><circle cx="1240" cy="780" r="16" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="1820" cy="780" r="16" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><text class="mono code" x="1920" y="570" text-anchor="middle">clean-carts.v1</text></g>
+  <g class="a e3"><rect class="glassbox" x="2020" y="620" width="580" height="320" rx="18"/><text class="mono code" x="2310.0" y="735.2" text-anchor="middle">cart-counter</text><text class="sans sub" x="2310.0" y="844.0" text-anchor="middle">Apache Flink</text></g>
+  <g class="a e4"><circle cx="2020" cy="780" r="16" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2600" cy="780" r="16" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><text class="mono code" x="2780" y="570" text-anchor="end">cart-counts.v1</text><path class="line" d="M2616 780 L2780 780" marker-end="url(#arrow)"/></g>
+  <g class="a e5"><rect class="boundary" x="1030" y="420" width="1780" height="660" rx="20"/><text class="sans note" x="1080" y="476" text-anchor="start">a blueprint: carts</text></g>
+  <g class="a e6"><path class="line" d="M1836 780 L2000 780" marker-end="url(#arrow)"/></g>
+  <g class="a e7"><path class="line hotline" d="M1836 780 L2000 780" marker-end="url(#arrow-hot)"/><text class="mono code hot" x="1920" y="570" text-anchor="middle">clean-carts.v1</text></g>
+  <g class="a e8"><rect x="1715.5" y="974" width="409" height="72" rx="36" fill="#8fe0ad"/><text class="sans pill" x="1920" y="1012" text-anchor="middle">contracts match</text></g>
+  <g class="a e9"><rect class="boundary" x="1030" y="1130" width="1780" height="830" rx="20"/><text class="sans note" x="1080" y="1186" text-anchor="start">Kubernetes: pods</text></g>
+  <g class="a e10"><rect class="slatebox" x="1320" y="1250" width="420" height="110" rx="18"/><text class="mono code" x="1530.0" y="1307.0" text-anchor="middle">cart-cleaner</text><rect class="slatebox" x="1320" y="1390" width="420" height="110" rx="18"/><text class="mono code" x="1530.0" y="1447.0" text-anchor="middle">cart-cleaner</text><text class="sans note" x="1530" y="1560" text-anchor="middle">a Deployment</text></g>
+  <g class="a e11"><rect class="slatebox" x="2100" y="1250" width="420" height="110" rx="18"/><text class="mono code" x="2310.0" y="1307.0" text-anchor="middle">jobmanager</text><rect class="slatebox" x="2100" y="1390" width="420" height="110" rx="18"/><text class="mono code" x="2310.0" y="1447.0" text-anchor="middle">taskmanager</text><text class="sans note" x="2310" y="1560" text-anchor="middle">a FlinkDeployment</text></g>
+  <g class="a e12"><rect class="slatebox" x="1080" y="1680" width="800" height="180" rx="18"/><text class="sans small" x="1480.0" y="1772.0" text-anchor="middle">ankka-flow operator</text></g>
+  <g class="a e13"><rect class="slatebox" x="1940" y="1680" width="820" height="180" rx="18"/><text class="sans small" x="2350.0" y="1772.0" text-anchor="middle">Flink Kubernetes operator</text></g>
+</svg>

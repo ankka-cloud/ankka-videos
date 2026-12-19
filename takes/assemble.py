@@ -111,6 +111,12 @@ def by_id(vid):
     return None
 
 
+def continues(path, held):
+    """Whether path is the next cut of the animation already on screen: AN-17-2.mp4 after AN-17-1.mp4."""
+    a, b = (re.match(r"(AN-\d+)-\d+\.mp4$", os.path.basename(p or "")) for p in (path, held))
+    return bool(a and b and a.group(1) == b.group(1))
+
+
 def label(spec):
     """A visuals.json entry in a few words, for the plan."""
     if isinstance(spec, dict):
@@ -287,7 +293,7 @@ def assemble(ep, final=False, plan=False):
             starts = [0.0, SILENT["section"]]
         for i, (k, path, zoom, note) in enumerate(shots):
             path = path or held or os.path.join(RENDER, "bg-wide.png")
-            same = (path, zoom) == (held, assemble.zoom)
+            same = (path, zoom) == (held, assemble.zoom) or continues(path, held)   # no fade: it is one picture
             held, assemble.zoom = path, zoom
             sd = (starts[i + 1] if i + 1 < len(shots) else d) - starts[i]
             is_clip = not path.endswith(".png")

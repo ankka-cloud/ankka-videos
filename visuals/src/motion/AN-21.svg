@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-21: ankka-contrib</title>
+  <desc id="d">What ankka-contrib holds. A Kafka topic of graph deltas feeds the graph sink, which merges each delta into Neo4j, where nodes and the edges between them appear.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 6.93s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 4.618% { opacity:0; transform: translate(0px, 20px) } 11.111% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(0px, 20px) } 20.058% { opacity:0; transform: translate(0px, 20px) } 26.551% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, 20px) } 36.941% { opacity:0; transform: translate(0px, 20px) } 43.434% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, 20px) } 49.206% { opacity:0; transform: translate(0px, 20px) } 55.700% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, 20px) } 56.999% { opacity:0; transform: translate(0px, 20px) } 63.492% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, 20px) } 64.646% { opacity:0; transform: translate(0px, 20px) } 71.140% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-contrib</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">integrations,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">first for Neo4j</text>
+
+  <g class="a e0"><rect class="store" x="1060" y="820" width="560" height="240" rx="18"/><text class="sans label" x="1340.0" y="906.4" text-anchor="middle">a Kafka topic</text><text class="sans sub" x="1340.0" y="988.0" text-anchor="middle">graph deltas</text></g>
+  <g class="a e1"><path class="dotted" d="M1620 940 L1736 940" marker-end="url(#arrow)"/><rect class="slatebox" x="1740" y="820" width="440" height="240" rx="18"/><text class="sans label" x="1960.0" y="942.0" text-anchor="middle">graph sink</text></g>
+  <g class="a e2"><path class="line" d="M2180 940 L2296 940" marker-end="url(#arrow)"/><rect class="store" x="2300" y="620" width="480" height="640" rx="18"/><text class="sans label" x="2540" y="700" text-anchor="middle">Neo4j</text></g>
+  <g class="a e3"><circle cx="2440" cy="900" r="34" fill="rgba(255,255,255,0.05)" stroke="#f5f8f7" stroke-width="4"/></g>
+  <g class="a e4"><path class="line" d="M2474 892 L2606 868"/><circle cx="2640" cy="860" r="34" fill="rgba(255,255,255,0.05)" stroke="#f5f8f7" stroke-width="4"/></g>
+  <g class="a e5"><path class="line" d="M2452 932 L2520 1050"/><path class="line" d="M2630 894 L2562 1050"/><circle cx="2540" cy="1080" r="34" fill="rgba(255,255,255,0.05)" stroke="#f5f8f7" stroke-width="4"/></g>
+</svg>
