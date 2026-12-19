@@ -20,7 +20,7 @@ videos.
 | `visuals/style.md` | the one style every diagram, animation, screen capture and card follows |
 | `visuals/inventory.md` | every diagram (`DG-`), animation (`AN-`), screen capture (`SC-`) and card (`CD-`), keyed, with the episodes that use each |
 | `visuals/src/` | the sources once made: SVG diagrams (`diagrams/`, with `light/` and `tall/` variants), cards, Motion Canvas scenes (`motion/`), backgrounds, terminal, editor and browser profiles, `tokens.json` |
-| `visuals/src/profile/` | the animated family diagram for the organisation's GitHub page; `publish/I2.md` says how it goes there |
+| `visuals/src/profile/` | the family diagram for the organisation's GitHub page, dark and light; `publish/I2.md` says how it goes there |
 | `visuals/src/demo/` | one directory per quickstart demo: `reset.sh` to put the machine back, `steps.sh` to drive the take |
 | `visuals/resolve/` | the DaVinci Resolve template project and `collect.sh`, which gathers renders into the bins it imports |
 | `scripts/` | one rough script per episode, two columns, screen beside voice; `scripts/README.md` gives the shape, `retired/` keeps replaced versions |

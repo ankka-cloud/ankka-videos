@@ -69,7 +69,7 @@ ankka?" introduction (`../scripts/I1-what-is-ankka.md`).
 | AN-14 | a replicated entity: the home, then the followers and the records reaching them, a reader at each installation, a write at a follower forwarded to the home, that the home can be handed over, and what holds when the home cannot be reached | DG-31 | I1 |
 | AN-15 | the specification as the source: the specification, its Gherkin scenario, the code as a projection of it, the note that it is compact, the tests written from the scenarios, the running service marked met | DG-32 | I1 |
 | AN-16 | messages: an entity's change, the consumer that reacts to it, the topic it publishes to on the broker, a second service reading the topic, then a system outside ankka | DG-33 | I1 |
-| AN-17 | the family built one repository at a time, amber on the one being named, ending on the whole picture with ankka lit; a version for GitHub plays once on no background | DG-34 | I2 |
+| AN-17 | the family built one repository at a time, amber on the one being named, ending on the whole picture with ankka lit | DG-34 | I2 |
 | AN-18 to AN-25 | what each project does, one scene each: components dropping into a service, the service in a project, the project as pods on Kubernetes (AN-18); two streamlets with typed ends wired by a blueprint, checked, then run as a Deployment and a FlinkDeployment (AN-19); a phone and a television on one surface entity (AN-20); a topic, the graph sink, Neo4j (AN-21); evidence, claims and a belief revised from 38% to 61% (AN-22); two vans' routes improving under three constraints (AN-23); plugins connecting to a coding agent, and the skills in one (AN-24); the brain pointing at six repositories, read first by an agent (AN-25) | new, no still | I2 |
 
 ## Screen captures
@@ -150,7 +150,7 @@ and rendered by `src/motion/tall-all.sh` to `render/tall/<id>.png` or `render/ta
 | DG-19, DG-20 | `src/diagrams/DG-NN.svg` | still | yes | made 2026-12-01 for X1: erasure; deterministic and model-driven |
 | DG-26 to DG-29 | `src/diagrams/DG-NN.svg`, generated with AN-12 by `src/diagrams/make-i1-visuals.py` | still | yes | made 2026-12-06 for I1; light variants too |
 | DG-30 to DG-33 | `src/diagrams/DG-NN.svg`, by the same generator | still | yes | made 2026-12-06 for I1; light variants too |
-| DG-34, AN-17 | `src/diagrams/DG-34.svg`, `src/motion/AN-17.svg`, `src/profile/`, all by `src/diagrams/make-i2-visuals.py` | still; 23 s | DG-34 only | made 2026-12-19 for I2; `src/motion/AN-17.sh` renders it and cuts one clip a beat; light variants of DG-34 and the profile version by `light.mjs` |
+| DG-34, AN-17 | `src/diagrams/DG-34.svg`, `src/motion/AN-17.svg`, `src/profile/`, all by `src/diagrams/make-i2-visuals.py` | still; 23 s | DG-34 only | made 2026-12-19 for I2; `src/motion/AN-17.sh` renders it and cuts one clip a beat; light variants of DG-34 and of the profile still by `light.mjs` |
 | AN-18 to AN-25 | `src/motion/AN-NN.svg`, all by `src/diagrams/make-i2-scenes.py` | as long as the voice takes: 22.5, 27.1, 15.9, 6.9, 26.8, 11.7, 18.4 and 14.2 s in `dez` | no | made 2026-12-19 for I2; `src/motion/I2-scenes.sh` renders them; `src/motion/frame.mjs` takes one frame of a scene for checking; timed to the voice in `ANKKA_VIDEO_OUT` |
 | CD-01 | `src/cards/CD-01.svg`, `CD-01-explainer-example.svg` | still | n/a | template: `<text>` ids `title`, `number`, `series`, `version` |
 | CD-02 to CD-04 | `src/cards/CD-0N.svg` | still | n/a | CD-03 renders on a transparent background |

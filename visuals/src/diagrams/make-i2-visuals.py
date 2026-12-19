@@ -5,8 +5,8 @@
 
   src/diagrams/DG-34.svg             the still
   src/motion/AN-17.svg               the same picture, built one repository at a time
-  src/profile/ankka-family-dark.svg  AN-17 for the organisation's GitHub page: cropped, no background,
-                                     no web font, plays once, still for reduced motion
+  src/profile/ankka-family-dark.svg  DG-34 for the organisation's GitHub page: the still, cropped,
+                                     with no background and no web font
 
 `light.mjs` derives the light variants. A step of AN-17 is STEP seconds, in the order of PARTS, which is
 the order of the script's beats 2 to 9; the last HOLD seconds are the finished picture, beat 10.
@@ -82,9 +82,9 @@ BG = """
 TOTAL = STEP * len(PARTS) + HOLD
 
 
-def timeline(once):
+def timeline():
     pc = lambda t: f"{100 * t / TOTAL:.3f}%"
-    css = [f"    .a {{ animation-duration: {TOTAL:g}s; animation-iteration-count: {1 if once else 'infinite'}; "
+    css = [f"    .a {{ animation-duration: {TOTAL:g}s; animation-iteration-count: infinite; "
            "animation-timing-function: ease-out; animation-fill-mode: both; }"]
     for i in range(len(PARTS)):
         t = i * STEP
@@ -96,8 +96,6 @@ def timeline(once):
         end = (f"{pc(last)} {{ opacity:0 }} {pc(last + MOVE)},100% {{ opacity:1 }}" if i == 0 else "100% { opacity:0 }")
         css.append(f"    .f{i} {{ animation-name: f{i}; }} @keyframes f{i} {{ {start} {pc(t + STEP)} {{ opacity:1 }} "
                    f"{pc(t + STEP + 0.3)} {{ opacity:0 }} {end} }}")
-    if once:
-        css.append("    @media (prefers-reduced-motion: reduce) { .a { animation: none; } .off { opacity: 0; } }")
     return "\n" + "\n".join(css)
 
 
@@ -121,7 +119,7 @@ def part(i, animated):
 
 def svg(path, title, animated, profile=False):
     frame = 'viewBox="1000 180 1840 1820" width="1840" height="1820"' if profile else 'viewBox="0 0 3840 2160" width="3840" height="2160"'
-    css = ("" if profile else "\n    " + IMPORT) + STYLE + (timeline(profile) if animated else "")
+    css = ("" if profile else "\n    " + IMPORT) + STYLE + (timeline() if animated else "")
     body = "\n".join(part(i, animated) for i in range(len(PARTS)))
     text = f"""<svg xmlns="http://www.w3.org/2000/svg" {frame} role="img" aria-labelledby="t d">
   <title id="t">{title}</title>
@@ -142,4 +140,4 @@ def svg(path, title, animated, profile=False):
 
 svg("diagrams/DG-34.svg", "DG-34: the ankka family", False)
 svg("motion/AN-17.svg", "AN-17: the ankka family", True)
-svg("profile/ankka-family-dark.svg", "The ankka family", True, profile=True)
+svg("profile/ankka-family-dark.svg", "The ankka family", False, profile=True)
