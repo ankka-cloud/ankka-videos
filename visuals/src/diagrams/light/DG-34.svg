@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">DG-34: the ankka family</title>
+  <desc id="d">The public ankka repositories and how they fit together. In the middle ankka: building blocks for AI to build with, then it deploys and runs the result. Beside it ankka-flow, streaming pipelines over Kafka topics, joined to it by a dotted arrow both ways. Above ankka, two libraries built on it: ankka-contrib, integrations, first a Neo4j graph store, and ankka-surface, what a person asked for, on every device. Above those, two applications built on it: ankka-reasoning, how a belief formed and on what evidence, with an arrow to ankka-contrib, whose graph store it uses, and ankka-satisfaction, planning problems such as shifts, routes and rides. Below, what a coding agent reads: ankka-marketplace, plugins for Claude Code that carry the documentation as skills, and ankka-brain, what each project is for and the decisions they share.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #13343b; }
+    .subtitle { font-size: 44px; fill: #4f6b72; }
+    .name { font-size: 48px; font-weight: 500; fill: #13343b; }
+    .root { font-size: 72px; }
+    .sub { font-size: 48px; fill: #4f6b72; }
+    .note { font-size: 48px; fill: #4f6b72; }
+    .glassbox { fill: rgba(19,52,59,0.05); stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .slatebox { fill: #cfe0dc; stroke: rgba(19,52,59,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #e0a526; stroke-width: 5; }
+    .boundary { fill: none; stroke: #4f6b72; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #2b4a52; stroke-width: 4; }
+    .dotted { fill: none; stroke: #2b4a52; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    text { dominant-baseline: middle; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#2b4a52"/></marker>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(19,52,59,0.10)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#e0a526" stop-opacity="0.14"/><stop offset="1" stop-color="#e0a526" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#f1d5c2" stop-opacity="0.50"/><stop offset="1" stop-color="#f1d5c2" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#e6eeee"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">The ankka family</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">people specify the software,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">AI does the rest</text>
+
+  <g id="ankka">
+    <rect class="slatebox" x="1020" y="1040" width="1180" height="340" rx="18"/>
+    <text class="mono name root" x="1610" y="1130" text-anchor="middle">ankka</text>
+    <text class="sans sub" x="1610" y="1230" text-anchor="middle">building blocks for AI to build with,</text>
+    <text class="sans sub" x="1610" y="1292" text-anchor="middle">then it deploys and runs the result</text>
+    <rect class="focus" x="1020" y="1040" width="1180" height="340" rx="18"/>
+  </g>
+  <g id="flow">
+    <path class="dotted" d="M2212 1210 L2288 1210" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <rect class="slatebox" x="2300" y="1040" width="520" height="340" rx="18"/>
+    <text class="mono name" x="2560" y="1130" text-anchor="middle">ankka-flow</text>
+    <text class="sans sub" x="2560" y="1230" text-anchor="middle">streaming pipelines</text>
+    <text class="sans sub" x="2560" y="1292" text-anchor="middle">over Kafka topics</text>
+  </g>
+  <g id="surface">
+    <text class="sans note" x="2260" y="760">libraries</text><text class="sans note" x="2260" y="820">built on ankka</text>
+    <rect class="glassbox" x="1630" y="620" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1915" y="710" text-anchor="middle">ankka-surface</text>
+    <text class="sans sub" x="1915" y="810" text-anchor="middle">what a person asked</text>
+    <text class="sans sub" x="1915" y="872" text-anchor="middle">for, on every device</text>
+  </g>
+  <g id="contrib">
+    <rect class="glassbox" x="1020" y="620" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1305" y="710" text-anchor="middle">ankka-contrib</text>
+    <text class="sans sub" x="1305" y="810" text-anchor="middle">integrations, first a</text>
+    <text class="sans sub" x="1305" y="872" text-anchor="middle">Neo4j graph store</text>
+  </g>
+  <g id="reasoning">
+    <text class="sans note" x="2260" y="340">applications</text><text class="sans note" x="2260" y="400">built on ankka</text><path class="line" d="M1305 540 L1305 612" marker-end="url(#arrow)"/>
+    <rect class="glassbox" x="1020" y="200" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1305" y="290" text-anchor="middle">ankka-reasoning</text>
+    <text class="sans sub" x="1305" y="390" text-anchor="middle">how a belief formed,</text>
+    <text class="sans sub" x="1305" y="452" text-anchor="middle">and on what evidence</text>
+  </g>
+  <g id="satisfaction">
+    <rect class="glassbox" x="1630" y="200" width="570" height="340" rx="18"/>
+    <text class="mono name" x="1915" y="290" text-anchor="middle">ankka-satisfaction</text>
+    <text class="sans sub" x="1915" y="390" text-anchor="middle">planning problems:</text>
+    <text class="sans sub" x="1915" y="452" text-anchor="middle">shifts, routes, rides</text>
+  </g>
+  <g id="marketplace">
+    <rect class="boundary" x="1020" y="1480" width="1800" height="500" rx="20"/><text class="sans note" x="1070" y="1546">what a coding agent reads</text>
+    <rect class="glassbox" x="1070" y="1610" width="830" height="320" rx="18"/>
+    <text class="mono name" x="1485" y="1700" text-anchor="middle">ankka-marketplace</text>
+    <text class="sans sub" x="1485" y="1800" text-anchor="middle">plugins for Claude Code:</text>
+    <text class="sans sub" x="1485" y="1862" text-anchor="middle">the documentation as skills</text>
+  </g>
+  <g id="brain">
+    <rect class="glassbox" x="1940" y="1610" width="830" height="320" rx="18"/>
+    <text class="mono name" x="2355" y="1700" text-anchor="middle">ankka-brain</text>
+    <text class="sans sub" x="2355" y="1800" text-anchor="middle">what each project is for,</text>
+    <text class="sans sub" x="2355" y="1862" text-anchor="middle">and the decisions they share</text>
+  </g>
+</svg>

@@ -16,6 +16,7 @@ project without its export.
 | I1 | generated voice, second draft | 2026-12-06 | 4:29 | the revised thirteen beats in `dez`: code typed and highlighted (AN-12), the deployment (AN-13), replication (AN-14); same path, the 3:47 draft overwritten |
 | I1 | generated voice, third draft | 2026-12-06 | 4:48 | fourteen beats in `dez`: the specification beat (AN-15), the home can move, regions renamed, code coloured; same path, the 4:29 draft overwritten |
 | I1 | generated voice, fourth draft | 2026-12-06 | 4:52 | fifteen beats in `dez`, with the messaging beat (10, AN-16); same path, the 4:48 draft overwritten |
+| I2 | generated voice, first draft | 2026-12-19 | 3:39 | ElevenLabs voice `dez` by `takes/tts.py I2 dez`, with `TTS_SAY="ankka=anka"`; `~/Movies/ankka-videos/tts-dez/I2/I2-draft.mp4`, with `I2.srt`, `I2-chapters.txt` and the thumbnail beside it; scenes AN-18 to AN-25 timed to it |
 
 ## From a recording to a video (OBS, since 2026-12-01)
 

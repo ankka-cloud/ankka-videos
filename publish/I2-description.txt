@@ -1,0 +1,42 @@
+What is in the ankka family, and how do the projects fit together? This is the whole picture in three and a half minutes, with a short animation of what each project does.
+
+ankka makes it quicker and cheaper to build software with AI. You say what you want built, a coding agent builds it from ankka's building blocks, with the rules for when and how to use each one, and ankka deploys and runs the result on Kubernetes. The rest of the family adds specialist pieces on the same idea: people specify the software, and AI does the rest.
+
+WHAT YOU'LL SEE
+- ankka: components dropped into a service, the service in a project, the project running as pods on Kubernetes
+- ankka-flow: streaming pipelines of typed stages on Pekko Streams and Apache Flink, checked before anything runs
+- ankka-surface: one request held on the server, shown on a phone and a television at once
+- ankka-contrib: integrations, the first for Neo4j
+- ankka-reasoning: the evidence, claims and beliefs behind an answer, never edited
+- ankka-satisfaction: a constraint solver for planning problems, such as which van goes where
+- ankka-marketplace: the documentation as skills for Claude Code
+- ankka-brain: the context between the repositories, as Markdown an agent reads first
+
+Every repository shown is public, at github.com/ankka-cloud.
+
+CHAPTERS
+0:00 People specify, AI does the rest
+0:42 ankka-flow, streaming pipelines
+1:13 ankka-surface, one request on every device
+1:32 ankka-contrib, integrations
+1:45 ankka-reasoning, how a belief was formed
+2:18 ankka-satisfaction, planning problems
+2:37 ankka-marketplace, skills for a coding agent
+2:58 ankka-brain, context across repositories
+3:28 What to watch next
+
+LINKS
+Every repository: https://github.com/ankka-cloud
+ankka: https://docs.ankka.cloud
+ankka-flow: https://flow.ankka.cloud
+ankka-surface: https://surface.ankka.cloud
+ankka-contrib: https://github.com/ankka-cloud/ankka-contrib
+ankka-reasoning: https://reasoning.ankka.cloud
+ankka-satisfaction: https://satisfaction.ankka.cloud
+ankka-marketplace: https://github.com/ankka-cloud/ankka-marketplace
+ankka-brain: https://github.com/ankka-cloud/ankka-brain
+What ankka does not do yet: https://docs.ankka.cloud/reference/limitations/
+
+Made when ankka was at 0.21.0.
+
+#ankka #AIagents #softwareengineering

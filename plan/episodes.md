@@ -15,6 +15,7 @@ has, with no command and no code.
 | Id | Title | Length | Pairs with | Visuals | Shorts |
 |---|---|---|---|---|---|
 | I1 | What is ankka? | 4:58 | `README.md` ("Why ankka"), `docs/index.md`, `docs/concepts/control-plane.md`, `docs/concepts/replicated-entities.md`, `docs/build/testing.md`, `docs/build/topics.md` | CD-01, DG-26, DG-01, AN-12, DG-18, AN-15, DG-28, DG-20, AN-13, AN-16, AN-04, AN-14, DG-29, DG-12 | S-56, S-57 |
+| I2 | The ankka family | 3:40 | the organisation's profile README (`ankka-cloud/.github`) | CD-01, AN-17, AN-18 to AN-25, CD-04 | none |
 
 ## Demo
 
@@ -101,14 +102,14 @@ takes. Treatments in `treatments/`.
 
 | | Episodes | Edited minutes | Shorts |
 |---|---|---|---|
-| Introduction | 1 | 4 | 2 |
+| Introduction | 2 | 8 | 2 |
 | Demo | 1 | 5 | 2 |
 | Quickstarts | 10 | 75 | 16 |
 | Languages | 5 | 35 | 5 |
 | Explainers | 11 | 54 | 22 |
 | Build it | 1 | 25 | 3 |
 | Patterns | 1 | 25 | 6 |
-| Total | 30 | 224 | 56 |
+| Total | 31 | 228 | 56 |
 
 ## Rules
 

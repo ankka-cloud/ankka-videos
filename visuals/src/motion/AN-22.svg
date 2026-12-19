@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-22: ankka-reasoning</title>
+  <desc id="d">What ankka-reasoning does. A question, will X launch Y this year, with two hypotheses, yes and no. Evidence arrives, a press note; a claim is derived from it; a belief of 38% in yes rests on the claim. Later more evidence arrives, a filing; a second claim is derived from it; a new belief of 61% follows the old one, which stays and is not edited. Every record is published to a topic of graph deltas and kept in Neo4j.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 26.83s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 1.305% { opacity:0; transform: translate(0px, 20px) } 2.982% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(0px, 20px) } 5.181% { opacity:0; transform: translate(0px, 20px) } 6.858% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, 20px) } 7.343% { opacity:0; transform: translate(0px, 20px) } 9.020% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, 20px) } 19.456% { opacity:0; transform: translate(0px, 20px) } 21.133% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, 20px) } 24.525% { opacity:0; transform: translate(0px, 20px) } 26.202% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, 20px) } 32.054% { opacity:0; transform: translate(0px, 20px) } 33.731% { opacity:1; transform: translate(0px, 0px) } 61.983% { opacity:1; transform: translate(0px, 0px) } 63.101% { opacity:0.45; transform: translate(0px, 0px) } 100.000% { opacity:0.45; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, 20px) } 47.559% { opacity:0; transform: translate(0px, 20px) } 49.236% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, 20px) } 47.559% { opacity:0; transform: translate(0px, 20px) } 49.236% { opacity:1; transform: translate(0px, 0px) } 52.218% { opacity:1; transform: translate(0px, 0px) } 53.336% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 20px) } 52.218% { opacity:0; transform: translate(0px, 20px) } 53.895% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 20px) } 52.218% { opacity:0; transform: translate(0px, 20px) } 53.895% { opacity:1; transform: translate(0px, 0px) } 58.256% { opacity:1; transform: translate(0px, 0px) } 59.374% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 20px) } 58.256% { opacity:0; transform: translate(0px, 20px) } 59.933% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 20px) } 58.256% { opacity:0; transform: translate(0px, 20px) } 59.933% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e12 { animation-name: e12; } @keyframes e12 { 0.000% { opacity:0; transform: translate(0px, 20px) } 80.619% { opacity:0; transform: translate(0px, 20px) } 82.296% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-reasoning</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">how a belief formed,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">and what changed it</text>
+
+  <g class="a e0"><rect class="glassbox" x="1470" y="220" width="900" height="160" rx="18"/><text class="sans small" x="1920" y="302" text-anchor="middle">will X launch Y this year?</text></g>
+  <g class="a e1"><rect class="glassbox" x="1200" y="500" width="600" height="160" rx="18"/><text class="sans small" x="1500" y="582" text-anchor="middle">hypothesis: yes</text><path class="line" d="M1500 500 L1700 384" marker-end="url(#arrow)"/></g>
+  <g class="a e2"><rect class="glassbox" x="2040" y="500" width="600" height="160" rx="18"/><text class="sans small" x="2340" y="582" text-anchor="middle">hypothesis: no</text><path class="line" d="M2340 500 L2140 384" marker-end="url(#arrow)"/></g>
+  <g class="a e3"><rect class="glassbox" x="1200" y="1380" width="600" height="160" rx="18"/><text class="sans small" x="1500" y="1462" text-anchor="middle">evidence: a press note</text></g>
+  <g class="a e4"><rect class="glassbox" x="1200" y="1090" width="600" height="160" rx="18"/><text class="sans small" x="1500" y="1172" text-anchor="middle">claim: a date is set</text><path class="line" d="M1500 1250 L1500 1372" marker-end="url(#arrow)"/></g>
+  <g class="a e5"><rect class="glassbox" x="1200" y="800" width="600" height="160" rx="18"/><text class="sans small" x="1500" y="882" text-anchor="middle">belief: 38%</text><path class="line" d="M1500 960 L1500 1082" marker-end="url(#arrow)"/><path class="line" d="M1500 800 L1500 668" marker-end="url(#arrow)"/></g>
+  <g class="a e6"><rect class="glassbox" x="2040" y="1380" width="600" height="160" rx="18"/><text class="sans small" x="2340" y="1462" text-anchor="middle">evidence: a filing</text></g>
+  <g class="a e7"><rect class="focus" x="2040" y="1380" width="600" height="160" rx="18"/></g>
+  <g class="a e8"><rect class="glassbox" x="2040" y="1090" width="600" height="160" rx="18"/><text class="sans small" x="2340" y="1172" text-anchor="middle">claim: stock is ordered</text><path class="line" d="M2340 1250 L2340 1372" marker-end="url(#arrow)"/></g>
+  <g class="a e9"><rect class="focus" x="2040" y="1090" width="600" height="160" rx="18"/></g>
+  <g class="a e10"><rect class="glassbox" x="2040" y="800" width="600" height="160" rx="18"/><text class="sans small" x="2340" y="882" text-anchor="middle">belief: 61%</text><path class="line" d="M2340 960 L2340 1082" marker-end="url(#arrow)"/><path class="line" d="M2100 800 L1780 664" marker-end="url(#arrow)"/><path class="dotted" d="M2040 900 L1808 900" marker-end="url(#arrow)"/><text class="sans note" x="1920" y="850" text-anchor="middle">follows</text></g>
+  <g class="a e11"><rect class="focus" x="2040" y="800" width="600" height="160" rx="18"/></g>
+  <g class="a e12"><rect class="store" x="1200" y="1700" width="700" height="200" rx="18"/><text class="sans small" x="1550.0" y="1802.0" text-anchor="middle">a topic of graph deltas</text><path class="dotted" d="M1900 1800 L2036 1800" marker-end="url(#arrow)"/><rect class="store" x="2040" y="1700" width="600" height="200" rx="18"/><text class="sans label" x="2340.0" y="1802.0" text-anchor="middle">Neo4j</text></g>
+</svg>

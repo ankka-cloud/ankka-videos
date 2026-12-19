@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-24: ankka-marketplace</title>
+  <desc id="d">What ankka-marketplace does. A coding agent, Claude Code. Five plugins connect to it one by one: ankka, ankka-flow, ankka-reasoning, ankka-surface and pr-review. Inside the ankka plugin are skills: ankka-entities, ankka-workflows, ankka-agents, ankka-endpoints, ankka-deploy and 14 more. The agent reads ankka-entities first.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 18.43s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 2.062% { opacity:0; transform: translate(0px, 20px) } 4.504% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(120px, 0px) } 8.193% { opacity:0; transform: translate(120px, 0px) } 10.635% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(120px, 0px) } 12.263% { opacity:0; transform: translate(120px, 0px) } 14.704% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(120px, 0px) } 16.332% { opacity:0; transform: translate(120px, 0px) } 18.774% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(120px, 0px) } 20.456% { opacity:0; transform: translate(120px, 0px) } 22.897% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(120px, 0px) } 24.525% { opacity:0; transform: translate(120px, 0px) } 26.967% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, 20px) } 8.193% { opacity:0; transform: translate(0px, 20px) } 10.635% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, 20px) } 42.973% { opacity:0; transform: translate(0px, 20px) } 45.415% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 20px) } 45.686% { opacity:0; transform: translate(0px, 20px) } 48.128% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 20px) } 47.802% { opacity:0; transform: translate(0px, 20px) } 50.244% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 20px) } 49.973% { opacity:0; transform: translate(0px, 20px) } 52.415% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 20px) } 52.089% { opacity:0; transform: translate(0px, 20px) } 54.531% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e12 { animation-name: e12; } @keyframes e12 { 0.000% { opacity:0; transform: translate(0px, 20px) } 54.205% { opacity:0; transform: translate(0px, 20px) } 56.647% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e13 { animation-name: e13; } @keyframes e13 { 0.000% { opacity:0; transform: translate(0px, 20px) } 56.375% { opacity:0; transform: translate(0px, 20px) } 58.817% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e14 { animation-name: e14; } @keyframes e14 { 0.000% { opacity:0; transform: translate(0px, 20px) } 64.406% { opacity:0; transform: translate(0px, 20px) } 66.848% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-marketplace</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">the documentation,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">as skills an agent reads</text>
+
+  <g class="a e0"><rect class="glassbox" x="1060" y="700" width="640" height="400" rx="18"/><text class="sans label" x="1380.0" y="844.0" text-anchor="middle">a coding agent</text><text class="sans sub" x="1380.0" y="980.0" text-anchor="middle">Claude Code</text></g>
+  <g class="a e1"><rect class="store" x="2000" y="260" width="780" height="130" rx="18"/><text class="mono code" x="2390.0" y="327.0" text-anchor="middle">ankka</text><path class="line" d="M2000 325 L1708 780" marker-end="url(#arrow)"/></g>
+  <g class="a e2"><rect class="store" x="2000" y="445" width="780" height="130" rx="18"/><text class="mono code" x="2390.0" y="512.0" text-anchor="middle">ankka-flow</text><path class="line" d="M2000 510 L1708 840" marker-end="url(#arrow)"/></g>
+  <g class="a e3"><rect class="store" x="2000" y="630" width="780" height="130" rx="18"/><text class="mono code" x="2390.0" y="697.0" text-anchor="middle">ankka-reasoning</text><path class="line" d="M2000 695 L1708 900" marker-end="url(#arrow)"/></g>
+  <g class="a e4"><rect class="store" x="2000" y="815" width="780" height="130" rx="18"/><text class="mono code" x="2390.0" y="882.0" text-anchor="middle">ankka-surface</text><path class="line" d="M2000 880 L1708 960" marker-end="url(#arrow)"/></g>
+  <g class="a e5"><rect class="store" x="2000" y="1000" width="780" height="130" rx="18"/><text class="mono code" x="2390.0" y="1067.0" text-anchor="middle">pr-review</text><path class="line" d="M2000 1065 L1708 1020" marker-end="url(#arrow)"/></g>
+  <g class="a e6"><text class="sans note" x="2390" y="1240" text-anchor="middle">plugins</text></g>
+  <g class="a e7"><rect class="boundary" x="1030" y="1330" width="1780" height="470" rx="20"/><text class="sans note" x="2760" y="1386" text-anchor="end">in the ankka plugin: skills</text></g>
+  <g class="a e8"><rect class="store" x="1080" y="1470" width="540" height="110" rx="18"/><text class="mono code" x="1350.0" y="1527.0" text-anchor="middle">ankka-entities</text></g>
+  <g class="a e9"><rect class="store" x="1650" y="1470" width="540" height="110" rx="18"/><text class="mono code" x="1920.0" y="1527.0" text-anchor="middle">ankka-workflows</text></g>
+  <g class="a e10"><rect class="store" x="2220" y="1470" width="540" height="110" rx="18"/><text class="mono code" x="2490.0" y="1527.0" text-anchor="middle">ankka-agents</text></g>
+  <g class="a e11"><rect class="store" x="1080" y="1620" width="540" height="110" rx="18"/><text class="mono code" x="1350.0" y="1677.0" text-anchor="middle">ankka-endpoints</text></g>
+  <g class="a e12"><rect class="store" x="1650" y="1620" width="540" height="110" rx="18"/><text class="mono code" x="1920.0" y="1677.0" text-anchor="middle">ankka-deploy</text></g>
+  <g class="a e13"><text class="sans note" x="2490" y="1677" text-anchor="middle">and 14 more</text></g>
+  <g class="a e14"><rect class="focus" x="1080" y="1470" width="540" height="110" rx="18"/><path class="line hotline" d="M1350 1466 L1350 1108" marker-end="url(#arrow-hot)"/><text class="sans note" x="1390" y="1240" text-anchor="start">reads it first</text></g>
+</svg>

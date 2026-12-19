@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-20: ankka-surface</title>
+  <desc id="d">What ankka-surface does. In your service, a surface entity holds what was last asked for: shape home. A phone and a television both show home, each joined to the entity by a dotted stream. The person taps forecast on the phone; a request goes to the entity, whose state becomes shape forecast; the change is pushed down both streams, and the phone and the television both show forecast.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 15.87s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 2.268% { opacity:0; transform: translate(0px, 20px) } 5.104% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:1; transform: translate(0px, 0px) } 48.015% { opacity:1; transform: translate(0px, 0px) } 49.905% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, 0px) } 50.158% { opacity:0; transform: translate(0px, 0px) } 52.993% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, 20px) } 9.830% { opacity:0; transform: translate(0px, 20px) } 12.665% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, 20px) } 16.572% { opacity:0; transform: translate(0px, 20px) } 19.408% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, 20px) } 22.306% { opacity:0; transform: translate(0px, 20px) } 25.142% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, 20px) } 36.610% { opacity:0; transform: translate(0px, 20px) } 39.445% { opacity:1; transform: translate(0px, 0px) } 48.015% { opacity:1; transform: translate(0px, 0px) } 49.905% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, 20px) } 40.895% { opacity:0; transform: translate(0px, 20px) } 43.730% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 0px) } 55.198% { opacity:0; transform: translate(0px, 0px) } 58.034% { opacity:1; transform: translate(0px, 0px) } 68.053% { opacity:1; transform: translate(0px, 0px) } 69.943% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 20px) } 9.830% { opacity:0; transform: translate(0px, 20px) } 12.665% { opacity:1; transform: translate(0px, 0px) } 59.483% { opacity:1; transform: translate(0px, 0px) } 61.374% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 20px) } 16.572% { opacity:0; transform: translate(0px, 20px) } 19.408% { opacity:1; transform: translate(0px, 0px) } 59.483% { opacity:1; transform: translate(0px, 0px) } 61.374% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 0px) } 60.870% { opacity:0; transform: translate(0px, 0px) } 63.705% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-surface</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">one entity,</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">every device</text>
+
+  <g class="a e0"><rect class="boundary" x="1320" y="240" width="1200" height="460" rx="20"/><text class="sans note" x="1370" y="296" text-anchor="start">your service</text><rect class="glassbox" x="1520" y="360" width="800" height="280" rx="18"/><text class="sans label" x="1920" y="440" text-anchor="middle">surface entity</text></g>
+  <g class="a e1"><text class="mono code" x="1920" y="550" text-anchor="middle">shape: home</text></g>
+  <g class="a e2"><text class="mono code hot" x="1920" y="550" text-anchor="middle">shape: forecast</text></g>
+  <g class="a e3"><rect class="store" x="1180" y="1000" width="420" height="780" rx="50"/><text class="sans note" x="1390" y="1850" text-anchor="middle">a phone</text><rect class="glassbox" x="1240" y="1420" width="300" height="120" rx="18"/><text class="sans small" x="1390.0" y="1482.0" text-anchor="middle">forecast</text></g>
+  <g class="a e4"><rect class="store" x="1900" y="1100" width="860" height="520" rx="24"/><path class="line" d="M2180 1660 L2480 1660"/><text class="sans note" x="2330" y="1740" text-anchor="middle">a television</text></g>
+  <g class="a e5"><path class="dotted" d="M1700 644 L1440 992" marker-end="url(#arrow)"/><path class="dotted" d="M2140 644 L2330 1092" marker-end="url(#arrow)"/></g>
+  <g class="a e6"><rect class="focus" x="1240" y="1420" width="300" height="120" rx="18"/></g>
+  <g class="a e7"><path class="line" d="M1260 996 L1260 500 L1512 500" marker-end="url(#arrow)"/><text class="sans note" x="1040" y="760" text-anchor="start">asks</text></g>
+  <g class="a e8"><path class="dotted hotline" d="M1700 644 L1440 992" marker-end="url(#arrow-hot)"/><path class="dotted hotline" d="M2140 644 L2330 1092" marker-end="url(#arrow-hot)"/></g>
+  <g class="a e9"><rect class="glassbox" x="1240" y="1090" width="300" height="260" rx="18"/><text class="sans label" x="1390.0" y="1220.0" text-anchor="middle">home</text></g>
+  <g class="a e10"><rect class="glassbox" x="1960" y="1160" width="740" height="400" rx="18"/><text class="sans label" x="2330.0" y="1360.0" text-anchor="middle">home</text></g>
+  <g class="a e11"><rect class="glassbox" x="1240" y="1090" width="300" height="260" rx="18"/><text class="sans small hot" x="1390.0" y="1220.0" text-anchor="middle">forecast</text><rect class="glassbox" x="1960" y="1160" width="740" height="400" rx="18"/><text class="sans label hot" x="2330.0" y="1360.0" text-anchor="middle">forecast</text></g>
+</svg>

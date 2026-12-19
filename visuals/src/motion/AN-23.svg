@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160" role="img" aria-labelledby="t d">
+  <title id="t">AN-23: ankka-satisfaction</title>
+  <desc id="d">What ankka-satisfaction does. Three constraints: van capacity, delivery windows, shortest journeys. A depot and eight stops. Two vans' routes are drawn, tangled, with a total journey of 9 h 40; they are replaced by better routes, 7 h 05; and then by two tidy loops, 6 h 20, marked the best so far.</desc>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap');
+    .sans { font-family: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; }
+    .title { font-size: 64px; font-weight: 600; fill: #f5f8f7; }
+    .subtitle { font-size: 44px; fill: #ccd9d6; }
+    .label { font-size: 56px; font-weight: 500; fill: #f5f8f7; }
+    .small { font-size: 48px; font-weight: 500; fill: #f5f8f7; }
+    .sub { font-size: 48px; fill: #ccd9d6; }
+    .code { font-size: 48px; fill: #f5f8f7; }
+    .note { font-size: 48px; fill: #ccd9d6; }
+    .hot { fill: #f0b83c; }
+    .pill { font-size: 40px; font-weight: 600; fill: #13343b; }
+    .glassbox { fill: rgba(255,255,255,0.05); stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .slatebox { fill: #1e2e3a; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .store { fill: none; stroke: rgba(255,255,255,0.20); stroke-width: 3; }
+    .focus { fill: none; stroke: #f0b83c; stroke-width: 5; }
+    .failed { fill: none; stroke: #ffc4bc; stroke-width: 5; }
+    .boundary { fill: none; stroke: #ccd9d6; stroke-width: 3; stroke-dasharray: 14 10; }
+    .line { fill: none; stroke: #dfe8e6; stroke-width: 4; }
+    .dotted { fill: none; stroke: #dfe8e6; stroke-width: 4; stroke-dasharray: 4 14; stroke-linecap: round; }
+    .hotline { stroke: #f0b83c; }
+    .route { fill: none; stroke: #dfe8e6; stroke-width: 5; stroke-linejoin: round; }
+    .route2 { stroke-dasharray: 22 12; }
+    .best { stroke: #8fe0ad; }
+    text { dominant-baseline: middle; }
+    .a { animation-duration: 11.7s; animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: both; }
+    .e0 { animation-name: e0; } @keyframes e0 { 0.000% { opacity:0; transform: translate(0px, 20px) } 2.821% { opacity:0; transform: translate(0px, 20px) } 6.667% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e1 { animation-name: e1; } @keyframes e1 { 0.000% { opacity:0; transform: translate(0px, 20px) } 2.821% { opacity:0; transform: translate(0px, 20px) } 6.667% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e2 { animation-name: e2; } @keyframes e2 { 0.000% { opacity:0; transform: translate(0px, 20px) } 7.436% { opacity:0; transform: translate(0px, 20px) } 11.282% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e3 { animation-name: e3; } @keyframes e3 { 0.000% { opacity:0; transform: translate(0px, 20px) } 12.051% { opacity:0; transform: translate(0px, 20px) } 15.897% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e4 { animation-name: e4; } @keyframes e4 { 0.000% { opacity:0; transform: translate(0px, 20px) } 16.667% { opacity:0; transform: translate(0px, 20px) } 20.513% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e5 { animation-name: e5; } @keyframes e5 { 0.000% { opacity:0; transform: translate(0px, 20px) } 27.778% { opacity:0; transform: translate(0px, 20px) } 31.624% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e6 { animation-name: e6; } @keyframes e6 { 0.000% { opacity:0; transform: translate(0px, 0px) } 27.778% { opacity:0; transform: translate(0px, 0px) } 31.624% { opacity:1; transform: translate(0px, 0px) } 50.940% { opacity:1; transform: translate(0px, 0px) } 53.504% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e7 { animation-name: e7; } @keyframes e7 { 0.000% { opacity:0; transform: translate(0px, 0px) } 27.778% { opacity:0; transform: translate(0px, 0px) } 31.624% { opacity:1; transform: translate(0px, 0px) } 50.940% { opacity:1; transform: translate(0px, 0px) } 53.504% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e8 { animation-name: e8; } @keyframes e8 { 0.000% { opacity:0; transform: translate(0px, 0px) } 50.940% { opacity:0; transform: translate(0px, 0px) } 54.786% { opacity:1; transform: translate(0px, 0px) } 75.299% { opacity:1; transform: translate(0px, 0px) } 77.863% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e9 { animation-name: e9; } @keyframes e9 { 0.000% { opacity:0; transform: translate(0px, 0px) } 52.308% { opacity:0; transform: translate(0px, 0px) } 56.154% { opacity:1; transform: translate(0px, 0px) } 75.299% { opacity:1; transform: translate(0px, 0px) } 77.863% { opacity:0; transform: translate(0px, 0px) } 100.000% { opacity:0; transform: translate(0px, 0px) } }
+    .e10 { animation-name: e10; } @keyframes e10 { 0.000% { opacity:0; transform: translate(0px, 0px) } 75.299% { opacity:0; transform: translate(0px, 0px) } 79.145% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e11 { animation-name: e11; } @keyframes e11 { 0.000% { opacity:0; transform: translate(0px, 0px) } 76.752% { opacity:0; transform: translate(0px, 0px) } 80.598% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e12 { animation-name: e12; } @keyframes e12 { 0.000% { opacity:0; transform: translate(0px, 0px) } 16.667% { opacity:0; transform: translate(0px, 0px) } 20.513% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+    .e13 { animation-name: e13; } @keyframes e13 { 0.000% { opacity:0; transform: translate(0px, 20px) } 75.299% { opacity:0; transform: translate(0px, 20px) } 79.145% { opacity:1; transform: translate(0px, 0px) } 100.000% { opacity:1; transform: translate(0px, 0px) } }
+  </style>
+  <defs>
+    <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="rgba(255,255,255,0.08)"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.1" r="0.6"><stop offset="0" stop-color="#d48058" stop-opacity="0.09"/><stop offset="1" stop-color="#d48058" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx="0.9" cy="0.9" r="0.5"><stop offset="0" stop-color="#deaa84" stop-opacity="0.05"/><stop offset="1" stop-color="#deaa84" stop-opacity="0"/></radialGradient>
+    <marker id="arrow" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#dfe8e6"/></marker>
+    <marker id="arrow-hot" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 2 L18 10 L2 18 Z" fill="#f0b83c"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="3840" height="2160" fill="#111f26"/>
+  <rect width="3840" height="2160" fill="url(#mesh)"/>
+  <rect width="3840" height="2160" fill="url(#glow)"/>
+  <rect width="3840" height="2160" fill="url(#peach)"/>
+
+  <text class="sans title" x="160" y="300" dominant-baseline="auto">ankka-satisfaction</text>
+  <text class="sans subtitle" x="160" y="380" dominant-baseline="auto">a plan that keeps</text>
+  <text class="sans subtitle" x="160" y="440" dominant-baseline="auto">getting better</text>
+
+  <g class="a e0"><text class="sans note" x="1060" y="330" text-anchor="start">constraints</text></g>
+  <g class="a e1"><rect class="store" x="1060" y="400" width="600" height="110" rx="18"/><text class="sans small" x="1360.0" y="457.0" text-anchor="middle">van capacity</text></g>
+  <g class="a e2"><rect class="store" x="1060" y="540" width="600" height="110" rx="18"/><text class="sans small" x="1360.0" y="597.0" text-anchor="middle">delivery windows</text></g>
+  <g class="a e3"><rect class="store" x="1060" y="680" width="600" height="110" rx="18"/><text class="sans small" x="1360.0" y="737.0" text-anchor="middle">shortest journeys</text></g>
+  <g class="a e4"><rect class="boundary" x="1760" y="240" width="1020" height="1300" rx="20"/><text class="sans note" x="1810" y="296" text-anchor="start">two vans, eight stops</text></g>
+  <g class="a e5"><rect class="glassbox" x="1060" y="1000" width="600" height="300" rx="18"/><text class="sans sub" x="1360" y="1090" text-anchor="middle">total journey</text></g>
+  <g class="a e6"><path class="route " d="M2270 900 L1900 480 L2560 1280 L2200 440 L1880 1220 L2270 900"/><path class="route route2 " d="M2270 900 L2600 520 L1860 820 L2680 880 L2200 1400 L2270 900"/></g>
+  <g class="a e7"><text class="mono code" x="1360" y="1200" text-anchor="middle">9 h 40</text></g>
+  <g class="a e8"><path class="route " d="M2270 900 L1900 480 L2200 440 L1860 820 L1880 1220 L2270 900"/><path class="route route2 " d="M2270 900 L2600 520 L2680 880 L2200 1400 L2560 1280 L2270 900"/></g>
+  <g class="a e9"><text class="mono code" x="1360" y="1200" text-anchor="middle">7 h 05</text></g>
+  <g class="a e10"><path class="route best" d="M2270 900 L1860 820 L1900 480 L2200 440 L2600 520 L2270 900"/><path class="route route2 best" d="M2270 900 L2680 880 L2560 1280 L2200 1400 L1880 1220 L2270 900"/></g>
+  <g class="a e11"><text class="mono code hot" x="1360" y="1200" text-anchor="middle">6 h 20</text></g>
+  <g class="a e12"><rect x="2234" y="864" width="72" height="72" rx="10" fill="#1e2e3a" stroke="#f5f8f7" stroke-width="4"/><circle cx="1900" cy="480" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2200" cy="440" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2600" cy="520" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2680" cy="880" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2560" cy="1280" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="2200" cy="1400" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="1880" cy="1220" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/><circle cx="1860" cy="820" r="22" fill="#111f26" stroke="#f5f8f7" stroke-width="4"/></g>
+  <g class="a e13"><rect x="1201.5" y="1364" width="317" height="72" rx="36" fill="#8fe0ad"/><text class="sans pill" x="1360" y="1402" text-anchor="middle">best so far</text></g>
+</svg>
